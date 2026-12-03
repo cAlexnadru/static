@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brezza — Breathe easy when you buy | Interactive Prototype</title>
+  <!-- Google Fonts: Outfit (Display), Plus Jakarta Sans (Body), JetBrains Mono (Tabular Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BRAND SYSTEM (BREZZA DECK: CLOUD MIST / STARLIT RIVIERA)
+       ========================================================================== */
+    :root {
+      --bg-stage: #E2E8F0;
+      --bg-canvas: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-tint: #F0F9FF;
+      --bg-citron: #FEF9C3;
+      --bg-olive-tint: #ECFDF5;
+      --bg-amber-tint: #FFFBEB;
+      --bg-coral-tint: #FEF2F2;
+
+      --brand-cerulean: #0284C7;
+      --brand-sky: #0EA5E9;
+      --brand-cerulean-dark: #0369A1;
+      --brand-sun: #FACC15;
+      --brand-sun-deep: #CA8A04;
+
+      --status-safe: #15803D;
+      --status-safe-bright: #10B981;
+      --status-warn: #B45309;
+      --status-warn-bright: #D97706;
+      --status-danger: #B91C1C;
+      --status-danger-bright: #DC2626;
+
+      --ink-primary: #0F172A;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+      --border-subtle: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      --shadow-card: 0 4px 16px -2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-shell: 0 28px 60px -12px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(15, 23, 42, 0.08);
+      --ease-m3: cubic-bezier(0.2, 0, 0, 1);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    [data-theme="dark"] {
+      --bg-stage: #020617;
+      --bg-canvas: #0B1120;
+      --bg-surface: #131C31;
+      --bg-tint: #0C243C;
+      --bg-citron: #2A2411;
+      --bg-olive-tint: #0B291E;
+      --bg-amber-tint: #2B1D0E;
+      --bg-coral-tint: #2D1215;
+
+      --brand-cerulean: #38BDF8;
+      --brand-sky: #0EA5E9;
+      --brand-cerulean-dark: #7DD3FC;
+      --brand-sun: #FACC15;
+      --brand-sun-deep: #FDE047;
+
+      --status-safe: #34D399;
+      --status-safe-bright: #10B981;
+      --status-warn: #FBBF24;
+      --status-warn-bright: #F59E0B;
+      --status-danger: #F87171;
+      --status-danger-bright: #EF4444;
+
+      --ink-primary: #F8FAFC;
+      --ink-secondary: #CBD5E1;
+      --ink-muted: #94A3B8;
+      --border-subtle: #1E293B;
+      --border-strong: #334155;
+      --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 20% 10%, #F0F9FF 0%, var(--bg-stage) 100%);
+      color: var(--ink-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 12px 36px;
+      line-height: 1.45;
+      transition: background 0.3s var(--ease-m3);
+    }
+
+    [data-theme="dark"] body {
+      background: radial-gradient(circle at 20% 10%, #0F172A 0%, #020617 100%);
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Outfit', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       2. PRESENTER UTILITY BAR (OUTSIDE 390PX VIEWPORT FOR LIVE DEMO CONTROL)
+       ========================================================================== */
+    .presenter-bar {
+      width: 100%;
+      max-width: 820px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      border-radius: 18px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    [data-theme="dark"] .presenter-bar {
+      background: rgba(19, 28, 49, 0.92);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .presenter-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .presenter-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .presenter-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--status-safe-bright);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    .scenario-switcher {
+      display: inline-flex;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .scenario-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 32px;
+      transition: all 0.2s var(--ease-m3);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .scenario-btn.active[data-val="solvent"] {
+      background: var(--status-safe);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.3);
+    }
+
+    .scenario-btn.active[data-val="stacked"] {
+      background: var(--status-warn-bright);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.3);
+    }
+
+    .presenter-pillars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .presenter-pillars {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .pillar-btn {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      border-radius: 12px;
+      padding: 8px 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-m3);
+      min-height: 44px;
+    }
+
+    .pillar-btn:hover {
+      border-color: var(--brand-cerulean);
+    }
+
+    .pillar-btn.active {
+      background: var(--bg-tint);
+      border-color: var(--brand-cerulean);
+      color: var(--ink-primary);
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.14);
+    }
+
+    .pillar-num {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--brand-cerulean);
+    }
+
+    .pillar-title {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    /* ==========================================================================
+       3. 390PX MOBILE VIEWPORT SHELL
+       ========================================================================== */
+    .phone-frame {
+      width: 100%;
+      max-width: 390px;
+      min-height: 844px;
+      background: var(--bg-canvas);
+      border-radius: 44px;
+      border: 10px solid #0F172A;
+      box-shadow: var(--shadow-shell);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.3s var(--ease-m3);
+    }
+
+    /* iOS-style Status Bar & Brand Header */
+    .status-bar {
+      height: 38px;
+      padding: 10px 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      background: transparent;
+      z-index: 20;
+    }
+
+    .notch-pill {
+      width: 96px;
+      height: 22px;
+      background: #0F172A;
+      border-radius: 999px;
+    }
+
+    .app-header {
+      padding: 10px 18px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      z-index: 15;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-pill-btn {
+      min-width: 36px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.18s var(--ease-m3);
+    }
+
+    .icon-pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .ai-copilot-trigger {
+      background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 100%);
+      color: #FFFFFF;
+      border: none;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.28);
+    }
+
+    /* Scrollable Viewport Body */
+    .viewport-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 16px 92px;
+      scroll-behavior: smooth;
+    }
+
+    .viewport-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .viewport-scroll::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 4px;
+    }
+
+    /* Bottom Navigation Bar (4 Focused OOUX Pillars) */
+    .bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 74px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px 12px;
+      z-index: 20;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 12px;
+      min-height: 48px;
+      transition: color 0.18s var(--ease-m3);
+    }
+
+    .nav-item.active {
+      color: var(--brand-cerulean);
+    }
+
+    .nav-item svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* ==========================================================================
+       4. SHARED COMPONENT PRIMITIVES (WCAG 2.2 AA & 8PX GRID)
+       ========================================================================== */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 12px;
+    }
+
+    .card-tint {
+      background: var(--bg-tint);
+      border-color: rgba(2, 132, 199, 0.22);
+    }
+
+    .card-citron {
+      background: var(--bg-citron);
+      border-color: rgba(202, 138, 4, 0.28);
+    }
+
+    .card-safe {
+      background: var(--bg-olive-tint);
+      border-color: rgba(21, 128, 61, 0.25);
+    }
+
+    .card-warn {
+      background: var(--bg-amber-tint);
+      border-color: rgba(217, 119, 6, 0.32);
+    }
+
+    .card-danger {
+      background: var(--bg-coral-tint);
+      border-color: rgba(220, 38, 38, 0.3);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brand-cerulean);
+      margin-bottom: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      line-height: 1.2;
+    }
+
+    .badge-safe { background: var(--bg-olive-tint); color: var(--status-safe); border: 1px solid rgba(21,128,61,0.25); }
+    .badge-warn { background: var(--bg-amber-tint); color: var(--status-warn); border: 1px solid rgba(180,83,9,0.28); }
+    .badge-danger { background: var(--bg-coral-tint); color: var(--status-danger); border: 1px solid rgba(185,28,28,0.28); }
+    .badge-info { background: var(--bg-tint); color: var(--brand-cerulean-dark); border: 1px solid rgba(2,132,199,0.25); }
+    .badge-sun { background: var(--bg-citron); color: #854D0E; border: 1px solid rgba(202,138,4,0.35); }
+
+    /* Primary & Secondary CTAs with Press Feedback */
+    .btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      transition: transform 0.14s var(--ease-m3), background 0.2s var(--ease-m3), opacity 0.2s;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--brand-cerulean);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px -4px rgba(2, 132, 199, 0.42);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--brand-cerulean-dark);
+    }
+
+    .btn-sun {
+      background: var(--brand-sun);
+      color: #0F172A;
+      box-shadow: 0 6px 16px -4px rgba(250, 204, 21, 0.5);
+    }
+
+    .btn-safe {
+      background: var(--status-safe);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px -4px rgba(21, 128, 61, 0.38);
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .btn-locked {
+      background: #CBD5E1;
+      color: #475569;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    [data-theme="dark"] .btn-locked {
+      background: #1E293B;
+      color: #64748B;
+    }
+
+    /* Stepper Pills for Flow A */
+    .step-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .step-pill {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 6px 4px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .step-pill.active {
+      background: var(--brand-cerulean);
+      color: #FFFFFF;
+      border-color: var(--brand-cerulean);
+    }
+
+    .step-pill.done {
+      background: var(--bg-olive-tint);
+      color: var(--status-safe);
+      border-color: rgba(21,128,61,0.3);
+    }
+
+    /* Payment Option Cards (Zero Pre-selection per CCD2 Art. 15) */
+    .pay-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border-subtle);
+      background: var(--bg-surface);
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: all 0.18s var(--ease-m3);
+    }
+
+    .pay-option.selected {
+      border-color: var(--brand-cerulean);
+      background: var(--bg-tint);
+    }
+
+    .radio-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pay-option.selected .radio-circle {
+      border-color: var(--brand-cerulean);
+    }
+
+    .pay-option.selected .radio-circle::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--brand-cerulean);
+    }
+
+    /* Quantile Dotplot (20 Dots = 5% Probability Each) */
+    .qdp-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+      margin: 10px 0;
+    }
+
+    .qdp-dot {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s var(--ease-m3);
+      position: relative;
+    }
+
+    .qdp-dot:hover, .qdp-dot:focus {
+      transform: scale(1.22);
+      outline: 2px solid var(--ink-primary);
+    }
+
+    .qdp-dot.safe {
+      background: var(--status-safe-bright);
+    }
+
+    .qdp-dot.breach {
+      background: var(--status-danger-bright);
+      box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2);
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      outline: none;
+      margin: 10px 0;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--brand-cerulean);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+
+    /* Modal / Bottom Sheet Overlay Inside Phone Frame */
+    .sheet-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 40;
+      display: flex;
+      align-items: flex-end;
+      animation: fadeIn 0.2s var(--ease-m3);
+    }
+
+    .bottom-sheet {
+      width: 100%;
+      max-height: 84%;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+      padding: 18px 18px 28px;
+      box-shadow: 0 -12px 32px rgba(15, 23, 42, 0.22);
+      animation: slideUp 0.24s var(--ease-m3);
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      margin: 0 auto 14px;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { transform: translateY(28px); } to { transform: translateY(0); } }
+
+    /* Provenance Clickable Tags */
+    .prov-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 36px;
+      transition: all 0.15s var(--ease-m3);
+    }
+
+    .prov-tag:hover {
+      border-color: var(--brand-cerulean);
+      background: var(--bg-tint);
+    }
+
+    /* Toast Notification inside Phone */
+    .toast-banner {
+      position: absolute;
+      top: 94px;
+      left: 16px;
+      right: 16px;
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      z-index: 50;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       PRESENTER UTILITY BAR (CONTROL SCENARIO & JUMP BETWEEN 4 PRESENTATION FLOWS)
+       ======================================================================== -->
+  <aside class="presenter-bar" aria-label="Prototype Presenter Controls">
+    <div class="presenter-top">
+      <div class="presenter-badge">
+        <span class="presenter-dot"></span>
+        <span>Brezza Interactive Prototype · 390×844px Shell</span>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span style="font-size:11px; font-weight:700; color:var(--ink-secondary);">Live Risk Profile:</span>
+        <div class="scenario-switcher" role="group" aria-label="User Risk Scenario Switcher">
+          <button class="scenario-btn active" data-val="solvent" onclick="setScenario('solvent')">
+            ● Solvent User
+          </button>
+          <button class="scenario-btn" data-val="stacked" onclick="setScenario('stacked')">
+            ▲ Stacked Risk User
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="presenter-pillars">
+      <button class="pillar-btn active" data-screen="onboarding" onclick="navigate('onboarding')">
+        <span class="pillar-num">1 · First Impressions</span>
+        <span class="pillar-title">Calm Onboarding</span>
+      </button>
+      <button class="pillar-btn" data-screen="home" onclick="navigate('home')">
+        <span class="pillar-num">2 · OOUX Hub</span>
+        <span class="pillar-title">Liquidity & Options</span>
+      </button>
+      <button class="pillar-btn" data-screen="flowA" onclick="navigate('flowA')">
+        <span class="pillar-num">3A · Positive Friction</span>
+        <span class="pillar-title">€450 Checkout & QDP</span>
+      </button>
+      <button class="pillar-btn" data-screen="flowB" onclick="navigate('flowB')">
+        <span class="pillar-num">3B · XAI Recourse</span>
+        <span class="pillar-title">€600 Decline & Appeal</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       390PX MOBILE VIEWPORT SHELL
+       ======================================================================== -->
+  <main class="phone-frame" id="phoneFrame">
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <span class="tabular">09:41</span>
+      <div class="notch-pill" aria-hidden="true"></div>
+      <span style="font-size:11px;">5G · 100%</span>
+    </div>
+
+    <!-- Brand Header with Custom SVG Wordmark + AI Co-Pilot + Theme Toggle -->
+    <header class="app-header">
+      <div style="display:flex; align-items:center; gap:8px; cursor:pointer;" onclick="navigate('home')" title="Go to Brezza Home">
+        <!-- Custom Brezza SVG Mark & Lowercase Wordmark -->
+        <svg width="112" height="28" viewBox="0 0 148 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="brezza">
+          <!-- Sunlit Limoncello & Cerulean Breeze Wave Emblem -->
+          <circle cx="16" cy="18" r="14" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.5"/>
+          <path d="M9 14C13 11 19 11 23 14" stroke="#FACC15" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M7 19C12 16 20 16 25 19" stroke="#0284C7" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M10 24C14 22 18 22 22 24" stroke="#0EA5E9" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Geometric Lowercase Wordmark -->
+          <text x="37" y="25" font-family="Outfit, sans-serif" font-weight="800" font-size="24" letter-spacing="-0.03em" fill="currentColor">brezza</text>
+        </svg>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-pill-btn ai-copilot-trigger" onclick="toggleAIAssistant(true)" aria-label="Open Brezza AI Financial Co-Pilot">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+          </svg>
+          <span>AI Guide</span>
+        </button>
+        <button class="icon-pill-btn" onclick="toggleTheme()" aria-label="Switch Light or Dark Theme" title="Toggle Cloud Mist / Starlit Riviera">
+          <span id="themeIcon">☀️</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Dynamic Screen Outlet -->
+    <div class="viewport-scroll" id="appViewport"></div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Primary App Navigation">
+      <button class="nav-item active" data-nav="onboarding" onclick="navigate('onboarding')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+        </svg>
+        <span>Welcome</span>
+      </button>
+      <button class="nav-item" data-nav="home" onclick="navigate('home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+        </svg>
+        <span>Liquidity</span>
+      </button>
+      <button class="nav-item" data-nav="flowA" onclick="navigate('flowA')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <span>Checkout</span>
+      </button>
+      <button class="nav-item" data-nav="flowB" onclick="navigate('flowB')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>
+        </svg>
+        <span>XAI Shield</span>
+      </button>
+    </nav>
+
+    <!-- Dynamic Modal / Bottom Sheet Outlet -->
+    <div id="sheetOutlet"></div>
+
+    <!-- Dynamic Toast Outlet -->
+    <div id="toastOutlet"></div>
+  </main>
+
+  <script>
+    /* ========================================================================
+       1. CENTRALIZED REACTIVE JSON STATE STORE (OOUX + CCD2 + EU AI ACT)
+       ======================================================================== */
+    window.brezzaState = {
+      theme: 'light', // 'light' (Cloud Mist) | 'dark' (Starlit Riviera)
+      scenario: 'solvent', // 'solvent' | 'stacked'
+      activeScreen: 'onboarding', // 'onboarding' | 'home' | 'flowA' | 'flowB'
+      onboardingBankConnected: true,
+
+      // Flow A: Checkout & Positive Friction State
+      flowAStep: 1, // 1: Neutral Selector | 2: 6-Wk Timeline & QDP | 3: CFF & Mandate | 4: Confirmation
+      cartOrder: {
+        merchant: 'Atelier Costiera · Milano',
+        item: 'Linen & Terracotta Lounge Chair',
+        cashPrice: 450.00,
+        installments: 3,
+        monthlyAmount: 150.00
+      },
+      selectedPayment: null, // CCD2 Art. 15: ZERO pre-selected radio buttons!
+      timelineMode: 'withSplit', // 'baseline' | 'withSplit'
+      selectedDotIndex: null,
+      userPrediction: 300, // Predict-Before-Reveal slider (€0 - €700)
+      predictionRevealed: false,
+      mandate: {
+        max_amount: 300,
+        expires_days: 14,
+        isAdjustmentAllowed: true,
+        status: 'ACTIVE' // 'ACTIVE' | 'PAUSED'
+      },
+      returnPaused: false,
+
+      // Flow B: Credit Decline & Algorithmic Recourse (XAI SCORECARD)
+      deniedRequestAmount: 600,
+      recourseUpfront: 0, // €0 to €300 slider to recalculate DTI in real time
+      recourseApprovedAmount: null,
+      humanReviewOpen: false,
+      humanReviewReason: 'One-off medical expense in Open Banking feed',
+      humanReviewNote: 'Paid a €420 dental invoice last week that will not recur.',
+      humanReviewAttachFeed: true,
+      humanReviewSubmitted: false,
+
+      // Drawers & Modals
+      provenanceDrawer: null, // null | 'openBanking' | 'creditRegister'
+      mandateDrawerOpen: false,
+      aiAssistantOpen: false,
+      aiPromptSelected: 'impact',
+      toastMessage: null
+    };
+
+    /* Scenario-Specific Derived Data (Solvent User vs. Stacked Risk User) */
+    const SCENARIO_DATA = {
+      solvent: {
+        label: 'Solvent User',
+        cashToday: 2480,
+        safeguardedEssentials: 1150,
+        availableToSpend: 1330,
+        safetyBuffer: 250,
+        existingPlansCount: 1,
+        existingMonthlyCommitment: 85,
+        existingPlansList: [
+          { merchant: 'Bialetti Home', remaining: '€85/mo · 1 payment left', amount: 85 }
+        ],
+        sixWeekLowBaseline: 1410,
+        sixWeekLowWithSplit: 1110,
+        breachDotsCount: 1, // 1 out of 20 dots (5% risk -> Tier 1 Low Friction)
+        baselineSeries: [2650, 2580, 2480, 2390, 2240, 2180, 2890, 2760, 2640],
+        splitSeries:    [2650, 2580, 2480, 2240, 2090, 1880, 2590, 2310, 2190],
+        // Flow B metrics
+        monthlyNetIncome: 3100,
+        baseMonthlyDebt: 790, // 25.5% DTI
+        dtiWith600Split: 37.8, // Breaches 35% only on €600 basket
+        activePlansFlowB: 2
+      },
+      stacked: {
+        label: 'Stacked Risk User',
+        cashToday: 1180,
+        safeguardedEssentials: 890,
+        availableToSpend: 290,
+        safetyBuffer: 250,
+        existingPlansCount: 3,
+        existingMonthlyCommitment: 320,
+        existingPlansList: [
+          { merchant: 'Zara Studio', remaining: '€140/mo · 2 left', amount: 140 },
+          { merchant: 'MediaWorld', remaining: '€110/mo · 3 left', amount: 110 },
+          { merchant: 'Sephora IT', remaining: '€70/mo · 1 left', amount: 70 }
+        ],
+        sixWeekLowBaseline: 340,
+        sixWeekLowWithSplit: 95,
+        breachDotsCount: 7, // 7 out of 20 dots (35% risk -> Elevated Positive Friction)
+        baselineSeries: [1490, 1320, 1180, 960, 740, 520, 1290, 980, 710],
+        splitSeries:    [1490, 1320, 1180, 810, 440, 95, 865, 405, 135],
+        // Flow B metrics
+        monthlyNetIncome: 2450,
+        baseMonthlyDebt: 810, // 33.1% base DTI
+        dtiWith600Split: 41.2, // Breaches 35% threshold
+        activePlansFlowB: 3
+      }
+    };
+
+    /* ========================================================================
+       2. STATE MUTATORS & RENDER PIPELINE
+       ======================================================================== */
+    function setScenario(mode) {
+      window.brezzaState.scenario = mode;
+      window.brezzaState.predictionRevealed = false;
+      window.brezzaState.selectedDotIndex = null;
+      window.brezzaState.recourseUpfront = 0;
+      window.brezzaState.recourseApprovedAmount = null;
+      document.querySelectorAll('.scenario-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.val === mode);
+      });
+      showToast(`Switched to ${SCENARIO_DATA[mode].label} profile`);
+      render();
+    }
+
+    function navigate(screen) {
+      window.brezzaState.activeScreen = screen;
+      document.querySelectorAll('.pillar-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.screen === screen);
+      });
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === screen);
+      });
+      document.getElementById('appViewport').scrollTop = 0;
+      render();
+    }
+
+    function toggleTheme() {
+      const next = window.brezzaState.theme === 'light' ? 'dark' : 'light';
+      window.brezzaState.theme = next;
+      document.documentElement.setAttribute('data-theme', next);
+      document.getElementById('themeIcon').textContent = next === 'light' ? '☀️' : '🌙';
+    }
+
+    function showToast(msg) {
+      window.brezzaState.toastMessage = msg;
+      renderToast();
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        window.brezzaState.toastMessage = null;
+        renderToast();
+      }, 2600);
+    }
+
+    function renderToast() {
+      const el = document.getElementById('toastOutlet');
+      if (!window.brezzaState.toastMessage) {
+        el.innerHTML = '';
+        return;
+      }
+      el.innerHTML = `
+        <div class="toast-banner" role="status">
+          <span>${window.brezzaState.toastMessage}</span>
+          <span style="color:#FACC15; font-size:11px;">OK</span>
+        </div>
+      `;
+    }
+
+    /* ========================================================================
+       3. SCREEN 1: ONBOARDING & FIRST IMPRESSIONS (BRAND DECK ART + PSD2)
+       ======================================================================== */
+    function renderOnboarding(data) {
+      return `
+        <!-- Sunlit Mediterranean Hero Illustration (Coastal Arch + Lemon Grove + Kite) -->
+        <div class="card" style="padding:0; overflow:hidden; border:none; background:linear-gradient(180deg, #E0F2FE 0%, #FEF9C3 100%);">
+          <svg viewBox="0 0 360 185" width="100%" height="185" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sunlit Mediterranean coastal arch and lemon branch illustration">
+            <!-- Sun Semicircle -->
+            <path d="M125 130C125 99.6 149.6 75 180 75C210.4 75 235 99.6 235 130H125Z" fill="#FACC15"/>
+            <!-- Distant Mountain & Sea -->
+            <path d="M0 128Q85 95 165 118T360 112V150H0V128Z" fill="#BAE6FD"/>
+            <rect x="0" y="130" width="275" height="55" fill="#0284C7"/>
+            <!-- Sun Reflection on Sea -->
+            <path d="M150 138H205M162 146H198M170 154H192" stroke="#FEF08A" stroke-width="3" stroke-linecap="round"/>
+            <!-- Whitewashed Mediterranean Terrace & Archway -->
+            <path d="M255 185V78C255 48 279 25 308 25C337 25 360 48 360 78V185H255Z" fill="#FFFFFF"/>
+            <path d="M276 185V92C276 74 290 60 308 60C326 60 340 74 340 92V185H276Z" fill="#0EA5E9"/>
+            <path d="M0 165L255 142V185H0V165Z" fill="#F8FAFC"/>
+            <!-- Paper Kite in Breeze -->
+            <polygon points="58,34 82,44 68,66 48,52" fill="#0284C7"/>
+            <polygon points="58,34 82,44 65,49" fill="#38BDF8"/>
+            <path d="M68 66C78 88 106 82 118 104" stroke="#0284C7" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- Botanical Lemon Branch Top Left -->
+            <path d="M0 18C26 24 48 36 66 52" stroke="#15803D" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="26" cy="14" rx="11" ry="5" transform="rotate(-18 26 14)" fill="#15803D"/>
+            <ellipse cx="48" cy="24" rx="11" ry="5" transform="rotate(-10 48 24)" fill="#166534"/>
+            <ellipse cx="34" cy="44" rx="10" ry="13" transform="rotate(20 34 44)" fill="#FACC15"/>
+            <circle cx="34" cy="56" r="2" fill="#CA8A04"/>
+          </svg>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <span class="eyebrow">Lighter payments · Clearer tomorrow</span>
+          <h1 style="font-size:26px; font-weight:800; line-height:1.15; margin-bottom:6px;">
+            Breathe easy when you buy.
+          </h1>
+          <p style="font-size:13px; color:var(--ink-secondary);">
+            Unlike debt-masking shopping apps, Brezza connects to your real cash flow first—so you never split a purchase that puts rent or bills at risk.
+          </p>
+        </div>
+
+        <!-- 3 Core Anti-Dark-Pattern Pillars -->
+        <div class="card" style="padding:14px;">
+          <div style="display:flex; gap:10px; align-items:flex-start; margin-bottom:12px;">
+            <span class="badge badge-info" style="font-size:13px; padding:6px 9px;">01</span>
+            <div>
+              <div style="font-size:13px; font-weight:700;">No Super-App Store Traps</div>
+              <div style="font-size:12px; color:var(--ink-secondary);">Zero impulse shopping feeds or gamified "spin-to-win" debt nudges.</div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; align-items:flex-start; margin-bottom:12px;">
+            <span class="badge badge-safe" style="font-size:13px; padding:6px 9px;">02</span>
+            <div>
+              <div style="font-size:13px; font-weight:700;">6-Week Cash-Flow Forecast</div>
+              <div style="font-size:12px; color:var(--ink-secondary);">See exact probability of dipping below your €250 safety buffer before buying.</div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; align-items:flex-start;">
+            <span class="badge badge-sun" style="font-size:13px; padding:6px 9px;">03</span>
+            <div>
+              <div style="font-size:13px; font-weight:700;">Bounded AI & Explainable Credit</div>
+              <div style="font-size:12px; color:var(--ink-secondary);">Cap your AI agent's spend limit anytime and inspect every credit rule in plain language.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1-Tap PSD2 Open Banking & AI Delegation Setup -->
+        <div class="card card-tint">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-size:12px; font-weight:800; color:var(--brand-cerulean-dark);">PSD2 OPEN BANKING SYNC</span>
+            <span class="badge badge-safe">● Live Feed Active</span>
+          </div>
+          <p style="font-size:12px; color:var(--ink-secondary); margin-bottom:10px;">
+            Connected to <strong>Intesa Sanpaolo ···· 4819</strong>. Upcoming rent (€850) and utilities (€140) are automatically safeguarded.
+          </p>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary" onclick="navigate('home')">
+              Enter Liquidity Hub →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ========================================================================
+       4. SCREEN 2: HOME & RICH OPTIONS HUB (OOUX NOUNS + AI CO-PILOT)
+       ======================================================================== */
+    function renderHome(data) {
+      const isStacked = window.brezzaState.scenario === 'stacked';
+      return `
+        <!-- Top Greeting & Scenario Status -->
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <div>
+            <div style="font-size:12px; color:var(--ink-secondary); font-weight:600;">Buongiorno, Elena</div>
+            <h2 style="font-size:20px; font-weight:800;">Your Breathing Room</h2>
+          </div>
+          <span class="badge ${isStacked ? 'badge-warn' : 'badge-safe'}">
+            ${isStacked ? '⚠ Stacked Debt Risk' : '✓ Healthy Buffer'}
+          </span>
+        </div>
+
+        <!-- Primary Liquidity Card (Cash Today vs Safeguarded Essentials) -->
+        <div class="card" style="background:linear-gradient(145deg, #0284C7 0%, #0369A1 100%); color:#FFFFFF; border:none;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <div>
+              <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; opacity:0.88;">
+                Safe-to-Spend Liquidity
+              </div>
+              <div class="tabular" style="font-family:'Outfit',sans-serif; font-size:34px; font-weight:800; margin:2px 0 6px;">
+                €${data.availableToSpend.toLocaleString('en-IE', { minimumFractionDigits: 2 })}
+              </div>
+            </div>
+            <span style="background:rgba(255,255,255,0.18); padding:5px 10px; border-radius:999px; font-size:11px; font-weight:700;">
+              Cash: €${data.cashToday}
+            </span>
+          </div>
+
+          <div style="background:rgba(15, 23, 42, 0.24); border-radius:12px; padding:10px 12px; font-size:12px; display:flex; justify-content:space-between; align-items:center;">
+            <span>🛡️ Safeguarded Rent & Bills</span>
+            <strong class="tabular">€${data.safeguardedEssentials.toFixed(2)} protected</strong>
+          </div>
+        </div>
+
+        <!-- Quick Action Hub (Rich Capabilities Without Store-Directory Clutter) -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+          <button class="card" style="text-align:left; cursor:pointer; margin:0; border:1.5px solid var(--brand-cerulean);" onclick="navigate('flowA')">
+            <div class="eyebrow">Flow A Demo</div>
+            <div style="font-size:14px; font-weight:800; color:var(--ink-primary);">€450 Checkout</div>
+            <div style="font-size:11px; color:var(--ink-secondary); margin-top:2px;">Test QDP & Positive Friction →</div>
+          </button>
+
+          <button class="card" style="text-align:left; cursor:pointer; margin:0; border:1.5px solid var(--status-warn-bright);" onclick="navigate('flowB')">
+            <div class="eyebrow" style="color:var(--status-warn);">Flow B Demo</div>
+            <div style="font-size:14px; font-weight:800; color:var(--ink-primary);">€600 XAI Appeal</div>
+            <div style="font-size:11px; color:var(--ink-secondary); margin-top:2px;">Counterfactual DTI & Review →</div>
+          </button>
+        </div>
+
+        <!-- Cross-Merchant Active Plans Object (Solves Klarna's Hidden Debt Stacking) -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <div>
+              <h3 style="font-size:15px; font-weight:800;">Cross-Store Active Plans</h3>
+              <p style="font-size:11px; color:var(--ink-secondary);">Aggregated via PSD2 + Credit Register</p>
+            </div>
+            <span class="badge ${isStacked ? 'badge-warn' : 'badge-info'} tabular">
+              ${data.existingPlansCount} active · €${data.existingMonthlyCommitment}/mo
+            </span>
+          </div>
+
+          ${data.existingPlansList.map(plan => `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-top:1px solid var(--border-subtle); font-size:12px;">
+              <div>
+                <div style="font-weight:700;">${plan.merchant}</div>
+                <div style="font-size:11px; color:var(--ink-muted);">${plan.remaining}</div>
+              </div>
+              <span class="tabular" style="font-weight:700;">€${plan.amount.toFixed(2)}</span>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- Bounded AI Delegation Mandate Object Card -->
+        <div class="card card-citron">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:12px; font-weight:800; color:#854D0E;">ERC-7715 AI DELEGATION MANDATE</span>
+            <span class="badge ${window.brezzaState.mandate.status === 'ACTIVE' ? 'badge-safe' : 'badge-danger'}">
+              ${window.brezzaState.mandate.status}
+            </span>
+          </div>
+          <p style="font-size:12px; color:var(--ink-primary); margin-bottom:10px;">
+            AI Agent autonomous split ceiling: <strong class="tabular">€${window.brezzaState.mandate.max_amount}</strong> · Expires in <strong>${window.brezzaState.mandate.expires_days} days</strong>.
+          </p>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline" style="min-height:40px; font-size:12px;" onclick="openMandateDrawer()">
+              Adjust Cap / Kill-Switch
+            </button>
+            <button class="btn btn-primary" style="min-height:40px; font-size:12px;" onclick="toggleAIAssistant(true)">
+              Ask AI Co-Pilot
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ========================================================================
+       5. SCREEN 3: FLOW A — CHECKOUT & POSITIVE FRICTION (4-STEP JOURNEY)
+       ======================================================================== */
+    function renderFlowA(data) {
+      const step = window.brezzaState.flowAStep;
+      const isStacked = window.brezzaState.scenario === 'stacked';
+
+      const stepHeader = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <span class="eyebrow" style="margin:0;">Flow A · CCD2 & Positive Friction</span>
+          <span class="badge ${isStacked ? 'badge-warn' : 'badge-safe'}">
+            ${isStacked ? 'Risk: 7/20 Breach Dots' : 'Risk: 1/20 Breach Dots'}
+          </span>
+        </div>
+        <div class="step-pills" role="tablist">
+          <button class="step-pill ${step === 1 ? 'active' : step > 1 ? 'done' : ''}" onclick="setFlowAStep(1)">1. Select</button>
+          <button class="step-pill ${step === 2 ? 'active' : step > 2 ? 'done' : ''}" onclick="setFlowAStep(2)">2. Forecast</button>
+          <button class="step-pill ${step === 3 ? 'active' : step > 3 ? 'done' : ''}" onclick="setFlowAStep(3)">3. Friction</button>
+          <button class="step-pill ${step === 4 ? 'active' : ''}" onclick="setFlowAStep(4)">4. Safe Exit</button>
+        </div>
+      `;
+
+      /* STEP A1: CCD2-COMPLIANT NEUTRAL CHECKOUT SELECTOR */
+      if (step === 1) {
+        const sel = window.brezzaState.selectedPayment;
+        return `
+          ${stepHeader}
+          <div class="card">
+            <div style="font-size:11px; color:var(--ink-muted); font-weight:700;">${window.brezzaState.cartOrder.merchant}</div>
+            <div style="font-size:15px; font-weight:800; margin:2px 0 8px;">${window.brezzaState.cartOrder.item}</div>
+            <!-- Full Cash Price Dominant Above Split Amounts -->
+            <div style="background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:12px; padding:12px; display:flex; justify-content:space-between; align-items:baseline;">
+              <span style="font-size:12px; font-weight:700; color:var(--ink-secondary);">Total Cash Price</span>
+              <span class="tabular" style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:800; color:var(--ink-primary);">€450.00</span>
+            </div>
+
+            <!-- Mandatory CCD2 Art. 8 Borrowing Warning -->
+            <div style="margin-top:10px; padding:9px 11px; border-radius:10px; background:var(--bg-citron); border:1px solid rgba(202,138,4,0.35); font-size:11px; color:#713F12; font-weight:600;">
+              ⚠️ <strong>CCD2 Art. 8 Notice:</strong> Borrowing money costs money. You currently have <strong>${data.existingPlansCount} active plan(s) (€${data.existingMonthlyCommitment}/mo)</strong> across stores.
+            </div>
+          </div>
+
+          <div style="font-size:12px; font-weight:800; margin:10px 0 8px; color:var(--ink-primary);">
+            Choose Payment Method (Zero Pre-Selected · CCD2 Art. 15)
+          </div>
+
+          <!-- Option 1: Pay Full Cash Today -->
+          <div class="pay-option ${sel === 'full' ? 'selected' : ''}" onclick="selectPayment('full')" role="radio" aria-checked="${sel === 'full'}" tabindex="0">
+            <div class="radio-circle"></div>
+            <div style="flex:1;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="font-size:14px;">Pay €450.00 in Full Today</strong>
+                <span class="badge badge-safe">€0 Credit</span>
+              </div>
+              <p style="font-size:12px; color:var(--ink-secondary); margin-top:3px;">
+                Instant bank transfer via PSD2. Leaves you with €${(data.cashToday - 450).toLocaleString()} cash today.
+              </p>
+            </div>
+          </div>
+
+          <!-- Option 2: Brezza 3-Month Split -->
+          <div class="pay-option ${sel === 'split3' ? 'selected' : ''}" onclick="selectPayment('split3')" role="radio" aria-checked="${sel === 'split3'}" tabindex="0">
+            <div class="radio-circle"></div>
+            <div style="flex:1;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="font-size:14px;">3 Monthly Payments of €150.00</strong>
+                <span class="badge badge-info">0% APR</span>
+              </div>
+              <p style="font-size:12px; color:var(--ink-secondary); margin-top:3px;">
+                Total repayable: <strong>€450.00</strong> (Nov 25, Dec 25, Jan 25). Late fee cap: €5 after 7-day grace period.
+              </p>
+            </div>
+          </div>
+
+          <button class="btn ${sel ? 'btn-primary' : 'btn-locked'}" ${!sel ? 'disabled' : ''} onclick="setFlowAStep(2)">
+            ${sel ? 'Inspect 6-Week Liquidity Forecast →' : 'Select a Payment Option to Continue'}
+          </button>
+        `;
+      }
+
+      /* STEP A2: 6-WEEK CUMULATIVE DEBT TIMELINE + 20-DOT QUANTILE DOTPLOT */
+      if (step === 2) {
+        const mode = window.brezzaState.timelineMode;
+        const series = mode === 'withSplit' ? data.splitSeries : data.baselineSeries;
+        const sixWeekLow = mode === 'withSplit' ? data.sixWeekLowWithSplit : data.sixWeekLowBaseline;
+        const breachDots = mode === 'withSplit' ? data.breachDotsCount : (isStacked ? 2 : 0);
+        const isBreaching = sixWeekLow < data.safetyBuffer;
+
+        // Build SVG Polyline coordinates (viewBox 320 x 110)
+        const maxVal = 3000;
+        const pts = series.map((val, idx) => {
+          const x = 14 + idx * 36.5;
+          const y = 96 - Math.min(84, Math.max(8, (val / maxVal) * 84));
+          return { x, y, val };
+        });
+        const pastPts = pts.slice(0, 3).map(p => `${p.x},${p.y}`).join(' ');
+        const futurePts = pts.slice(2).map(p => `${p.x},${p.y}`).join(' ');
+        const bufferY = 96 - (data.safetyBuffer / maxVal) * 84;
+
+        // Build 20-Dot Quantile Dotplot (5% probability per dot)
+        let dotsHtml = '';
+        for (let i = 0; i < 20; i++) {
+          const isRisk = i >= (20 - breachDots);
+          const simBalance = isRisk
+            ? Math.max(35, data.safetyBuffer - (i - (20 - breachDots) + 1) * 28)
+            : data.safetyBuffer + 65 + (19 - i) * 42;
+          dotsHtml += `
+            <button class="qdp-dot ${isRisk ? 'breach' : 'safe'}"
+              onclick="inspectDot(${i + 1}, ${simBalance}, ${isRisk})"
+              title="Scenario ${i + 1}/20: €${simBalance} projected low"
+              aria-label="Scenario ${i + 1} of 20: projected low €${simBalance}">
+            </button>
+          `;
+        }
+
+        const inspected = window.brezzaState.selectedDotIndex;
+
+        return `
+          ${stepHeader}
+          <!-- Persistent KPI Header -->
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+            <div class="card" style="margin:0; padding:10px 12px;">
+              <div style="font-size:10px; font-weight:700; color:var(--ink-muted); text-transform:uppercase;">Cash Today</div>
+              <div class="tabular" style="font-size:20px; font-weight:800;">€${data.cashToday.toLocaleString()}</div>
+            </div>
+            <div class="card ${isBreaching ? 'card-danger' : 'card-safe'}" style="margin:0; padding:10px 12px;">
+              <div style="font-size:10px; font-weight:700; color:var(--ink-muted); text-transform:uppercase;">6-Week Low (Day 28)</div>
+              <div class="tabular" style="font-size:20px; font-weight:800; color:${isBreaching ? 'var(--status-danger)' : 'var(--status-safe)'};">
+                €${sixWeekLow.toLocaleString()}
+              </div>
+            </div>
+          </div>
+
+          <!-- Solid-to-Dashed Stochastic Timeline Chart -->
+          <div class="card" style="padding:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span style="font-size:12px; font-weight:800;">PREDICTED STATE (42 Days)</span>
+              <div class="scenario-switcher" style="padding:2px;">
+                <button class="scenario-btn ${mode === 'baseline' ? 'active' : ''}" data-val="solvent" style="font-size:10px; padding:4px 8px; min-height:26px;" onclick="setTimelineMode('baseline')">Baseline</button>
+                <button class="scenario-btn ${mode === 'withSplit' ? 'active' : ''}" data-val="stacked" style="font-size:10px; padding:4px 8px; min-height:26px;" onclick="setTimelineMode('withSplit')">+ €450 Split</button>
+              </div>
+            </div>
+
+            <svg viewBox="0 0 320 112" width="100%" height="112" style="overflow:visible;" role="img" aria-label="6-Week Liquidity Forecast Chart">
+              <!-- Safety Buffer Threshold Line (€250) -->
+              <line x1="10" y1="${bufferY}" x2="310" y2="${bufferY}" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <text x="12" y="${bufferY - 4}" font-size="9" font-weight="700" fill="#DC2626">€250 Rent/Utility Buffer</text>
+
+              <!-- Today Marker -->
+              <line x1="${pts[2].x}" y1="8" x2="${pts[2].x}" y2="100" stroke="#64748B" stroke-width="1.2"/>
+              <text x="${pts[2].x - 14}" y="109" font-size="9" font-weight="700" fill="#475569">Today</text>
+
+              <!-- Observed Past (Solid Line) -->
+              <polyline fill="none" stroke="#0284C7" stroke-width="3" stroke-linecap="round" points="${pastPts}"/>
+
+              <!-- Stochastic Forecast (Dashed Line) -->
+              <polyline fill="none" stroke="${isBreaching ? '#D97706' : '#0EA5E9'}" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round" points="${futurePts}"/>
+
+              <!-- Today Dot & Low Point Dot -->
+              <circle cx="${pts[2].x}" cy="${pts[2].y}" r="4.5" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.5"/>
+              <circle cx="${pts[5].x}" cy="${pts[5].y}" r="5" fill="${isBreaching ? '#DC2626' : '#10B981'}" stroke="#FFFFFF" stroke-width="1.5"/>
+            </svg>
+
+            <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--ink-muted); margin-top:2px;">
+              <span>— Solid: Verified Bank Ledger</span>
+              <span>--- Dashed: Stochastic Forecast</span>
+            </div>
+          </div>
+
+          <!-- 20-Dot Quantile Dotplot (Prevents Deterministic Construal Error) -->
+          <div class="card ${breachDots >= 4 ? 'card-warn' : ''}">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:12px; font-weight:800;">20-Dot Quantile Dotplot</span>
+              <span class="badge ${breachDots >= 4 ? 'badge-danger' : 'badge-safe'} tabular">
+                ${breachDots}/20 breach risk (${breachDots * 5}%)
+              </span>
+            </div>
+            <p style="font-size:12px; color:var(--ink-secondary); margin-top:4px;">
+              Each dot = <strong>5% probability</strong> across 20 Monte Carlo cash-flow scenarios. Tap any dot to inspect:
+            </p>
+
+            <div class="qdp-grid" role="group" aria-label="20 Quantile Probability Dots">
+              ${dotsHtml}
+            </div>
+
+            <div style="font-size:12px; font-weight:700; color:${breachDots >= 4 ? 'var(--status-danger)' : 'var(--status-safe)'};">
+              ${breachDots >= 4
+                ? `⚠ In ${breachDots} out of 20 likely cash-flow scenarios, this split drops you below your €250 safety buffer.`
+                : `✓ In ${20 - breachDots} out of 20 likely scenarios, you stay safely above your €250 buffer.`}
+            </div>
+
+            ${inspected ? `
+              <div style="margin-top:8px; padding:8px 10px; border-radius:10px; background:var(--bg-surface); border:1px solid var(--border-strong); font-size:11px;">
+                <strong>Scenario #${inspected.idx} of 20:</strong> Projected 6-week low is <strong class="tabular">€${inspected.bal}</strong> (${inspected.isRisk ? 'Below €250 buffer' : 'Safe above buffer'}).
+              </div>
+            ` : ''}
+          </div>
+
+          <button class="btn btn-primary" onclick="setFlowAStep(3)">
+            Continue to Authorization Gate →
+          </button>
+        `;
+      }
+
+      /* STEP A3: DYNAMIC CTA + COGNITIVE FORCING FUNCTION + DELEGATION MANDATE */
+      if (step === 3) {
+        const combinedBurden = data.existingMonthlyCommitment + 150;
+        const pred = window.brezzaState.userPrediction;
+        const revealed = window.brezzaState.predictionRevealed;
+        const mandate = window.brezzaState.mandate;
+        const isPaused = mandate.status === 'PAUSED';
+
+        // Solvent user gets low-friction biometric fast-track; Stacked user gets Cognitive Forcing Function
+        if (!isStacked) {
+          return `
+            ${stepHeader}
+            <div class="card card-safe">
+              <div class="eyebrow" style="color:var(--status-safe);">DYNAMIC CTA · TIER 1 LOW FRICTION</div>
+              <h3 style="font-size:18px; font-weight:800; margin-bottom:4px;">Healthy Cash Flow Verified</h3>
+              <p style="font-size:12px; color:var(--ink-secondary);">
+                Breach probability is only <strong>5% (1/20 dots)</strong>. No extra friction needed—confirm with biometrics or adjust your AI spending guardrail below.
+              </p>
+            </div>
+
+            ${renderMandateCard()}
+
+            <button class="btn ${isPaused ? 'btn-locked' : 'btn-safe'}" ${isPaused ? 'disabled' : ''} onclick="setFlowAStep(4)">
+              ${isPaused ? 'Mandate Paused — Resume to Confirm' : '✓ Confirm €450 Split via FaceID'}
+            </button>
+          `;
+        }
+
+        // Stacked Risk Mode -> Cognitive Forcing Function (Predict-Before-Reveal)
+        const diff = Math.abs(pred - combinedBurden);
+        const unlocked = revealed && !isPaused;
+
+        return `
+          ${stepHeader}
+          <div class="card card-warn">
+            <div class="eyebrow" style="color:var(--status-warn);">DYNAMIC CTA · POSITIVE FRICTION ACTIVE</div>
+            <h3 style="font-size:17px; font-weight:800; margin-bottom:4px;">Pause & Verify Total Burden</h3>
+            <p style="font-size:12px; color:var(--ink-secondary);">
+              Because <strong>7 of 20 scenarios</strong> breach your €250 buffer, Brezza activates a quick Predict-Before-Reveal check to prevent unconscious debt stacking.
+            </p>
+          </div>
+
+          <!-- Cognitive Forcing Function: Predict-Before-Reveal Slider -->
+          <div class="card">
+            <label for="predictSlider" style="display:block; font-size:13px; font-weight:800; margin-bottom:4px;">
+              1. Estimate your combined monthly BNPL total across all stores:
+            </label>
+            <p style="font-size:11px; color:var(--ink-secondary);">
+              Slide to estimate (3 existing plans + this €150/mo split):
+            </p>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+              <span style="font-size:12px; color:var(--ink-muted);">Your Estimate:</span>
+              <span class="tabular" style="font-family:'Outfit',sans-serif; font-size:24px; font-weight:800; color:var(--brand-cerulean);">
+                €${pred}/mo
+              </span>
+            </div>
+
+            <input id="predictSlider" type="range" min="150" max="650" step="10" value="${pred}"
+              oninput="updatePrediction(this.value)" />
+
+            ${!revealed ? `
+              <button class="btn btn-sun" style="margin-top:6px;" onclick="revealPrediction()">
+                Reveal Actual Combined Burden
+              </button>
+            ` : `
+              <div style="margin-top:10px; padding:12px; border-radius:12px; background:var(--bg-tint); border:1px solid rgba(2,132,199,0.25);">
+                <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
+                  <span>Your estimate: <strong class="tabular">€${pred}/mo</strong></span>
+                  <span>Actual total: <strong class="tabular" style="color:var(--status-danger);">€${combinedBurden}/mo</strong></span>
+                </div>
+                <p style="font-size:11px; color:var(--ink-secondary);">
+                  ${diff <= 30
+                    ? 'Spot on! You have an accurate picture of your €320 existing + €150 new commitment.'
+                    : `You underestimated by €${diff}/mo. Seeing the full €${combinedBurden}/mo across 4 plans helps prevent overdraft fees.`}
+                </p>
+              </div>
+            `}
+          </div>
+
+          ${renderMandateCard()}
+
+          <button class="btn ${unlocked ? 'btn-primary' : 'btn-locked'}" ${!unlocked ? 'disabled' : ''} onclick="setFlowAStep(4)">
+            ${isPaused
+              ? 'AI Mandate Paused (Kill-Switch Active)'
+              : unlocked
+                ? 'I Understand (€470/mo Total) — Confirm Split'
+                : '🔒 Complete Predict-Before-Reveal to Unlock'}
+          </button>
+        `;
+      }
+
+      /* STEP A4: CALM CONFIRMATION + 1-TAP RETURN PAUSE + CCD2 DAY 1–7 NOTICE */
+      const paused = window.brezzaState.returnPaused;
+      return `
+        ${stepHeader}
+        <div class="card ${paused ? 'card-citron' : 'card-safe'}">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="badge ${paused ? 'badge-sun' : 'badge-safe'}">
+              ${paused ? '⏸ Payment Frozen · Return Logged' : '✓ Plan Confirmed · #BRZ-8841'}
+            </span>
+            <span class="tabular" style="font-size:12px; font-weight:700;">€450.00 Total</span>
+          </div>
+          <h3 style="font-size:19px; font-weight:800; margin-bottom:4px;">
+            ${paused ? 'Installments Safely Paused' : 'Lighter Payments Scheduled'}
+          </h3>
+          <p style="font-size:12px; color:var(--ink-secondary);">
+            ${paused
+              ? 'We notified Atelier Costiera. Zero late fees or credit marks accrue while your return is in transit.'
+              : 'Your 3 interest-free installments of €150.00 are synced with your liquidity calendar.'}
+          </p>
+        </div>
+
+        <!-- Explicit Schedule -->
+        <div class="card">
+          <div style="font-size:12px; font-weight:800; margin-bottom:8px;">Payment Schedule</div>
+          <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border-subtle); font-size:12px;">
+            <span>1. Today (Nov 25, 2026)</span>
+            <strong class="tabular" style="color:var(--status-safe);">€150.00 · Paid</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border-subtle); font-size:12px;">
+            <span>2. Dec 25, 2026</span>
+            <strong class="tabular">${paused ? '⏸ Frozen' : '€150.00 · Scheduled'}</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:8px 0; font-size:12px;">
+            <span>3. Jan 25, 2027</span>
+            <strong class="tabular">${paused ? '⏸ Frozen' : '€150.00 · Scheduled'}</strong>
+          </div>
+        </div>
+
+        <!-- 1-Tap Return Pause Escape Hatch + CCD2 Art. 10(1) Withdrawal Notice -->
+        <div class="card card-tint">
+          <div style="font-size:12px; font-weight:800; color:var(--brand-cerulean-dark); margin-bottom:4px;">
+            CCD2 Art. 10(1) Statutory Right of Withdrawal
+          </div>
+          <p style="font-size:11px; color:var(--ink-secondary); margin-bottom:10px;">
+            You have <strong>14 calendar days</strong> to withdraw without penalty. We will send an automated Day 1–7 reminder directly to your inbox.
+          </p>
+          <button class="btn ${paused ? 'btn-outline' : 'btn-sun'}" onclick="toggleReturnPause()">
+            ${paused ? '↺ Resume Installment Schedule' : '📦 Report a Return & Freeze Payments'}
+          </button>
+        </div>
+      `;
+    }
+
+    function renderMandateCard() {
+      const m = window.brezzaState.mandate;
+      const isPaused = m.status === 'PAUSED';
+      return `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:12px; font-weight:800;">2. DELEGATION MANDATE (ERC-7715)</span>
+            <button class="badge ${isPaused ? 'badge-danger' : 'badge-safe'}" style="cursor:pointer;" onclick="toggleMandateKillSwitch()">
+              ${isPaused ? '▶ Resume Agent' : '⏹ Pause AI Agent'}
+            </button>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
+            <span style="color:var(--ink-secondary);">Autonomous Spend Cap:</span>
+            <strong class="tabular">€${m.max_amount} / plan</strong>
+          </div>
+          <input type="range" min="100" max="500" step="25" value="${m.max_amount}"
+            oninput="updateMandateCap(this.value)" aria-label="AI Agent Spend Cap" />
+          <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--ink-muted);">
+            <span>Expires in ${m.expires_days} days</span>
+            <span>isAdjustmentAllowed: true</span>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ========================================================================
+       6. SCREEN 4: FLOW B — CREDIT DECLINE & ALGORITHMIC RECOURSE (XAI SCORECARD)
+       ======================================================================== */
+    function renderFlowB(data) {
+      const upfront = window.brezzaState.recourseUpfront;
+      const requested = 600;
+      const financedAmount = requested - upfront;
+      const monthlyInstallment = financedAmount / 3;
+      // Deterministic DTI recalculation: (baseMonthlyDebt + monthlyInstallment) / monthlyNetIncome
+      const projectedDTI = (((data.baseMonthlyDebt + monthlyInstallment) / data.monthlyNetIncome) * 100).toFixed(1);
+      const dtiPass = parseFloat(projectedDTI) <= 35.0;
+      const approvedAmt = window.brezzaState.recourseApprovedAmount;
+
+      if (window.brezzaState.humanReviewSubmitted) {
+        return `
+          <div class="eyebrow">Flow B · EU AI Act Art. 86 & CCD2 Art. 18(8)</div>
+          <div class="card card-safe">
+            <span class="badge badge-safe" style="margin-bottom:8px;">✓ Human Review Queued · #REV-2026-994</span>
+            <h2 style="font-size:20px; font-weight:800; margin-bottom:6px;">Assigned to Giulia Conti</h2>
+            <p style="font-size:12px; color:var(--ink-secondary); margin-bottom:12px;">
+              Senior Credit Specialist (Milan Desk) has received your frozen data snapshot, deterministic DTI rules, and personal context statement.
+            </p>
+            <div style="background:var(--bg-surface); border-radius:12px; padding:12px; font-size:12px; border:1px solid var(--border-subtle);">
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <span style="color:var(--ink-muted);">Model Snapshot:</span>
+                <strong class="mono">v4.2.1-ccd2 (Frozen)</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <span style="color:var(--ink-muted);">Response SLA:</span>
+                <strong class="tabular" style="color:var(--status-safe);">Within 4 business hours</strong>
+              </div>
+              <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border-subtle);">
+                <span style="color:var(--ink-muted); display:block; margin-bottom:2px;">Your Statement:</span>
+                <em>"${window.brezzaState.humanReviewNote}"</em>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-outline" onclick="resetFlowB()">← Back to XAI Scorecard</button>
+        `;
+      }
+
+      return `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <span class="eyebrow" style="margin:0;">Flow B · Four-Part XAI Scorecard</span>
+          <span class="mono" style="font-size:10px; color:var(--ink-muted);">Model v4.2.1</span>
+        </div>
+
+        <!-- PART 1: THE DECISION & REASSURING ZERO-IMPACT MICROCOPY -->
+        <div class="card card-danger" style="padding:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="badge badge-danger">1 · Automated Decision</span>
+            <span class="badge badge-safe">€350 Pre-Approved</span>
+          </div>
+          <h2 style="font-size:17px; font-weight:800; line-height:1.25; margin-bottom:6px;">
+            We can't approve a €600 split today. You are eligible for up to €350 today.
+          </h2>
+          <p style="font-size:12px; color:var(--ink-secondary);">
+            🛡️ <strong>Zero credit impact:</strong> No funds were taken, and this automated check does not lower your credit score.
+          </p>
+        </div>
+
+        <!-- PART 2: DETERMINISTIC REASONS & CLICKABLE DATA PROVENANCE TAGS -->
+        <div class="card" style="padding:14px;">
+          <div style="font-size:12px; font-weight:800; margin-bottom:8px;">
+            2 · Breached Deterministic Rules & Data Sources
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; border-radius:10px; background:var(--bg-coral-tint); margin-bottom:6px; font-size:12px;">
+            <span>Projected Debt-to-Income (DTI)</span>
+            <strong class="tabular" style="color:var(--status-danger);">${data.dtiWith600Split}% (Limit: ≤ 35.0%)</strong>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; border-radius:10px; background:var(--bg-amber-tint); margin-bottom:10px; font-size:12px;">
+            <span>Concurrent Active BNPL Plans</span>
+            <strong class="tabular" style="color:var(--status-warn);">${data.activePlansFlowB} plans (Limit: ≤ 2)</strong>
+          </div>
+
+          <div style="font-size:11px; color:var(--ink-muted); margin-bottom:6px;">
+            Tap a source badge to inspect raw telemetry (CCD2 Art. 19(6)):
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button class="prov-tag" onclick="openProvenance('openBanking')">
+              🏦 Open Banking (PSD2) · 2m ago
+            </button>
+            <button class="prov-tag" onclick="openProvenance('creditRegister')">
+              📋 Credit Register #9921
+            </button>
+          </div>
+        </div>
+
+        <!-- PART 3: INTERACTIVE COUNTERFACTUAL RECOURSE (DiCE LIVE RECALCULATOR) -->
+        <div class="card ${dtiPass ? 'card-safe' : 'card-tint'}" style="padding:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <span style="font-size:12px; font-weight:800;">3 · Counterfactual Recourse Path</span>
+            <span class="badge ${dtiPass ? 'badge-safe' : 'badge-warn'} tabular">
+              DTI: ${projectedDTI}% ${dtiPass ? '≤ 35% ✓' : '> 35%'}
+            </span>
+          </div>
+          <p style="font-size:12px; color:var(--ink-secondary);">
+            Slide to pay an upfront portion now and reduce the financed split below the 35.0% DTI threshold:
+          </p>
+
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:8px;">
+            <span style="font-size:12px;">Pay Upfront: <strong class="tabular">€${upfront}</strong></span>
+            <span style="font-size:12px;">Financed Split: <strong class="tabular" style="color:var(--brand-cerulean);">€${financedAmount}</strong></span>
+          </div>
+
+          <input type="range" min="0" max="300" step="25" value="${upfront}"
+            oninput="updateRecourseUpfront(this.value)" aria-label="Upfront Payment Counterfactual Slider" />
+
+          ${approvedAmt ? `
+            <div style="padding:10px; border-radius:10px; background:var(--status-safe); color:#FFFFFF; font-size:12px; font-weight:700; text-align:center;">
+              ✓ €${approvedAmt} Split Unlocked & Ready at Checkout!
+            </div>
+          ` : `
+            <button class="btn ${dtiPass ? 'btn-safe' : 'btn-locked'}" ${!dtiPass ? 'disabled' : ''} onclick="acceptRecourse(${financedAmount})">
+              ${dtiPass
+                ? `Unlock & Approve €${financedAmount} Split (€${(financedAmount/3).toFixed(0)}/mo)`
+                : 'Slide to ≥ €250 Upfront to Reach ≤ 35% DTI'}
+            </button>
+          `}
+        </div>
+
+        <!-- PART 4: ZERO-FRICTION HUMAN REVIEW CONTESTATION (CCD2 ART. 18(8)) -->
+        <div class="card" style="padding:14px;">
+          <div style="font-size:12px; font-weight:800; margin-bottom:4px;">
+            4 · Disagree with the Automated Decision?
+          </div>
+          <p style="font-size:11px; color:var(--ink-secondary); margin-bottom:10px;">
+            Under <strong>CCD2 Art. 18(8)</strong> & <strong>EU AI Act Art. 86</strong>, you have the right to contest this result with a human credit specialist.
+          </p>
+          <button class="btn btn-outline" onclick="openHumanReviewDrawer()">
+            👤 Contest via Human Review (Giulia Conti)
+          </button>
+        </div>
+      `;
+    }
+
+    /* ========================================================================
+       7. DRAWERS & MODALS (PROVENANCE INSPECTOR, HUMAN REVIEW, AI CO-PILOT)
+       ======================================================================== */
+    function renderSheets(data) {
+      const outlet = document.getElementById('sheetOutlet');
+
+      /* 1. Data Provenance Modal (Open Banking / Credit Register) */
+      if (window.brezzaState.provenanceDrawer) {
+        const isOB = window.brezzaState.provenanceDrawer === 'openBanking';
+        outlet.innerHTML = `
+          <div class="sheet-backdrop" onclick="closeSheets(event)">
+            <div class="bottom-sheet" onclick="event.stopPropagation()">
+              <div class="sheet-handle"></div>
+              <span class="eyebrow">CCD2 Art. 19(6) Data Lineage</span>
+              <h3 style="font-size:18px; font-weight:800; margin-bottom:8px;">
+                ${isOB ? 'Fabrick Open Banking (PSD2 AISP)' : 'National Credit Register #9921'}
+              </h3>
+              <p style="font-size:12px; color:var(--ink-secondary); margin-bottom:12px;">
+                ${isOB
+                  ? 'Read-only 90-day transaction stream synced 2 minutes ago from Intesa Sanpaolo (···· 4819).'
+                  : 'Regulatory credit bureau query executed Nov 25, 2026 at 09:40 CET. Soft inquiry only.'}
+              </p>
+              <div class="card" style="background:var(--bg-canvas); font-size:12px;">
+                ${isOB ? `
+                  <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--border-subtle);">
+                    <span>Verified Monthly Net Salary</span>
+                    <strong class="tabular">€${data.monthlyNetIncome.toFixed(2)}</strong>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--border-subtle);">
+                    <span>Recurring Fixed Obligations</span>
+                    <strong class="tabular">€${data.baseMonthlyDebt.toFixed(2)}/mo</strong>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; padding:6px 0;">
+                    <span>Detected One-Off Spike (Nov 18)</span>
+                    <strong class="tabular" style="color:var(--status-warn);">€420.00 (Dental Clinic)</strong>
+                  </div>
+                ` : `
+                  <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--border-subtle);">
+                    <span>Reported Active BNPL Contracts</span>
+                    <strong class="tabular">${data.activePlansFlowB} contracts</strong>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--border-subtle);">
+                    <span>Missed / Late Payments (24m)</span>
+                    <strong class="tabular" style="color:var(--status-safe);">0 missed</strong>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; padding:6px 0;">
+                    <span>Credit Score Impact</span>
+                    <strong style="color:var(--status-safe);">None (Soft Check)</strong>
+                  </div>
+                `}
+              </div>
+              <button class="btn btn-primary" onclick="closeAllSheets()">Close Data Inspector</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      /* 2. Human Review Drawer (CCD2 Art. 18(8) & EU AI Act Art. 86) */
+      if (window.brezzaState.humanReviewOpen) {
+        outlet.innerHTML = `
+          <div class="sheet-backdrop" onclick="closeSheets(event)">
+            <div class="bottom-sheet" onclick="event.stopPropagation()">
+              <div class="sheet-handle"></div>
+              <span class="eyebrow">Human Intervention · EU AI Act Art. 86</span>
+              <h3 style="font-size:18px; font-weight:800; margin-bottom:4px;">Request Specialist Review</h3>
+              <p style="font-size:12px; color:var(--ink-secondary); margin-bottom:12px;">
+                Assigned Specialist: <strong>Giulia Conti</strong> (Senior Underwriter, Milan). Raw bank evidence is shown to Giulia before the AI score to prevent automation bias.
+              </p>
+
+              <label style="display:block; font-size:12px; font-weight:700; margin-bottom:4px;">Primary Context</label>
+              <select style="width:100%; padding:10px; border-radius:10px; border:1px solid var(--border-strong); background:var(--bg-canvas); color:var(--ink-primary); font-size:12px; margin-bottom:10px;"
+                onchange="window.brezzaState.humanReviewReason = this.value">
+                <option>One-off medical expense in Open Banking feed</option>
+                <option>New employment contract / secondary income</option>
+                <option>Existing BNPL plan already paid off</option>
+              </select>
+
+              <label style="display:block; font-size:12px; font-weight:700; margin-bottom:4px;">Your Explanation</label>
+              <textarea rows="3" style="width:100%; padding:10px; border-radius:10px; border:1px solid var(--border-strong); background:var(--bg-canvas); color:var(--ink-primary); font-family:inherit; font-size:12px; margin-bottom:10px;"
+                oninput="window.brezzaState.humanReviewNote = this.value">${window.brezzaState.humanReviewNote}</textarea>
+
+              <div style="display:flex; align-items:center; justify-content:space-between; padding:10px; border-radius:10px; background:var(--bg-tint); margin-bottom:12px; font-size:12px;">
+                <span>Include annotated PSD2 transaction #420</span>
+                <input type="checkbox" ${window.brezzaState.humanReviewAttachFeed ? 'checked' : ''}
+                  onchange="window.brezzaState.humanReviewAttachFeed = this.checked" style="width:18px; height:18px;" />
+              </div>
+
+              <button class="btn btn-primary" onclick="submitHumanReview()">
+                Submit Appeal to Giulia Conti →
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      /* 3. Delegation Mandate Drawer */
+      if (window.brezzaState.mandateDrawerOpen) {
+        outlet.innerHTML = `
+          <div class="sheet-backdrop" onclick="closeSheets(event)">
+            <div class="bottom-sheet" onclick="event.stopPropagation()">
+              <div class="sheet-handle"></div>
+              <span class="eyebrow">ERC-7715 / ACP Guardrail</span>
+              <h3 style="font-size:18px; font-weight:800; margin-bottom:6px;">AI Agent Spending Mandate</h3>
+              <p style="font-size:12px; color:var(--ink-secondary); margin-bottom:12px;">
+                Bound what Brezza's AI Shopping Assistant can propose or execute on your behalf.
+              </p>
+              ${renderMandateCard()}
+              <button class="btn btn-primary" onclick="closeAllSheets()">Save Guardrail Rules</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      /* 4. Embedded AI Financial Co-Pilot Drawer */
+      if (window.brezzaState.aiAssistantOpen) {
+        const prompt = window.brezzaState.aiPromptSelected;
+        const responses = {
+          impact: `Based on your live PSD2 cash flow (€${data.cashToday} today, €${data.safeguardedEssentials} safeguarded for rent/bills), adding a €450 split (€150/mo) leaves a 6-week low of <strong>€${data.sixWeekLowWithSplit}</strong>. ${data.breachDotsCount >= 4 ? 'Because 7/20 Monte Carlo scenarios dip below your €250 safety buffer, I recommend paying €200 upfront or waiting 14 days.' : 'You stay safely above your €250 buffer in 19/20 scenarios.'}`,
+          stacking: `You currently have <strong>${data.existingPlansCount} active plan(s)</strong> totaling <strong>€${data.existingMonthlyCommitment}/mo</strong> across merchants. Adding €150/mo brings your total monthly BNPL commitment to <strong>€${data.existingMonthlyCommitment + 150}/mo</strong>.`,
+          recourse: `For the €600 basket, your projected DTI reaches <strong>${data.dtiWith600Split}%</strong> (above the 35.0% policy cap). Paying <strong>€250 upfront</strong> lowers the financed split to €350 and drops your DTI to <strong>34.1%</strong>—unlocking immediate approval without a hard credit check.`
+        };
+
+        outlet.innerHTML = `
+          <div class="sheet-backdrop" onclick="closeSheets(event)">
+            <div class="bottom-sheet" onclick="event.stopPropagation()">
+              <div class="sheet-handle"></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <span class="eyebrow" style="margin:0;">✦ Brezza Embedded AI Co-Pilot</span>
+                <span class="badge badge-info">Bounded · Read-Only</span>
+              </div>
+              <h3 style="font-size:18px; font-weight:800; margin-bottom:10px;">Ask About Your Cash Flow</h3>
+
+              <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
+                <button class="prov-tag ${prompt === 'impact' ? 'selected' : ''}" style="${prompt === 'impact' ? 'border-color:var(--brand-cerulean); background:var(--bg-tint);' : ''}" onclick="setAIPrompt('impact')">
+                  Can I afford €450 safely?
+                </button>
+                <button class="prov-tag" style="${prompt === 'stacking' ? 'border-color:var(--brand-cerulean); background:var(--bg-tint);' : ''}" onclick="setAIPrompt('stacking')">
+                  Check my cross-store debt
+                </button>
+                <button class="prov-tag" style="${prompt === 'recourse' ? 'border-color:var(--brand-cerulean); background:var(--bg-tint);' : ''}" onclick="setAIPrompt('recourse')">
+                  How do I unlock €600?
+                </button>
+              </div>
+
+              <div class="card card-tint" style="font-size:13px; line-height:1.5;">
+                ${responses[prompt]}
+              </div>
+
+              <button class="btn btn-primary" onclick="closeAllSheets()">Done</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      outlet.innerHTML = '';
+    }
+
+    /* ========================================================================
+       8. INTERACTIVE EVENT HANDLERS
+       ======================================================================== */
+    function selectPayment(method) {
+      window.brezzaState.selectedPayment = method;
+      render();
+    }
+
+    function setFlowAStep(step) {
+      window.brezzaState.flowAStep = step;
+      document.getElementById('appViewport').scrollTop = 0;
+      render();
+    }
+
+    function setTimelineMode(mode) {
+      window.brezzaState.timelineMode = mode;
+      window.brezzaState.selectedDotIndex = null;
+      render();
+    }
+
+    function inspectDot(idx, bal, isRisk) {
+      window.brezzaState.selectedDotIndex = { idx, bal, isRisk };
+      render();
+    }
+
+    function updatePrediction(val) {
+      window.brezzaState.userPrediction = Number(val);
+      render();
+    }
+
+    function revealPrediction() {
+      window.brezzaState.predictionRevealed = true;
+      render();
+    }
+
+    function updateMandateCap(val) {
+      window.brezzaState.mandate.max_amount = Number(val);
+      render();
+    }
+
+    function toggleMandateKillSwitch() {
+      const m = window.brezzaState.mandate;
+      m.status = m.status === 'ACTIVE' ? 'PAUSED' : 'ACTIVE';
+      showToast(m.status === 'PAUSED' ? 'AI Agent Autonomous Spend Paused' : 'AI Agent Resumed');
+      render();
+    }
+
+    function toggleReturnPause() {
+      window.brezzaState.returnPaused = !window.brezzaState.returnPaused;
+      showToast(window.brezzaState.returnPaused ? 'Return logged — installments frozen' : 'Installment schedule resumed');
+      render();
+    }
+
+    function updateRecourseUpfront(val) {
+      window.brezzaState.recourseUpfront = Number(val);
+      window.brezzaState.recourseApprovedAmount = null;
+      render();
+    }
+
+    function acceptRecourse(amt) {
+      window.brezzaState.recourseApprovedAmount = amt;
+      showToast(`€${amt} Split Pre-Approved!`);
+      render();
+    }
+
+    function openProvenance(source) {
+      window.brezzaState.provenanceDrawer = source;
+      render();
+    }
+
+    function openHumanReviewDrawer() {
+      window.brezzaState.humanReviewOpen = true;
+      render();
+    }
+
+    function submitHumanReview() {
+      window.brezzaState.humanReviewOpen = false;
+      window.brezzaState.humanReviewSubmitted = true;
+      showToast('Appeal sent to Giulia Conti (Milan)');
+      render();
+    }
+
+    function resetFlowB() {
+      window.brezzaState.humanReviewSubmitted = false;
+      render();
+    }
+
+    function openMandateDrawer() {
+      window.brezzaState.mandateDrawerOpen = true;
+      render();
+    }
+
+    function toggleAIAssistant(open) {
+      window.brezzaState.aiAssistantOpen = open;
+      render();
+    }
+
+    function setAIPrompt(key) {
+      window.brezzaState.aiPromptSelected = key;
+      render();
+    }
+
+    function closeAllSheets() {
+      window.brezzaState.provenanceDrawer = null;
+      window.brezzaState.humanReviewOpen = false;
+      window.brezzaState.mandateDrawerOpen = false;
+      window.brezzaState.aiAssistantOpen = false;
+      render();
+    }
+
+    function closeSheets(e) {
+      if (e.target.classList.contains('sheet-backdrop')) {
+        closeAllSheets();
+      }
+    }
+
+    /* Master Render Function */
+    function render() {
+      const data = SCENARIO_DATA[window.brezzaState.scenario];
+      const viewport = document.getElementById('appViewport');
+
+      if (window.brezzaState.activeScreen === 'onboarding') {
+        viewport.innerHTML = renderOnboarding(data);
+      } else if (window.brezzaState.activeScreen === 'home') {
+        viewport.innerHTML = renderHome(data);
+      } else if (window.brezzaState.activeScreen === 'flowA') {
+        viewport.innerHTML = renderFlowA(data);
+      } else if (window.brezzaState.activeScreen === 'flowB') {
+        viewport.innerHTML = renderFlowB(data);
+      }
+
+      renderSheets(data);
+      renderToast();
+    }
+
+    // Initialize prototype on load
+    window.onload = function () {
+      render();
+    };
+  </script>
+</body>
+</html>

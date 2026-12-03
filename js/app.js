@@ -55,116 +55,301 @@
   updateBackText();
   window.addEventListener("resize", updateBackText);
 
+  /* ---- Site SEO Defaults ---- */
+  const SITE_ORIGIN = "https://alexandruchiujdea.eu";
+  const HOME_META = {
+    title: "Alexandru-Tudor Chiujdea — UX/UI & Visual Designer",
+    description:
+      "Portfolio of Alexandru-Tudor Chiujdea — UX/UI & Visual Designer building scalable enterprise systems and interfaces. Specializing in OOUX, Lean UX, and accessible design.",
+    ogDescription:
+      "UX/UI & Visual Designer building scalable enterprise systems and interfaces.",
+    url: `${SITE_ORIGIN}/`,
+  };
+
+  function slugify(value) {
+    return String(value || "")
+      .toLowerCase()
+      .replace(/^p-/, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+
   /* ---- Build flat project list from config ---- */
   const allProjects = [
     ...projectsConfig.concepts,
     ...projectsConfig.useCases,
-  ];
+  ].map((project) => ({
+    ...project,
+    slug: project.slug || slugify(project.id || project.title),
+  }));
+
+  function getProjectPath(slug) {
+    return `/projects/${slug}`;
+  }
+
+  function extractSlugFromPath(pathname) {
+    const cleanPath = (pathname || "/").replace(/\/+$/, "");
+    const match = cleanPath.match(/^\/projects\/([^/]+)$/);
+    return match ? decodeURIComponent(match[1]).toLowerCase() : null;
+  }
+
+  function canUseHistoryApi() {
+    return window.location.protocol !== "file:" && Boolean(window.history && window.history.pushState);
+  }
+
+  function updateDocumentMeta(project) {
+    const title = project
+      ? `${project.title} — Alexandru-Tudor Chiujdea`
+      : HOME_META.title;
+    const description = project ? project.description : HOME_META.description;
+    const ogDescription = project ? project.description : HOME_META.ogDescription;
+    const canonicalUrl = project
+      ? `${SITE_ORIGIN}${getProjectPath(project.slug)}`
+      : HOME_META.url;
+
+    document.title = title;
+
+    const setMeta = (selector, attr, value) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute(attr, value);
+    };
+
+    setMeta('meta[name="description"]', "content", description);
+    setMeta('meta[property="og:title"]', "content", title);
+    setMeta('meta[property="og:description"]', "content", ogDescription);
+    setMeta('meta[property="og:url"]', "content", canonicalUrl);
+    setMeta('meta[name="twitter:title"]', "content", title);
+    setMeta('meta[name="twitter:description"]', "content", ogDescription);
+    setMeta('link[rel="canonical"]', "href", canonicalUrl);
+  }
+
+  function isModifiedClick(event) {
+    return (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    );
+  }
 
   /* ---- Dynamically render project list items ---- */
   function renderProjectList() {
     const conceptsContainer = document.getElementById("concepts-list");
     const useCasesContainer = document.getElementById("usecases-list");
 
-    projectsConfig.concepts.forEach((p) => {
-      conceptsContainer.appendChild(createProjectButton(p));
+    const conceptCount = projectsConfig.concepts.length;
+    allProjects.slice(0, conceptCount).forEach((p, idx) => {
+      conceptsContainer.appendChild(createProjectLink(p, idx));
     });
 
-    projectsConfig.useCases.forEach((p) => {
-      useCasesContainer.appendChild(createProjectButton(p));
+    allProjects.slice(conceptCount).forEach((p, idx) => {
+      useCasesContainer.appendChild(createProjectLink(p, conceptCount + idx));
     });
   }
 
-  function createProjectButton(project) {
-    const btn = document.createElement("button");
-    btn.className = "list-item project-link";
-    btn.setAttribute("data-id", project.id);
-    btn.setAttribute("aria-label", `View ${project.title} project`);
-    btn.innerHTML = `
+  function createProjectLink(project, index) {
+    const link = document.createElement("a");
+    link.className = "list-item project-link";
+    link.href = getProjectPath(project.slug);
+    link.setAttribute("data-id", project.id);
+    link.setAttribute("data-slug", project.slug);
+    link.setAttribute("aria-label", `View ${project.title} project`);
+    link.innerHTML = `
       <div class="item-left">
         <span class="item-title">${project.title}</span>
         <span class="item-desc">${project.description}</span>
       </div>
       <span class="item-meta">${project.meta}</span>
     `;
-    btn.addEventListener("click", () => {
-      const index = allProjects.findIndex((p) => p.id === project.id);
-      openProject(index);
+    link.addEventListener("click", (event) => {
+      if (isModifiedClick(event)) return;
+      event.preventDefault();
+      openProject(index, { pushHistory: true });
     });
-    return btn;
+    return link;
   }
 
   renderProjectList();
 
-  /* ---- Project Detail View ---- */
-  let currentProjectIndex = 0;
+  /* ---- Project Detail View & History Routing ---- */
+  let currentProjectIndex = -1;
+  let lastOpenedProjectId = null;
   const homeView = document.getElementById("home-view");
   const projectView = document.getElementById("project-view");
   const breadcrumbTitle = document.getElementById("breadcrumb-title");
+  const backToHomeBtn = document.getElementById("back-to-home");
+  const prevBtn = document.getElementById("nav-prev");
+  const nextBtn = document.getElementById("nav-next");
 
-  function openProject(index) {
+  function openProject(index, options = {}) {
+    const { pushHistory = true, replaceHistory = false, focusTitle = true } = options;
+    if (index < 0 || index >= allProjects.length) return;
+
     currentProjectIndex = index;
+    const project = allProjects[currentProjectIndex];
+    lastOpenedProjectId = project.id;
+
     renderProject();
+    document.documentElement.classList.add("is-project-route");
     homeView.style.display = "none";
     projectView.style.display = "block";
+    updateDocumentMeta(project);
+
+    const targetPath = getProjectPath(project.slug);
+    if (canUseHistoryApi()) {
+      const currentClean = window.location.pathname.replace(/\/+$/, "");
+      if (replaceHistory) {
+        window.history.replaceState({ projectSlug: project.slug }, "", targetPath);
+      } else if (pushHistory && currentClean !== targetPath) {
+        window.history.pushState({ projectSlug: project.slug }, "", targetPath);
+      }
+    }
+
     window.scrollTo(0, 0);
-    breadcrumbTitle.focus();
+    if (focusTitle) breadcrumbTitle.focus();
+  }
+
+  function showHome(options = {}) {
+    const {
+      pushHistory = true,
+      replaceHistory = false,
+      restoreFocus = true,
+      revealAll = true,
+    } = options;
+
+    if (modal && modal.classList.contains("is-open")) {
+      closeImageModal();
+    }
+
+    currentProjectIndex = -1;
+    document.documentElement.classList.remove("is-project-route");
+    projectView.style.display = "none";
+    homeView.style.display = "block";
+    updateDocumentMeta(null);
+
+    if (canUseHistoryApi()) {
+      if (replaceHistory) {
+        window.history.replaceState({ view: "home" }, "", "/");
+      } else if (pushHistory && window.location.pathname !== "/") {
+        window.history.pushState({ view: "home" }, "", "/");
+      }
+    }
+
+    if (revealAll) {
+      document.querySelectorAll(".fade-in-section").forEach((section) => {
+        section.classList.add("visible");
+      });
+    }
+
+    if (!options.preserveScroll) {
+      window.scrollTo(0, 0);
+    }
+    if (restoreFocus && lastOpenedProjectId) {
+      const previousProjectLink = document.querySelector(
+        `.project-link[data-id="${lastOpenedProjectId}"]`
+      );
+      if (previousProjectLink) previousProjectLink.focus();
+    }
   }
 
   window.closeProject = function () {
-    projectView.style.display = "none";
-    homeView.style.display = "block";
-    window.scrollTo(0, 0);
-    const previousProjectBtn = document.querySelector(
-      `.project-link[data-id="${allProjects[currentProjectIndex].id}"]`
-    );
-    if (previousProjectBtn) previousProjectBtn.focus();
+    showHome({ pushHistory: true, restoreFocus: true });
   };
 
   window.navigateProject = function (direction) {
     const newIndex = currentProjectIndex + direction;
     if (newIndex >= 0 && newIndex < allProjects.length) {
-      currentProjectIndex = newIndex;
-      renderProject();
-      window.scrollTo(0, 0);
-      breadcrumbTitle.focus();
+      openProject(newIndex, { pushHistory: true, focusTitle: true });
     }
   };
+
+  if (backToHomeBtn) {
+    backToHomeBtn.addEventListener("click", (event) => {
+      if (isModifiedClick(event)) return;
+      event.preventDefault();
+      showHome({ pushHistory: true, restoreFocus: true });
+    });
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", (event) => {
+      if (isModifiedClick(event)) return;
+      event.preventDefault();
+      window.navigateProject(-1);
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", (event) => {
+      if (isModifiedClick(event)) return;
+      event.preventDefault();
+      window.navigateProject(1);
+    });
+  }
 
   function renderProject() {
     const project = allProjects[currentProjectIndex];
     breadcrumbTitle.textContent = project.title;
     document.getElementById("project-body-content").innerHTML = project.html;
 
-    const prevBtn = document.getElementById("nav-prev");
-    const nextBtn = document.getElementById("nav-next");
-
     if (currentProjectIndex > 0) {
+      const prevProject = allProjects[currentProjectIndex - 1];
       prevBtn.style.visibility = "visible";
-      document.getElementById("nav-prev-title").textContent =
-        allProjects[currentProjectIndex - 1].title;
-      prevBtn.setAttribute(
-        "aria-label",
-        `Previous Project: ${allProjects[currentProjectIndex - 1].title}`
-      );
+      prevBtn.href = getProjectPath(prevProject.slug);
+      document.getElementById("nav-prev-title").textContent = prevProject.title;
+      prevBtn.setAttribute("aria-label", `Previous Project: ${prevProject.title}`);
     } else {
       prevBtn.style.visibility = "hidden";
+      prevBtn.removeAttribute("href");
     }
 
     if (currentProjectIndex < allProjects.length - 1) {
+      const nextProject = allProjects[currentProjectIndex + 1];
       nextBtn.style.visibility = "visible";
-      document.getElementById("nav-next-title").textContent =
-        allProjects[currentProjectIndex + 1].title;
-      nextBtn.setAttribute(
-        "aria-label",
-        `Next Project: ${allProjects[currentProjectIndex + 1].title}`
-      );
+      nextBtn.href = getProjectPath(nextProject.slug);
+      document.getElementById("nav-next-title").textContent = nextProject.title;
+      nextBtn.setAttribute("aria-label", `Next Project: ${nextProject.title}`);
     } else {
       nextBtn.style.visibility = "hidden";
+      nextBtn.removeAttribute("href");
     }
 
     attachImageModalTriggers();
   }
+
+  function syncRouteFromLocation(options = {}) {
+    const { isInitial = false } = options;
+    const slug = extractSlugFromPath(window.location.pathname);
+
+    if (slug) {
+      const matchIndex = allProjects.findIndex((p) => p.slug === slug);
+      if (matchIndex !== -1) {
+        openProject(matchIndex, {
+          pushHistory: false,
+          replaceHistory: isInitial,
+          focusTitle: !isInitial,
+        });
+        return;
+      }
+      // Unknown slug: gracefully route back to home
+      showHome({ pushHistory: false, replaceHistory: true, restoreFocus: false, revealAll: !isInitial });
+      return;
+    }
+
+    showHome({
+      pushHistory: false,
+      replaceHistory: false,
+      restoreFocus: !isInitial,
+      revealAll: !isInitial,
+      preserveScroll: isInitial,
+    });
+  }
+
+  window.addEventListener("popstate", () => {
+    syncRouteFromLocation({ isInitial: false });
+  });
 
   /* ---- Image Modal Lightbox Logic ---- */
   const modal = document.getElementById("image-modal");
@@ -374,5 +559,8 @@
       resetZoom();
     }
   });
+
+  /* ---- Initial Route Sync ---- */
+  syncRouteFromLocation({ isInitial: true });
 })();
 

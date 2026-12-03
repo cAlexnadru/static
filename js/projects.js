@@ -3,9 +3,12 @@
    ---------------------------------------------------------------------------
    To add a new project:
    1. Add an object to the appropriate array below (concepts or useCases)
-   2. Give it a unique `id` (e.g., "p-my-project")
-   3. Fill in title, description, meta, and the html content
-   4. That's it — it auto-appears on the homepage and in project navigation.
+   2. Give it a unique `id` (e.g., "p-my-project") and clean URL `slug` (e.g., "my-project")
+   3. Fill in title, description, meta, and the html content (use root-relative
+      paths like "/assets/images/..." so they work on /projects/<slug>)
+   4. Optional: run `node scripts/generate-routes.mjs` to create a static
+      `/projects/<slug>/index.html` with pre-rendered SEO meta tags
+      (404.html also handles dynamic SPA routing automatically on GitHub Pages).
    
    To reorder projects: just move the object up or down in the array.
    To remove a project: delete or comment out its object.
@@ -16,7 +19,146 @@ const projectsConfig = {
   /* ---------- Concepts (Personal Work) ---------- */
   concepts: [
     {
+      id: "p-brezza",
+      slug: "brezza",
+      title: "Brezza: Breathing Room for AI Native BNPL",
+      description: "AI-native financial wellness & BNPL experience built with OOUX, probabilistic forecasting, CCD2, and EU AI Act guardrails.",
+      meta: "Fintech & AI",
+      html: `
+        <h1>Brezza: Breathing Room for AI Native BNPL</h1>
+        <p class="project-subtitle">AI-Native Financial Wellness, OOUX Architecture & Regulatory UX (CCD2 &amp; EU AI Act)</p>
+
+        <div class="project-meta-strip">
+          <div><strong>Role:</strong> Senior UX/UI Designer &amp; Prototyper</div>
+          <div><strong>Scope:</strong> End-to-end concept, Brand Identity, OOUX Architecture, Regulatory UX (CCD2 &amp; EU AI Act), Interactive HTML/CSS/JS Prototype</div>
+          <div><strong>Tools:</strong> OOUX / ORCA, Figma, Vanilla HTML/CSS/JS, Shared JSON State Architecture</div>
+        </div>
+
+        <!-- Standalone Prototype Callout -->
+        <div class="prototype-banner">
+          <div class="prototype-badge">
+            <span class="badge-dot"></span> Standalone Interactive HTML Prototype
+          </div>
+          <p class="prototype-lead">
+            <strong>Interactive Prototype:</strong> Explore Brezza live in the 390px mobile shell below. Toggle between <strong>Solvent User</strong> and <strong>Stacked Risk User</strong>, flip between <strong>Cloud Mist</strong> (Light) and <strong>Starlit Riviera</strong> (Dark), inspect the 20-dot Quantile Dotplot, test Predict-Before-Reveal positive friction, adjust ERC-7715 AI mandates, and recalculate live counterfactual DTI to unlock approval or contest via human review.
+          </p>
+          <div class="prototype-actions">
+            <a href="/brezza.html" target="_blank" rel="noopener noreferrer" class="btn primary">Launch Standalone Prototype (Full Screen ↗)</a>
+            <a href="/prototypes/brezza/index.html" target="_blank" rel="noopener noreferrer" class="btn">Direct Folder Link ↗</a>
+          </div>
+        </div>
+
+        <!-- Live Embedded Interactive Device Frame -->
+        <div class="device-frame-wrapper">
+          <div class="device-frame-header">
+            <div class="device-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <div class="device-url-bar">brezza.html — Standalone Interactive Prototype (390×844px Shell + Presenter Controls)</div>
+            <a href="/brezza.html" target="_blank" rel="noopener noreferrer" class="device-open-btn" aria-label="Open Brezza prototype in new window">↗ Full Screen</a>
+          </div>
+          <div class="device-frame-container" style="height: 760px;">
+            <iframe src="/brezza.html" title="Brezza Interactive BNPL Prototype" loading="lazy"></iframe>
+          </div>
+          <p class="device-caption">Interactive prototype running live above. Switch between Solvent and Stacked Risk profiles in the top presenter bar to watch positive friction, Quantile Dotplots, and XAI recourse adapt in real time.</p>
+        </div>
+
+        <h2>1. The Spark: A Hot Summer in Italy and Quiet Financial Stress</h2>
+        <p>Most fintech case studies start with a market chart or a stakeholder deck. This one actually started over late evening coffees during my summer in Italy. I spend a lot of time going back and forth there, splitting days between the noise of Rome and slower afternoons down by the coast, and you start noticing how people around you really handle everyday money when you sit with them long enough.</p>
+        <p>A few of my friends there use buy now, pay later apps like Klarna all the time for normal life stuff; a new pair of shoes, a train ticket home, a small appliance for a rented flat. On the surface it looked smooth and harmless. Then one humid evening in Trastevere, a friend was scrolling through her phone looking genuinely stressed, and I saw the real hardships hiding behind those cute pastel screens. She had three overlapping plans running across different shops and had lost track of when the next chunk was coming out of her account. On top of that, she had returned a coat two weeks earlier, yet the app kept pulling installments while the refund sat frozen in support limbo. Another friend got hit with a cold, automated credit decline right at checkout; no explanation, no idea if his credit score just took a hit, and zero way to talk to an actual human about it.</p>
+        <p>Watching that happen up close stuck with me. Buy now, pay later wasn't broken because splitting a payment is inherently bad; it was broken because the interfaces were designed to hide the weight of borrowing until it was too late. Sitting out by the water a few days later, feeling that warm Mediterranean air, the name <strong>Brezza</strong> clicked. It means "breeze" in Italian, evoking lightness, clarity, and actual breathing room. I wanted to build an AI-native financial wellness and BNPL experience that feels like opening a window in a stuffy room; joyful and sunlit on the outside, deeply protective and honest underneath.</p>
+
+        <h2>2. Diagnosing the Trap: Super App Bloat vs. Human Clarity</h2>
+        <p>When I dug deeper into the research behind current BNPL platforms, the gap between marketing and reality was pretty stark. Legacy apps like Klarna have slowly morphed into noisy shopping malls; store directories, loyalty cards, promo feeds, and pre-selected credit buttons all nudging you to spend before your brain catches up.</p>
+        <p>In <em>Evil by Design</em>, Chris Nodder talks about how interfaces exploit our fast, impulsive habits, pointing out that persuasive patterns cross into manipulation the moment they serve a short-term conversion metric at the expense of the user's actual wellbeing. That is exactly what pastel-colored split pay buttons do; they mask the full cash price, hide active debt across other merchants, and turn a credit agreement into an impulse tap.</p>
+        <p>At the same time, European regulation is finally catching up to these patterns. The EU Consumer Credit Directive 2 (CCD2) and the EU AI Act are forcing a hard reset on how credit, transparency, and automated decisions have to work. Instead of treating legal compliance like boring fine print tacked onto the bottom of a modal, I treated CCD2 and the EU AI Act as my core UX requirements:</p>
+        <ul>
+          <li>Full cash price must sit visibly dominant above any split amount, paired with the mandatory Art. 8 borrowing warning ("Borrowing money costs money") and zero pre-selected payment boxes under Art. 15.</li>
+          <li>Users need clear visibility into cross-merchant debt before committing, plus a statutory Day 1 to 7 withdrawal notice under Art. 10(1).</li>
+          <li>Automated credit declines can no longer be dead ends; under CCD2 Art. 18(8), Art. 19(6), and EU AI Act Art. 86, people have the right to inspect data provenance, understand the exact decision thresholds, and contest the result through meaningful human review.</li>
+        </ul>
+
+        <h2>3. Architecture First: OOUX and Elevating the AI Mandate</h2>
+        <p>Before opening a canvas or picking a single color, I stepped back and mapped the system using Object-Oriented UX (OOUX) and the ORCA framework. One of the most grounding principles from Sophia Prater's OOUX methodology is simple:</p>
+        <blockquote>"People think in objects, not in actions. Design the objects first, then the actions."</blockquote>
+        <p>Most fintech teams jump straight into linear checkout wizards, which is how you end up with buried settings, disconnected return flows, and mysterious AI popups. When we ran noun foraging and relationship mapping for an agentic financial product, one insight changed the whole architecture: <strong>"Agentic Delegation" could not just be a hidden toggle inside account settings</strong>. It needed to be elevated into a first-class object: <strong>The AI Mandate</strong>.</p>
+        <p>Isolating the Mandate from static Accounts and fleeting Transactions gives users a real, understandable thing they can inspect, throttle, pause, or revoke without panic. Mapping the Nested Object Matrix (NOM) locked down four non-negotiable structural rules:</p>
+        <ul>
+          <li><strong>A User has many Mandates:</strong> You might delegate recurring utility checks to one assistant and a capped shopping budget to another, viewing all of them in one calm hub.</li>
+          <li><strong>A Mandate belongs to one Agent:</strong> Tight coupling stops scope creep and confused liability; an agent can never silently borrow permissions meant for a different service.</li>
+          <li><strong>A Mandate has many Transactions:</strong> Every automated action links directly back to the exact permission that authorized it, making auditing effortless.</li>
+          <li><strong>An Account has many Mandates:</strong> A single checking account can safely fund multiple bounded guardrails at once, mapped to real protocols like Open Banking VRPs, ERC-7715, and the Agentic Commerce Protocol.</li>
+        </ul>
+        <p>In the final prototype, every single OOUX object (<code>cartOrder</code>, <code>predictedState</code>, <code>delegationMandate</code>, <code>dynamicCTA</code>, and <code>xaiScorecard</code>) lives inside one shared JSON state store so the interface behaves like a living system rather than disconnected static screens.</p>
+
+        <h2>4. Visual Identity: Daylight Over Pastel Masking</h2>
+        <p>Coming back from Italy, I wanted the visual system to feel warm, airy, and unmistakably European, without slipping into the fake softness that hides debt. As Paul Rand wrote in <em>Conversations with Students</em>:</p>
+        <blockquote>"Simplicity is not the goal. It is the by-product of a good idea and modest expectations."</blockquote>
+        <p>And in <em>How Design Makes Us Think</em>, Sean Adams reminds us that visual form, color, and typography carry emotional weight before a user reads a single sentence. If a financial app looks like a candy store, people treat debt like candy. If it looks like a cold legacy bank spreadsheet, people get anxious and close it.</p>
+        <p>For Brezza, I built a dual-theme visual system inspired by the sunlit coast and calm evening air:</p>
+        <ul>
+          <li><strong>Cloud Mist (Light Mode) &amp; Starlit Riviera (Dark Mode):</strong> High luminance surfaces paired strictly with WCAG 2.2 AA dark ink contrast so numbers never fade into the background.</li>
+          <li><strong>Brand Palette &amp; Motif:</strong> Lowercase <code>brezza</code> wordmark paired with a Cerulean Breeze (<code>#0284C7</code>) and Limoncello Sun (<code>#FACC15</code>) wind wave ribbon, custom SVG Mediterranean coastal arches, lemon groves, and airy linear icons like a paper airplane with a shield.</li>
+          <li><strong>Typographic Discipline:</strong> Warm geometric display headings in <strong>Outfit</strong> paired with clean functional <strong>Plus Jakarta Sans</strong>, enforcing <code>tabular-nums</code> across every balance, chart, and interactive slider so numbers never jitter when recalculating live.</li>
+          <li><strong>Grid &amp; Rhythm:</strong> Strict 8×8px base grid with generous breathing room so every financial warning lands calmly rather than shouting at the user.</li>
+        </ul>
+        <p>As Wilbert O. Galitz puts it in <em>The Essential Guide to User Interface Design</em>:</p>
+        <blockquote>"The best interface is one that is not noticed, and one that permits the user to focus on the information and task at hand instead of the mechanisms used to present the information and perform the task."</blockquote>
+
+        <h2>5. Cutting the Bloat: Onboarding and the Liquidity Hub</h2>
+        <p>To fix the chaos I saw my friends dealing with, I stripped out every piece of super app clutter; no store directory, no sponsored shopping carousel, no loyalty wallet, and no endless login maze.</p>
+        <ol>
+          <li><strong>First Impressions &amp; 1-Step Open Banking Sync:</strong> Onboarding opens with sunlit coastal art and a plain-language promise; Brezza connects via PSD2 Open Banking to read your real cash flow instead of guessing.</li>
+          <li><strong>Safe to Spend vs. Safeguarded Essentials:</strong> Instead of showing one tempting "spending limit" that ignores your rent, the Home hub clearly separates <em>Available to Spend</em> (€2,340.00 for a solvent shopper vs. €1,210.00 for a stacked risk profile) from safeguarded rent and monthly bills.</li>
+          <li><strong>Cross-Merchant Plan Aggregation:</strong> Every active split across every store sits on one timeline, alongside a direct card for your active AI Delegation Mandate cap and instant kill switch.</li>
+        </ol>
+
+        <h2>6. Flow A: Checkout, Probabilistic Forecasting, and Positive Friction</h2>
+        <p>This flow tackles the hardest moment in BNPL; the split second at checkout where impulse usually wins. To make the prototype truly demonstrable for reviewers, I built a live top bar toggle switching between a <strong>Solvent User</strong> and a <strong>Stacked Risk User</strong>, so you can watch the exact same <code>Initiate_Checkout</code> flow adapt its friction in real time.</p>
+
+        <h3>A1. Neutral CCD2 Checkout Selector</h3>
+        <p>No pre-ticked radio buttons (CCD2 Art. 15). The full cash price (€450.00) sits bold and dominant right above the 3-month split (€150 per month), alongside the Art. 8 borrowing notice and an unmissable cross-merchant badge reminding you that you already have active plans running across stores.</p>
+
+        <h3>A2. The 6-Week Cumulative Debt Timeline (<code>PREDICTED STATE</code>)</h3>
+        <p>Numbers in a table rarely stop people from overextending. Instead, Brezza renders a 6-week liquidity curve with pinned <strong>Cash Today</strong> (€1,180) and <strong>6-Week Low</strong> (€95 on Day 28) KPIs. A solid line tracks observed history up to "Today", then shifts into a dashed forecast line with an expanding confidence band, letting you toggle between your <em>Current Baseline</em> and <em>+ This €450 Split</em>.</p>
+        <p>To avoid Deterministic Construal Error (where people mistake a single forecast line for a guaranteed future), I paired the chart with a <strong>20-Dot Quantile Dotplot</strong>. Each dot represents a 5% probability against your €250 rent and utility buffer. In Stacked Risk mode, breach dots drop below the safety line, backed by plain frequency copy explaining exactly how many out of 20 likely cash-flow scenarios dip below your €250 safety buffer.</p>
+
+        <h3>A3. Dynamic CTA, Cognitive Forcing, and Mandate Attenuation</h3>
+        <p>In <strong>Solvent Mode</strong>, the checkout stays light; a fast Tier 1 biometric confirmation lets you breeze right through.</p>
+        <p>In <strong>Stacked Risk Mode</strong>, breach risk crosses 20%, so the primary CTA enters a locked state (<code>LOCKED_PENDING_CFF</code>). Rather than scolding the user, Brezza introduces gentle, smart positive friction:</p>
+        <ul>
+          <li><strong>Predict Before Reveal:</strong> A quick interactive slider asks you to confirm your combined monthly commitment across all active plans (€320 + €150 = €470 per month) before unlocking the confirm button, breaking System 1 autopilot.</li>
+          <li><strong>ERC-7715 / ACP Mandate Attenuation Drawer:</strong> Right inside the flow, you can dial down your AI shopping assistant's autonomous allowance (for example, capping <code>max_amount</code> from €450 down to €150 per installment), shorten the expiry window, or flip a non-destructive <strong>"Pause AI Agent"</strong> toggle without permanently wiping your setup.</li>
+        </ul>
+
+        <h3>A4. Calm Confirmation and the 1-Tap Return Lifeline</h3>
+        <p>Remembering my friend stuck paying for a coat she had already mailed back, the confirmation screen and Plans tab keep a <strong>1-tap "Report a return / Pause payment"</strong> lifeline front and center, paired with explicit notice of the CCD2 Art. 10(1) Day 1 to 7 statutory withdrawal reminder. No hunting through chatbot dead ends just to freeze an installment.</p>
+
+        <h2>7. Flow B: Turning a Credit Decline Into Algorithmic Recourse</h2>
+        <p>Nothing destroys trust faster than an opaque rejection. When a user tries a €600 split and the underwriting model says no, Brezza never throws a generic red error card. Instead, it renders a relational <strong>Four-Part XAI Scorecard</strong>:</p>
+        <ol>
+          <li><strong>Clear Decision &amp; Anxiety-Reducing Microcopy:</strong> Right at the top, the verdict stays constructive: <em>"We cannot approve a €600 split today. You are eligible for up to €350 today."</em> Directly beneath it sits calm reassurance: <em>"No money was taken, and checking eligibility did not affect your credit score."</em></li>
+          <li><strong>Deterministic Rules &amp; Clickable Data Provenance:</strong> Instead of vague excuses, Brezza surfaces the exact top two breached thresholds (Projected DTI against a 35.0% limit, and concurrent active BNPL plans against a max of 2) with inspectable provenance pills for the <strong>Fabrick Open Banking Feed</strong> (synced 2 minutes ago) and the <strong>National Credit Register</strong> inquiry under CCD2 Art. 19(6).</li>
+          <li><strong>Live Counterfactual Recourse (DiCE):</strong> Knowing <em>why</em> you got declined only helps if you know <em>what changes the answer</em>. Brezza gives model-verified paths you can test live. Sliding the immediate path simulates a <strong>€350 split + €250 paid now</strong>, recalculating projected DTI in real time below 35.0% (turning green) and unlocking an <strong>"Approve €350 Split"</strong> CTA on the spot. The temporal path shows the exact wait option; waiting 14 days until an older plan closes drops DTI to 31.8%.</li>
+          <li><strong>Structured Contestation &amp; Real Human Review:</strong> Directly on the scorecard sits a zero-friction <strong>"Contest via Human Review"</strong> button fulfilling CCD2 Art. 18(8) and EU AI Act Art. 86. Rather than dumping the user into an empty comment box, it pre-populates the exact observed and inferred features that triggered the block. Users can lodge a <strong>Factual Contestation</strong> (for instance, flagging a one-off expense or internal savings transfer in the Fabrick feed) or an <strong>Authorization Contestation</strong>, attach supporting context, and receive an audit proof receipt locking the model version (<code>v4.2.1</code>), input snapshot timestamp, and review SLA.</li>
+        </ol>
+
+        <h3>Protecting the Reviewer Too: The Human Oversight Workbench</h3>
+        <p>One detail I cared deeply about was making sure "human review" isn't just theater. In the prototype, cases route to a real analyst (like <em>Giulia Conti</em> in Milan). To satisfy <strong>EU AI Act Article 14</strong> and prevent automation bias or rubber-stamping, the <strong>Human Oversight Workbench</strong> displays the applicant's written statement, supporting documents, and raw Fabrick income and expense evidence <em>before</em> revealing the AI's automated score, requiring the human analyst to log an independent judgment first.</p>
+
+        <h2>8. Building It Real: Why I Coded the Prototype</h2>
+        <p>Static wireframes are great for layout reviews, but they completely fail at testing dynamic financial psychology. You can't really feel how a Quantile Dotplot changes your gut reaction, or how a Predict-Before-Reveal slider slows your thumb down, by clicking hotspotted PNGs.</p>
+        <p>So I built Brezza as a self-contained <strong>390px mobile viewport web app</strong> in vanilla HTML, CSS, and JavaScript, driven by one reactive JSON state container. Portfolio visitors and stakeholders can toggle between <strong>Solvent Shopper</strong> and <strong>Stacked Debt Risk</strong>, flip between <strong>Cloud Mist</strong> and <strong>Starlit Riviera</strong>, slide real counterfactual numbers to watch DTI drop below 35%, and inspect how human oversight actually works in practice.</p>
+        <p>As Paul Rand famously said:</p>
+        <blockquote>"Design is so simple, that's why it is so complicated."</blockquote>
+        <p>Making an AI-driven credit app feel as effortless as a summer breeze in Italy took a lot of heavy architectural plumbing behind the scenes; strict OOUX object boundaries, probabilistic math translated into 20 honest dots, and regulatory rights woven straight into the primary UI. But when you look at the finished flow, it doesn't feel heavy or bureaucratic at all. It just feels like a product that is finally on the user's side.</p>
+      `
+    },
+    {
       id: "p-veloce",
+      slug: "veloce-rail",
       title: "Veloce // Rail: OOUX & Transit Architecture",
       description: "Re-architecting national rail ticketing & live station telemetry via OOUX, Material 3 Expressive, and WCAG 2.2 AAA.",
       meta: "Transit & OOUX",
@@ -33,8 +175,8 @@ const projectsConfig = {
             <strong>Project Overview:</strong> A complete Object-Oriented UX (OOUX), Material Design 3 Expressive, and <strong>WCAG 2.2 AAA / EN 301 549</strong> compliant mobile & desktop rail ticketing system designed to eliminate hostile linear railway database silos. Built with Vite, React 18, Tailwind CSS, and standalone HTML embeds.
           </p>
           <div class="prototype-actions">
-            <a href="demos/veloce-rail/index.html" target="_blank" rel="noopener noreferrer" class="btn primary">Launch Fullscreen App Demo (Vite + React) ↗</a>
-            <a href="veloce.html" target="_blank" rel="noopener noreferrer" class="btn">Standalone Card Embed ↗</a>
+            <a href="/demos/veloce-rail/index.html" target="_blank" rel="noopener noreferrer" class="btn primary">Launch Fullscreen App Demo (Vite + React) ↗</a>
+            <a href="/veloce.html" target="_blank" rel="noopener noreferrer" class="btn">Standalone Card Embed ↗</a>
             <a href="https://github.com/cAlexnadru/veloce-rail-ooux" target="_blank" rel="noopener noreferrer" class="btn">GitHub Repository ↗</a>
             <a href="https://docs.google.com/document/d/1zOR19xR4WKmk8rKsT_dh0wvG9a-up2bDLVY9ClBnMP4/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn">Master Spec (Google Doc) ↗</a>
           </div>
@@ -49,10 +191,10 @@ const projectsConfig = {
               <span class="dot green"></span>
             </div>
             <div class="device-url-bar">veloce.html — Interactive Live Component (OOUX + M3 Expressive)</div>
-            <a href="demos/veloce-rail/index.html" target="_blank" rel="noopener noreferrer" class="device-open-btn" aria-label="Open full demo in new window">↗ Fullscreen App</a>
+            <a href="/demos/veloce-rail/index.html" target="_blank" rel="noopener noreferrer" class="device-open-btn" aria-label="Open full demo in new window">↗ Fullscreen App</a>
           </div>
           <div class="device-frame-container" style="height: 620px;">
-            <iframe src="veloce.html" title="Veloce // Rail Interactive Live Component" loading="lazy"></iframe>
+            <iframe src="/veloce.html" title="Veloce // Rail Interactive Live Component" loading="lazy"></iframe>
           </div>
           <p class="device-caption">Interactive component running live above. Try toggling Track Switch (11→14), Tunnel 0G Mode, Flip 180° Reversal, Seat 11B auto-increment, and Digital Check-In.</p>
         </div>
@@ -257,6 +399,7 @@ const projectsConfig = {
     },
     {
       id: "p-mello",
+      slug: "mello",
       title: "Mello: Soft Thoughts, Clear Steps",
       description: "Sensory-first zero-friction task unfolding utility powered by headless Gemini JSON.",
       meta: "AI & OOUX",
@@ -273,9 +416,9 @@ const projectsConfig = {
             <strong>Prototype Notice:</strong> This is a standalone interactive HTML prototype designed and created with <strong>Google Antigravity</strong> and <strong>Gemini</strong>. It runs entirely in the browser with full offline simulation of Gemini JSON parsing, local state persistence, contextual AI subtask generation, custom tag studio, and multi-channel export.
           </p>
           <div class="prototype-actions">
-            <a href="mello.html" target="_blank" rel="noopener noreferrer" class="btn primary">Launch Standalone Prototype (Full Screen ↗)</a>
+            <a href="/mello.html" target="_blank" rel="noopener noreferrer" class="btn primary">Launch Standalone Prototype (Full Screen ↗)</a>
             <a href="https://github.com/cAlexnadru/mello-task-organizer" target="_blank" rel="noopener noreferrer" class="btn">GitHub Repository ↗</a>
-            <a href="prototypes/mello/index.html" target="_blank" rel="noopener noreferrer" class="btn">Direct Folder Link</a>
+            <a href="/prototypes/mello/index.html" target="_blank" rel="noopener noreferrer" class="btn">Direct Folder Link</a>
           </div>
         </div>
 
@@ -288,10 +431,10 @@ const projectsConfig = {
               <span class="dot green"></span>
             </div>
             <div class="device-url-bar">mello.html — Standalone Interactive Prototype (Antigravity & Gemini)</div>
-            <a href="mello.html" target="_blank" rel="noopener noreferrer" class="device-open-btn" aria-label="Open in new window">↗ Full Screen</a>
+            <a href="/mello.html" target="_blank" rel="noopener noreferrer" class="device-open-btn" aria-label="Open in new window">↗ Full Screen</a>
           </div>
           <div class="device-frame-container">
-            <iframe src="mello.html" title="Mello Interactive Prototype" loading="lazy"></iframe>
+            <iframe src="/mello.html" title="Mello Interactive Prototype" loading="lazy"></iframe>
           </div>
           <p class="device-caption">Interactive prototype embedded above. Click or tap to try onboarding, thought unfolding, voice sheet preview, "+ AI Step", Tag Studio, and export flows.</p>
         </div>
@@ -569,6 +712,7 @@ const projectsConfig = {
     },
     {
       id: "p-ooux",
+      slug: "ooux-sandbox",
       title: "OOUX Component Sandbox",
       description: "Interactive Object-Oriented UX pattern library.",
       meta: "2023",
@@ -579,6 +723,7 @@ const projectsConfig = {
     },
     {
       id: "p-3d",
+      slug: "3d-visual-exploration",
       title: "3D Visual Exploration",
       description: "Concept renders bridging 3D assets and UI.",
       meta: "2022",
@@ -593,6 +738,7 @@ const projectsConfig = {
   useCases: [
     {
       id: "p-grid",
+      slug: "grid-infrastructure",
       title: "GRID Unified Infrastructure Software",
       description: "Unifying disparate legacy modules into a single, scalable dashboard.",
       meta: "Enterprise B2B",
@@ -605,7 +751,7 @@ const projectsConfig = {
         <h2>Unified Monitoring & System Health</h2>
         <p><strong>The Strategy:</strong> The legacy system lacked a "birds-eye view," forcing users to hunt for errors across multiple tabs. I designed a centralized Monitoring Dashboard that aggregates real-time metrics into visual heatmaps and trend charts.</p>
         <figure>
-          <img src="assets/images/image 2388.png" alt="GRID Unified Monitoring & System Health Dashboard" loading="lazy">
+          <img src="/assets/images/image 2388.png" alt="GRID Unified Monitoring & System Health Dashboard" loading="lazy">
           <figcaption>Centralized Monitoring Dashboard aggregating real-time facility KPIs, temperature overlays, and system state timeline.</figcaption>
         </figure>
         <p><strong>The UI:</strong> Utilizing a "Bento Box" layout, I prioritized the most critical infrastructure KPIs; Energy Usage, Air Quality, and Occupancy; ensuring the most vital information is never more than a glance away.</p>
@@ -615,7 +761,7 @@ const projectsConfig = {
         <p><strong>Focus:</strong> Frictionless entry into a complex system.</p>
         <p><strong>The Strategy:</strong> I replaced a cluttered, error-prone legacy landing page with a purposeful "Zero State" to guide new users toward their first success metric.</p>
         <figure>
-          <img src="assets/images/image 2389.png" alt="GRID Onboarding and Zero State Screen" loading="lazy">
+          <img src="/assets/images/image 2389.png" alt="GRID Onboarding and Zero State Screen" loading="lazy">
           <figcaption>Clean, distraction-free zero state prompting setup of initial facility operations.</figcaption>
         </figure>
         <p><strong>The UI:</strong> A high-contrast "Start New Facility Setup" CTA centers the user's primary objective, reducing the cognitive load typical of infrastructure software.</p>
@@ -625,7 +771,7 @@ const projectsConfig = {
         <p><strong>Focus:</strong> Translating technical data into human action.</p>
         <p><strong>The Strategy:</strong> Using OOUX, I grouped hundreds of raw data points into actionable "Objects": HVAC, Lighting, and Ventilation.</p>
         <figure>
-          <img src="assets/images/image 2390.png" alt="GRID Control Hub Interface" loading="lazy">
+          <img src="/assets/images/image 2390.png" alt="GRID Control Hub Interface" loading="lazy">
           <figcaption>Control Hub: Object-first direct controls with high-affordance sliders and safety lock mechanisms.</figcaption>
         </figure>
         <p><strong>The UI:</strong> Replaced manual text entry with high-affordance sliders and status toggles for real-time adjustments.</p>
@@ -635,7 +781,7 @@ const projectsConfig = {
         <p><strong>Focus:</strong> Organizing the "Engine Room" without breaking the backend.</p>
         <p><strong>The Strategy:</strong> Unified disparate legacy data (Pressure, CO2, Humidity) into a standardized, sortable table architecture.</p>
         <figure>
-          <img src="assets/images/image 2391.png" alt="GRID Alerts Hub and Notifications Overview" loading="lazy">
+          <img src="/assets/images/image 2391.png" alt="GRID Alerts Hub and Notifications Overview" loading="lazy">
           <figcaption>Alerts Hub: System notifications, severity levels (Critical, Warning), and batch acknowledgment workflow.</figcaption>
         </figure>
         <p><strong>The UI:</strong> Implemented color-coded Status Badges (Active, Error, Draft) to enable "at-a-glance" system health checks.</p>
@@ -645,7 +791,7 @@ const projectsConfig = {
         <p><strong>Focus:</strong> Empowering non-technical users with "If/Then" logic.</p>
         <p><strong>The Strategy:</strong> I transformed complex scripting requirements into a natural language automation builder.</p>
         <figure>
-          <img src="assets/images/image 2392.png" alt="GRID Automation Rules Table and Logic Configuration" loading="lazy">
+          <img src="/assets/images/image 2392.png" alt="GRID Automation Rules Table and Logic Configuration" loading="lazy">
           <figcaption>Natural language automation builder translating complex trigger/action conditions into clear rules.</figcaption>
         </figure>
         <p><strong>The UI:</strong> Clear triggers (e.g., If CO2 > 1000ppm) and actions (e.g., Then Set HVAC to High) allow facility managers to "program" their buildings without code.</p>
@@ -655,7 +801,7 @@ const projectsConfig = {
         <p><strong>Focus:</strong> Secure scalability for enterprise clients.</p>
         <p><strong>The Strategy:</strong> Scaled the system for multi-user environments by introducing granular role-based access.</p>
         <figure>
-          <img src="assets/images/image 2393.png" alt="GRID User and Role Management Interface" loading="lazy">
+          <img src="/assets/images/image 2393.png" alt="GRID User and Role Management Interface" loading="lazy">
           <figcaption>User & Role Governance: Administrator overview, access levels, and security audit guidelines.</figcaption>
         </figure>
         <p><strong>The UI:</strong> Dashboard-style summaries provide administrators with an immediate view of user distribution (Admins vs. Managers).</p>
@@ -666,6 +812,7 @@ const projectsConfig = {
     },
     {
       id: "p-pulsar",
+      slug: "pulsar-recruiter",
       title: "PULSAR Recruiter Intelligence",
       description: "AI-first orchestration validating candidate knowledge before the first interview.",
       meta: "HR Tech",
@@ -681,7 +828,7 @@ const projectsConfig = {
         <h2>The PULSAR Landing Page (The Entryway)</h2>
         <p><strong>The Problem:</strong> Traditional AI hiring tools often feel cold and opaque. Recruiters fear losing the "human touch," while job seekers worry their resumes are disappearing into a "black hole".</p>
         <figure>
-          <img src="assets/images/image 9.png" alt="PULSAR Marketing Landing Page" loading="lazy">
+          <img src="/assets/images/image 9.png" alt="PULSAR Marketing Landing Page" loading="lazy">
           <figcaption>Split-screen landing page highlighting 98.5% AI match success rate and social proof cards.</figcaption>
         </figure>
         <p><strong>The Solution:</strong> We designed the landing page to lead with Data-Backed Success. By placing verified match rates (98.5%) and high-volume placement stats (50K+) directly in the hero section, we establish immediate credibility.</p>
@@ -690,7 +837,7 @@ const projectsConfig = {
         <h2>Recruiter Overview (The Command Center)</h2>
         <p><strong>The Problem:</strong> The "Morning Information Overload". Recruiters typically start their day by jumping between three or four different tabs, leading to a "cold start" where critical hiring bottlenecks are missed in the noise.</p>
         <figure>
-          <img src="assets/images/image 10.png" alt="PULSAR Recruiter Overview Dashboard" loading="lazy">
+          <img src="/assets/images/image 10.png" alt="PULSAR Recruiter Overview Dashboard" loading="lazy">
           <figcaption>Recruiter Command Center: High-level KPI strip, talent pool industry breakdowns, and contextual AI coaching pro-tip.</figcaption>
         </figure>
         <p><strong>The Solution:</strong> We created a high-level KPI Strip at the top of the dashboard allowing the user to immediately see active jobs (23), total applicants (1,847), and upcoming interviews (156) without clicking a single menu item.</p>
@@ -700,7 +847,7 @@ const projectsConfig = {
         <h2>Candidate Pipeline (The Engine)</h2>
         <p><strong>The Problem:</strong> The "Bottleneck" Blindspot. In high-volume hiring, it is often unclear exactly where candidates are getting stuck.</p>
         <figure>
-          <img src="assets/images/image 11.png" alt="PULSAR Candidate Pipeline with Match Scores" loading="lazy">
+          <img src="/assets/images/image 11.png" alt="PULSAR Candidate Pipeline with Match Scores" loading="lazy">
           <figcaption>Candidate Pipeline: Tabbed progress counts, AI Match & Test Score circular badges, and bulk actions.</figcaption>
         </figure>
         <p><strong>The Solution:</strong> The Pipeline view uses a Tabbed Navigation System that doubles as a progress bar, showing a live count so the user sees exactly where the "weight" of the pipeline is currently sitting.</p>
@@ -710,7 +857,7 @@ const projectsConfig = {
         <h2>Recruitment Analytics (The Brain)</h2>
         <p><strong>1. The Problem:</strong> "Data Rich, Insight Poor". Recruitment data is often presented in boring spreadsheets that don't tell a story.</p>
         <figure>
-          <img src="assets/images/image 12.png" alt="PULSAR Recruitment Analytics Suite" loading="lazy">
+          <img src="/assets/images/image 12.png" alt="PULSAR Recruitment Analytics Suite" loading="lazy">
           <figcaption>Recruitment Analytics Suite: Conversion funnel, sourcing channel ROI breakdown, and speed telemetry.</figcaption>
         </figure>
         <p><strong>2. The Solution:</strong> Interactive Funnel and Sourcing ROI. We designed a Three-Tiered Analytics Suite (Recruitment Funnel, Sourcing Channels, Pipeline Speed) to visualize conversion rates, platform quality, and time-to-hire.</p>
@@ -730,6 +877,7 @@ const projectsConfig = {
     },
     {
       id: "p-apexnest",
+      slug: "apexnest-mortgage",
       title: "ApexNest Mortgage",
       description: "A full-lifecycle digital mortgage platform replacing the traditional 3-6 month \"black box\".",
       meta: "Fintech",
@@ -761,32 +909,32 @@ const projectsConfig = {
         <h2>4. Visual Flavor & Mobile Experience</h2>
         <p><strong>Landing & Authentication:</strong> A "Value-First" landing page features a prominent Instant Estimate card that requires no account creation, reducing the barrier to entry and achieving an 85% completion rate. The UI uses Rich Indigo for authority and Face ID for bank-grade security.</p>
         <figure>
-          <img src="assets/images/image 2386.png" alt="ApexNest Landing, Authentication, and Onboarding Flows" loading="lazy">
+          <img src="/assets/images/image 2386.png" alt="ApexNest Landing, Authentication, and Onboarding Flows" loading="lazy">
           <figcaption>Landing, 3-step account creation with optional ID pre-fill, and value proposition onboarding carousel.</figcaption>
         </figure>
 
         <p><strong>Application Wizard & Progress:</strong> A 5-stage wizard with a Progress Stepper keeps users engaged through progressive disclosure. The vertical document list uses AI detection to provide instant feedback on uploads. Soft cards with rounded corners and Forest Green buttons create a sense of stability.</p>
         <figure>
-          <img src="assets/images/image 2387.png" alt="ApexNest Application Wizard, AIP Approval, and Document Uploads" loading="lazy">
+          <img src="/assets/images/image 2387.png" alt="ApexNest Application Wizard, AIP Approval, and Document Uploads" loading="lazy">
           <figcaption>Application flow: personal details, loan requirements, Approval in Principle confirmation, and document upload checklist.</figcaption>
         </figure>
 
         <p><strong>Financial Management & Insights:</strong> An interactive Overpayment Simulator and detailed payment history transform a static debt into a dynamic savings journey, increasing monthly active users to 78%. A vertical timeline utilizes semantic color badges (Vibrant Green, Professional Red) for instant clarity.</p>
         <figure>
-          <img src="assets/images/image 2385.png" alt="ApexNest Mortgage Dashboard, Overpayment Calculator, and Payment History" loading="lazy">
+          <img src="/assets/images/image 2385.png" alt="ApexNest Mortgage Dashboard, Overpayment Calculator, and Payment History" loading="lazy">
           <figcaption>Mortgage active management: live balance, interactive overpayment simulator, interest breakdown, and payment timeline.</figcaption>
         </figure>
 
         <p><strong>User Profile & Co-Applicant Management:</strong> A centralized settings hub displays Co-Applicant status, resolving the coordination nightmare. Following OOUX, minimalist list items with chevron indicators ensure smooth navigation and WCAG compliance.</p>
         <figure>
-          <img src="assets/images/image 2383.png" alt="ApexNest User Profile, Settings, and Payment Methods" loading="lazy">
+          <img src="/assets/images/image 2383.png" alt="ApexNest User Profile, Settings, and Payment Methods" loading="lazy">
           <figcaption>Account hub: Co-applicant management, profile details, linked banking methods, and preference settings.</figcaption>
         </figure>
 
         <h2>5. The Back Office (ApexNest VAP)</h2>
         <p>The Verification & Administration Portal (VAP) is designed for high-density information processing and speed.</p>
         <figure>
-          <img src="assets/images/image 2384.png" alt="ApexNest Verification and Administration Portal (VAP)" loading="lazy">
+          <img src="/assets/images/image 2384.png" alt="ApexNest Verification and Administration Portal (VAP)" loading="lazy">
           <figcaption>ApexNest VAP: Operational KPI overview, AI-assisted document verification triage, and client pipeline management.</figcaption>
         </figure>
         <p><strong>Operational Overview:</strong> A high-density dashboard shows Total Clients, AI Flags, and a live "Recent Activity" feed. Administrators get a "God-view" to prioritize tasks, focusing only on cases with low-confidence document detections. The wide-screen layout uses professional muted grays to highlight critical status indicators.</p>

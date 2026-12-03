@@ -9,26 +9,26 @@
   <meta name="description" content="Portfolio of Alexandru-Tudor Chiujdea — UX/UI & Visual Designer building scalable enterprise systems and interfaces. Specializing in OOUX, Lean UX, and accessible design.">
   <meta name="author" content="Alexandru-Tudor Chiujdea">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href=""><!-- TODO: Set your domain here, e.g. https://chiujdea.com -->
+  <link rel="canonical" href="https://alexandruchiujdea.eu/">
 
   <!-- Open Graph (Social sharing) -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Alexandru-Tudor Chiujdea — UX/UI & Visual Designer">
   <meta property="og:description" content="UX/UI & Visual Designer building scalable enterprise systems and interfaces.">
-  <meta property="og:image" content="assets/images/og-image.png"><!-- TODO: Add a 1200x630 social preview image -->
-  <meta property="og:url" content=""><!-- TODO: Set your domain -->
+  <meta property="og:image" content="https://alexandruchiujdea.eu/assets/images/og-image.png">
+  <meta property="og:url" content="https://alexandruchiujdea.eu/">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Alexandru-Tudor Chiujdea — UX/UI & Visual Designer">
   <meta name="twitter:description" content="UX/UI & Visual Designer building scalable enterprise systems and interfaces.">
 
-  <!-- Favicon — TODO: Replace with your actual favicon files -->
-  <link rel="icon" href="assets/favicon.ico" sizes="any">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <!-- Favicon -->
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 
-  <!-- Theme: prevent FOUC (flash of unstyled content) -->
+  <!-- Theme & Route bootstrap: prevent FOUC and restore GitHub Pages 404 SPA redirects -->
   <script>
     (function() {
       var storedTheme = localStorage.getItem('theme');
@@ -39,11 +39,32 @@
       } else {
         document.documentElement.setAttribute('data-theme', 'light');
       }
+
+      // Restore clean URL if redirected from 404.html on static hosting
+      try {
+        var redirectedPath = sessionStorage.getItem('spa:redirect');
+        if (redirectedPath) {
+          sessionStorage.removeItem('spa:redirect');
+          if (redirectedPath !== window.location.pathname + window.location.search + window.location.hash) {
+            window.history.replaceState(null, '', redirectedPath);
+          }
+        }
+      } catch (e) {}
+
+      var params = new URLSearchParams(window.location.search);
+      var routeParam = params.get('p');
+      if (routeParam && routeParam.charAt(0) === '/') {
+        window.history.replaceState(null, '', routeParam);
+      }
+
+      if (/^\/projects\/[^/]+\/?$/.test(window.location.pathname)) {
+        document.documentElement.classList.add('is-project-route');
+      }
     })();
   </script>
 
   <!-- Styles -->
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 
@@ -68,7 +89,7 @@
         <p class="tagline">UX/UI & Visual Designer building scalable enterprise systems and interfaces.</p>
         <div class="link-row">
           <a href="mailto:alextudorchiujdea@gmail.com" class="btn primary">Email Me</a>
-          <a href="assets/docs/Alexandru_Chiujdea_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn">My Resume</a>
+          <a href="/assets/docs/Alexandru_Chiujdea_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn">My Resume</a>
           <a href="https://www.linkedin.com/in/alexandru-tudor-chiujdea/" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn</a>
           <a href="https://www.behance.net/dudthyawesome" target="_blank" rel="noopener noreferrer" class="btn">Behance</a>
           <a href="https://ixdf.org/members/alexandru-chiujdea?r=alexandru-chiujdea" target="_blank" rel="noopener noreferrer" class="btn">IxDF</a>
@@ -154,7 +175,7 @@
       <footer class="fade-in-section main-footer">
         <div class="link-row">
           <a href="mailto:alextudorchiujdea@gmail.com" class="btn primary">Email</a>
-          <a href="assets/docs/Alexandru_Chiujdea_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn">My Resume</a>
+          <a href="/assets/docs/Alexandru_Chiujdea_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn">My Resume</a>
           <a href="https://www.linkedin.com/in/alexandru-tudor-chiujdea/" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn</a>
           <a href="https://www.behance.net/dudthyawesome" target="_blank" rel="noopener noreferrer" class="btn">Behance</a>
         </div>
@@ -172,10 +193,10 @@
          ================================================================ -->
     <div id="project-view" aria-live="polite">
       <nav class="sticky-nav">
-        <button class="back-btn" onclick="closeProject()" aria-label="Go back to home page">
+        <a href="/" class="back-btn" id="back-to-home" aria-label="Go back to home page">
           <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
           <span style="display:none;" id="desktop-back-text">Projects /</span>
-        </button>
+        </a>
         <span class="breadcrumb-title" id="breadcrumb-title" tabindex="-1">Project Name</span>
       </nav>
 
@@ -184,14 +205,14 @@
       </div>
 
       <div class="project-nav-footer">
-        <button class="nav-btn prev" id="nav-prev" onclick="navigateProject(-1)">
+        <a href="/" class="nav-btn prev" id="nav-prev">
           <span class="nav-label" aria-hidden="true">&larr; Prev</span>
           <span class="nav-title" id="nav-prev-title">Previous Project</span>
-        </button>
-        <button class="nav-btn next" id="nav-next" onclick="navigateProject(1)">
+        </a>
+        <a href="/" class="nav-btn next" id="nav-next">
           <span class="nav-label" aria-hidden="true">Next &rarr;</span>
           <span class="nav-title" id="nav-next-title">Next Project</span>
-        </button>
+        </a>
       </div>
     </div>
 
@@ -225,7 +246,7 @@
   </div>
 
   <!-- Scripts: data first, then app logic -->
-  <script src="js/projects.js"></script>
-  <script src="js/app.js"></script>
+  <script src="/js/projects.js"></script>
+  <script src="/js/app.js"></script>
 </body>
 </html>
