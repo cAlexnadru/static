@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OOUX Component Sandbox</title>
+  <!-- Google Fonts: Geist, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & 8PX BASE GRID
+       High-contrast architectural light theme (WCAG 2.2 AA/AAA compliant)
+       ========================================================================== */
+    :root {
+      --bg-canvas: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-muted: #E2E8F0;
+
+      --ink-primary: #0F172A;   /* 17.4:1 on #FFF */
+      --ink-secondary: #334155; /* 10.2:1 on #FFF */
+      --ink-muted: #475569;     /* 7.5:1 on #FFF (AAA) */
+
+      --border-default: #CBD5E1;
+      --border-strong: #94A3B8;
+      --border-focus: #1D4ED8;
+
+      /* Status colors (AAA/AA contrast on light pills & white surfaces) */
+      --status-ok-bg: #ECFDF5;
+      --status-ok-text: #065F46;
+      --status-ok-border: #6EE7B7;
+
+      --status-warn-bg: #FFFBEB;
+      --status-warn-text: #92400E;
+      --status-warn-border: #FCD34D;
+
+      --status-err-bg: #FEF2F2;
+      --status-err-text: #991B1B;
+      --status-err-border: #FCA5A5;
+
+      --status-info-bg: #EFF6FF;
+      --status-info-text: #1E40AF;
+      --status-info-border: #93C5FD;
+
+      /* OOUX X-Ray Colors */
+      --ooux-object: #1D4ED8;     /* Blue */
+      --ooux-object-bg: #DBEAFE;
+      --ooux-rel: #6D28D9;        /* Purple */
+      --ooux-rel-bg: #EDE9FE;
+      --ooux-cta: #047857;        /* Green */
+      --ooux-cta-bg: #D1FAE5;
+      --ooux-attr: #B45309;       /* Amber */
+      --ooux-attr-bg: #FEF3C7;
+
+      /* Spacing (8px base) */
+      --sp-1: 8px;
+      --sp-2: 16px;
+      --sp-3: 24px;
+      --sp-4: 32px;
+
+      /* Typography */
+      --font-heading: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Focus visibility for keyboard users (WCAG 2.2) */
+    :focus-visible {
+      outline: 3px solid var(--border-focus);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       2. LAYOUT & HEADER
+       ========================================================================== */
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* WCAG 2.2 8px Grid Overlay */
+    body.wcag-audit .app-shell::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 900;
+      background-image:
+        linear-gradient(to right, rgba(29, 78, 216, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(29, 78, 216, 0.08) 1px, transparent 1px);
+      background-size: 8px 8px;
+    }
+
+    .top-header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-default);
+      padding: var(--sp-2) var(--sp-3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-2);
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--sp-2);
+    }
+
+    .brand-block h1 {
+      font-family: var(--font-heading);
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .brand-block p {
+      margin: 4px 0 0 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-2);
+      padding-top: var(--sp-1);
+      border-top: 1px solid var(--bg-muted);
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--sp-1);
+    }
+
+    .control-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+
+    /* Minimum 44x44px interactive targets */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      position: relative;
+      user-select: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      background: var(--bg-subtle);
+    }
+
+    .btn-mode[aria-pressed="true"] {
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      border-color: var(--ink-primary);
+    }
+
+    .btn-mode[data-mode="fault"][aria-pressed="true"] {
+      background: var(--status-err-text);
+      border-color: var(--status-err-text);
+    }
+
+    .btn-mode[data-mode="offline"][aria-pressed="true"] {
+      background: var(--status-warn-text);
+      border-color: var(--status-warn-text);
+    }
+
+    .btn-audit[aria-pressed="true"] {
+      background: var(--status-info-bg);
+      color: var(--status-info-text);
+      border-color: var(--status-info-text);
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      border-color: var(--ink-primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #1E293B;
+      border-color: #1E293B;
+    }
+
+    /* System Banner for Offline / Latency / Fault */
+    .system-banner {
+      display: none;
+      max-width: 1440px;
+      width: calc(100% - 48px);
+      margin: var(--sp-2) auto 0 auto;
+      padding: 12px var(--sp-2);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-default);
+      font-size: 13px;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-2);
+    }
+
+    .system-banner.visible {
+      display: flex;
+    }
+
+    .system-banner.banner-warn {
+      background: var(--status-warn-bg);
+      color: var(--status-warn-text);
+      border-color: var(--status-warn-border);
+    }
+
+    .system-banner.banner-info {
+      background: var(--status-info-bg);
+      color: var(--status-info-text);
+      border-color: var(--status-info-border);
+    }
+
+    .system-banner.banner-err {
+      background: var(--status-err-bg);
+      color: var(--status-err-text);
+      border-color: var(--status-err-border);
+    }
+
+    /* ==========================================================================
+       3. MAIN WORKSPACE (24px GAPS)
+       ========================================================================== */
+    .workspace {
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: var(--sp-3);
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(340px, 1fr);
+      gap: var(--sp-3);
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        padding: var(--sp-2);
+      }
+      .system-banner {
+        width: calc(100% - 32px);
+      }
+    }
+
+    .playground-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--sp-1);
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0;
+      color: var(--ink-primary);
+    }
+
+    .section-sub {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-3);
+    }
+
+    /* ==========================================================================
+       4. OBJECT CARDS
+       ========================================================================== */
+    .object-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: var(--sp-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-2);
+      position: relative;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .object-card.selected {
+      border-color: var(--ink-primary);
+      box-shadow: 0 0 0 1px var(--ink-primary);
+    }
+
+    .object-card.rel-highlighted {
+      border-color: var(--ooux-rel);
+      box-shadow: 0 0 0 2px var(--ooux-rel);
+    }
+
+    .object-card.fault-active {
+      border-color: var(--status-err-text);
+      background: #FFFDFD;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--sp-2);
+      padding-bottom: var(--sp-2);
+      border-bottom: 1px solid var(--bg-muted);
+    }
+
+    .card-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .object-id-row {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-1);
+      flex-wrap: wrap;
+    }
+
+    .mono-id {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: 4px;
+      color: var(--ink-secondary);
+    }
+
+    .card-title {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink-primary);
+    }
+
+    .card-header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-1);
+    }
+
+    /* Status Pill */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .status-ok {
+      background: var(--status-ok-bg);
+      color: var(--status-ok-text);
+      border-color: var(--status-ok-border);
+    }
+
+    .status-warn {
+      background: var(--status-warn-bg);
+      color: var(--status-warn-text);
+      border-color: var(--status-warn-border);
+    }
+
+    .status-err {
+      background: var(--status-err-bg);
+      color: var(--status-err-text);
+      border-color: var(--status-err-border);
+    }
+
+    .status-info {
+      background: var(--status-info-bg);
+      color: var(--status-info-text);
+      border-color: var(--status-info-border);
+    }
+
+    /* Attributes Grid */
+    .attr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: var(--sp-2);
+    }
+
+    .attr-box {
+      background: var(--bg-canvas);
+      border: 1px solid var(--bg-muted);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: relative;
+    }
+
+    .attr-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .attr-value {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .attr-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    /* Inline Fault Notice (Non-blocking) */
+    .inline-fault {
+      display: none;
+      background: var(--status-err-bg);
+      border: 1px solid var(--status-err-border);
+      border-radius: var(--radius-md);
+      padding: var(--sp-2);
+      color: var(--status-err-text);
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .inline-fault.visible {
+      display: flex;
+    }
+
+    .inline-fault-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .inline-fault p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-primary);
+    }
+
+    /* Direct Manipulation Controls Row */
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-2);
+      padding-top: var(--sp-1);
+    }
+
+    .stepper-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 4px;
+    }
+
+    .stepper-readout {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      min-width: 84px;
+      text-align: center;
+      color: var(--ink-primary);
+    }
+
+    .segmented-group {
+      display: inline-flex;
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-canvas);
+    }
+
+    .segmented-group .btn {
+      border: none;
+      border-right: 1px solid var(--border-default);
+      border-radius: 0;
+      background: transparent;
+      padding: 0 12px;
+    }
+
+    .segmented-group .btn:last-child {
+      border-right: none;
+    }
+
+    .segmented-group .btn[aria-pressed="true"] {
+      background: var(--ink-primary);
+      color: #FFFFFF;
+    }
+
+    /* Inline Calm Feedback Line */
+    .calm-feedback {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      min-height: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .calm-feedback.pending {
+      color: var(--status-info-text);
+      font-weight: 600;
+    }
+
+    .calm-feedback.cached {
+      color: var(--status-warn-text);
+    }
+
+    /* Relationships Bar */
+    .rel-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--sp-1);
+      padding-top: var(--sp-2);
+      border-top: 1px solid var(--bg-muted);
+    }
+
+    .rel-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+
+    .rel-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .rel-chip:hover {
+      border-color: var(--ooux-rel);
+      background: var(--ooux-rel-bg);
+      color: var(--ooux-rel);
+    }
+
+    /* Progressive Disclosure Checklist (Work Order) */
+    .disclosure-panel {
+      border-top: 1px solid var(--bg-muted);
+      padding-top: var(--sp-2);
+      display: none;
+      flex-direction: column;
+      gap: var(--sp-1);
+    }
+
+    .disclosure-panel.open {
+      display: flex;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 44px;
+      padding: 8px 12px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--bg-muted);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--ink-primary);
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       5. RIGHT INSPECTOR PANEL (ORCA, STATE MACHINE, BOOK RECEIPTS)
+       ========================================================================== */
+    .inspector-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 136px;
+      max-height: calc(100vh - 160px);
+      overflow: hidden;
+    }
+
+    @media (max-width: 1024px) {
+      .inspector-panel {
+        position: static;
+        max-height: none;
+      }
+    }
+
+    .inspector-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--border-default);
+      background: var(--bg-canvas);
+    }
+
+    .tab-btn {
+      min-height: 48px;
+      border: none;
+      border-right: 1px solid var(--border-default);
+      background: transparent;
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 0 8px;
+    }
+
+    .tab-btn:last-child {
+      border-right: none;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      box-shadow: inset 0 -3px 0 var(--ink-primary);
+    }
+
+    .inspector-body {
+      padding: var(--sp-3);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-2);
+    }
+
+    .tab-pane {
+      display: none;
+      flex-direction: column;
+      gap: var(--sp-2);
+    }
+
+    .tab-pane.active {
+      display: flex;
+    }
+
+    /* ORCA Matrix Blocks */
+    .orca-section {
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .orca-header {
+      padding: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .orca-o .orca-header { background: var(--ooux-object-bg); color: var(--ooux-object); }
+    .orca-r .orca-header { background: var(--ooux-rel-bg); color: var(--ooux-rel); }
+    .orca-c .orca-header { background: var(--ooux-cta-bg); color: var(--ooux-cta); }
+    .orca-a .orca-header { background: var(--ooux-attr-bg); color: var(--ooux-attr); }
+
+    .orca-list {
+      list-style: none;
+      margin: 0;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .orca-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      border-bottom: 1px solid var(--bg-subtle);
+      padding-bottom: 6px;
+    }
+
+    .orca-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .orca-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      background: var(--bg-subtle);
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    /* State Machine Log */
+    .state-log-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--sp-1);
+    }
+
+    .state-log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .log-entry {
+      padding: 10px 12px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--bg-muted);
+      border-left: 3px solid var(--ink-primary);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .log-entry.log-pending { border-left-color: var(--status-info-text); }
+    .log-entry.log-warn { border-left-color: var(--status-warn-text); }
+    .log-entry.log-err { border-left-color: var(--status-err-text); }
+    .log-entry.log-ok { border-left-color: var(--status-ok-text); }
+
+    .log-time {
+      color: var(--ink-muted);
+      font-size: 11px;
+    }
+
+    .log-transition {
+      color: var(--ink-primary);
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    /* Book Receipts */
+    .quote-card {
+      padding: var(--sp-2);
+      background: var(--bg-canvas);
+      border: 1px solid var(--bg-muted);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quote-text {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    .quote-author {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .quote-note {
+      margin: 0;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      border-top: 1px solid var(--bg-muted);
+      padding-top: 8px;
+    }
+
+    /* ==========================================================================
+       6. OOUX X-RAY OVERLAY MODE
+       ========================================================================== */
+    .xray-badge {
+      display: none;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+      pointer-events: none;
+    }
+
+    body.ooux-xray .xray-badge {
+      display: inline-block;
+    }
+
+    body.ooux-xray [data-ooux="object"] {
+      outline: 2px dashed var(--ooux-object);
+      outline-offset: 2px;
+    }
+    .xray-badge.b-obj { background: var(--ooux-object); color: #FFF; }
+
+    body.ooux-xray [data-ooux="relationship"] {
+      outline: 2px solid var(--ooux-rel);
+      outline-offset: 1px;
+    }
+    .xray-badge.b-rel { background: var(--ooux-rel); color: #FFF; }
+
+    body.ooux-xray [data-ooux="cta"] {
+      outline: 2px solid var(--ooux-cta);
+      outline-offset: 1px;
+    }
+    .xray-badge.b-cta { background: var(--ooux-cta); color: #FFF; }
+
+    body.ooux-xray [data-ooux="attribute"] {
+      outline: 1px dashed var(--ooux-attr);
+      background: #FFFBEB;
+    }
+    .xray-badge.b-attr { background: var(--ooux-attr); color: #FFF; }
+
+    /* ==========================================================================
+       7. WCAG 2.2 AUDIT OVERLAY MODE
+       ========================================================================== */
+    .wcag-badge {
+      display: none;
+      position: absolute;
+      top: -10px;
+      right: 6px;
+      background: #0F172A;
+      color: #38BDF8;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 3px;
+      z-index: 50;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    body.wcag-audit .wcag-badge {
+      display: inline-block;
+    }
+
+    body.wcag-audit .btn,
+    body.wcag-audit .rel-chip,
+    body.wcag-audit .tab-btn,
+    body.wcag-audit .checklist-item {
+      box-shadow: inset 0 0 0 1px rgba(2, 132, 199, 0.7);
+    }
+
+    .audit-legend {
+      display: none;
+      max-width: 1440px;
+      width: calc(100% - 48px);
+      margin: var(--sp-2) auto 0 auto;
+      padding: 10px var(--sp-2);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      flex-wrap: wrap;
+      gap: var(--sp-2);
+      align-items: center;
+    }
+
+    body.ooux-xray #xray-legend,
+    body.wcag-audit #wcag-legend {
+      display: flex;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP HEADER BAR -->
+    <header class="top-header">
+      <div class="header-inner">
+        <div class="header-top-row">
+          <div class="brand-block">
+            <h1>OOUX Component Sandbox</h1>
+            <p>testing objects, states and edge cases in code so devs dont have to guess from static figma frames</p>
+          </div>
+          <div class="control-group" role="group" aria-label="Audit Overlays">
+            <span class="control-label">Audits:</span>
+            <button type="button" class="btn btn-audit" id="toggle-xray" aria-pressed="false">
+              OOUX X-Ray
+              <span class="wcag-badge">44px · 8.5:1</span>
+            </button>
+            <button type="button" class="btn btn-audit" id="toggle-wcag" aria-pressed="false">
+              WCAG 2.2 Grid &amp; Targets
+              <span class="wcag-badge">44px · 8.5:1</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <div class="control-group" role="group" aria-label="Simulation Mode">
+            <span class="control-label">Mode:</span>
+            <button type="button" class="btn btn-mode" data-mode="live" aria-pressed="true">Live Sim</button>
+            <button type="button" class="btn btn-mode" data-mode="latency" aria-pressed="false">High Latency 1200ms</button>
+            <button type="button" class="btn btn-mode" data-mode="offline" aria-pressed="false">Degraded / Offline</button>
+            <button type="button" class="btn btn-mode" data-mode="fault" aria-pressed="false">Fault Injection</button>
+          </div>
+          <div class="section-sub" id="telemetry-clock">Telemetry tick: active (2500ms)</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- AUDIT LEGENDS -->
+    <div class="audit-legend" id="xray-legend" aria-live="polite">
+      <strong>OOUX X-Ray Active:</strong>
+      <span class="xray-badge b-obj" style="display:inline-block">Object</span>
+      <span class="xray-badge b-rel" style="display:inline-block">Relationship</span>
+      <span class="xray-badge b-cta" style="display:inline-block">CTA</span>
+      <span class="xray-badge b-attr" style="display:inline-block">Attribute</span>
+      <span style="color:var(--ink-muted)">Click any object card to inspect its ORCA matrix on the right.</span>
+    </div>
+
+    <div class="audit-legend" id="wcag-legend" aria-live="polite">
+      <strong>WCAG 2.2 Audit Active:</strong>
+      <span>8px baseline grid visible</span>
+      <span>|</span>
+      <span>Min target size: 44x44px enforced</span>
+      <span>|</span>
+      <span>Ink contrast: #0F172A on #FFFFFF (17.4:1 AAA)</span>
+    </div>
+
+    <!-- SYSTEM MODE BANNER -->
+    <div class="system-banner" id="system-banner" role="status" aria-live="polite">
+      <span id="banner-text"></span>
+      <span class="mono-id" id="banner-tag"></span>
+    </div>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="workspace">
+      <!-- LEFT: INTERACTIVE OBJECT CARDS -->
+      <section class="playground-col" aria-label="Object Playground">
+        <div class="section-header">
+          <h2 class="section-title">Domain Objects &amp; Direct Manipulation</h2>
+          <span class="section-sub">3 linked objects · metric units only</span>
+        </div>
+
+        <div class="cards-grid">
+          <!-- OBJECT 1: HVAC CHILLER UNIT (CH-04) -->
+          <article class="object-card selected" id="card-ch04" data-object-id="ch04" data-ooux="object">
+            <div class="card-header">
+              <div class="card-title-group">
+                <div class="object-id-row">
+                  <span class="mono-id">CH-04</span>
+                  <span class="xray-badge b-obj">Object: Asset</span>
+                  <span class="status-pill status-ok" id="ch04-status-pill">
+                    <span class="status-dot"></span>
+                    <span id="ch04-status-text">Online</span>
+                  </span>
+                </div>
+                <h3 class="card-title">HVAC Chiller Unit</h3>
+              </div>
+              <div class="card-header-actions">
+                <button type="button" class="btn" onclick="selectObject('ch04')">
+                  Inspect ORCA
+                  <span class="wcag-badge">44px</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Inline Non-blocking Fault Banner -->
+            <div class="inline-fault" id="ch04-fault-box" role="alert">
+              <div class="inline-fault-title">Fault Detected: Condenser Pressure Spike</div>
+              <p>Pressure crossed 3.8 bar threshold. Chiller stays readable and local override is still available. No blocking modal needed.</p>
+              <div class="control-group">
+                <button type="button" class="btn btn-primary" id="btn-escalate-wo" data-ooux="cta">
+                  Escalate to Work Order WO-819
+                  <span class="xray-badge b-cta">CTA</span>
+                </button>
+                <button type="button" class="btn" id="btn-clear-fault" data-ooux="cta">
+                  Acknowledge &amp; Reset
+                </button>
+              </div>
+            </div>
+
+            <!-- Attributes -->
+            <div class="attr-grid">
+              <div class="attr-box" data-ooux="attribute">
+                <span class="attr-label">Supply Temp <span class="xray-badge b-attr">Attr</span></span>
+                <span class="attr-value" id="ch04-temp">18.4 °C</span>
+                <span class="attr-meta">Target: <span id="ch04-setpoint-meta">18.5 °C</span></span>
+              </div>
+              <div class="attr-box" data-ooux="attribute">
+                <span class="attr-label">Line Pressure <span class="xray-badge b-attr">Attr</span></span>
+                <span class="attr-value" id="ch04-pressure">2.4 bar</span>
+                <span class="attr-meta">Nominal: 2.0 to 3.0 bar</span>
+              </div>
+              <div class="attr-box" data-ooux="attribute">
+                <span class="attr-label">Power Draw <span class="xray-badge b-attr">Attr</span></span>
+                <span class="attr-value" id="ch04-power">14.2 kW</span>
+                <span class="attr-meta">Mode: <span id="ch04-mode-meta">Auto</span></span>
+              </div>
+            </div>
+
+            <!-- Direct Manipulation CTAs -->
+            <div class="cta-row">
+              <div class="stepper-group" data-ooux="cta" aria-label="Setpoint control">
+                <button type="button" class="btn" id="btn-sp-down" aria-label="Decrease setpoint by 0.5 degrees Celsius">
+                  -0.5 °C
+                  <span class="wcag-badge">44px</span>
+                </button>
+                <span class="stepper-readout" id="ch04-setpoint">18.5 °C</span>
+                <button type="button" class="btn" id="btn-sp-up" aria-label="Increase setpoint by 0.5 degrees Celsius">
+                  +0.5 °C
+                  <span class="wcag-badge">44px</span>
+                </button>
+                <span class="xray-badge b-cta">CTA</span>
+              </div>
+
+              <div class="segmented-group" data-ooux="cta" role="group" aria-label="Operating mode">
+                <button type="button" class="btn ch04-mode-btn" data-val="Auto" aria-pressed="true">Auto</button>
+                <button type="button" class="btn ch04-mode-btn" data-val="Eco" aria-pressed="false">Eco</button>
+                <button type="button" class="btn ch04-mode-btn" data-val="Override" aria-pressed="false">Override</button>
+              </div>
+            </div>
+
+            <div class="calm-feedback" id="ch04-feedback">Ready. Direct edits commit immediately in Live Sim.</div>
+
+            <!-- Relationships -->
+            <div class="rel-bar">
+              <span class="rel-label">Linked:</span>
+              <button type="button" class="rel-chip" data-ooux="relationship" onclick="highlightRelated('gw02', 'ch04')">
+                Parent Gateway: GW-02
+                <span class="xray-badge b-rel">Rel</span>
+              </button>
+              <button type="button" class="rel-chip" data-ooux="relationship" onclick="highlightRelated('wo819', 'ch04')">
+                Active Work Order: WO-819
+                <span class="xray-badge b-rel">Rel</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- OBJECT 2: TELEMETRY GATEWAY (GW-02) -->
+          <article class="object-card" id="card-gw02" data-object-id="gw02" data-ooux="object">
+            <div class="card-header">
+              <div class="card-title-group">
+                <div class="object-id-row">
+                  <span class="mono-id">GW-02</span>
+                  <span class="xray-badge b-obj">Object: Gateway</span>
+                  <span class="status-pill status-ok" id="gw02-status-pill">
+                    <span class="status-dot"></span>
+                    <span id="gw02-status-text">Connected</span>
+                  </span>
+                </div>
+                <h3 class="card-title">Telemetry Gateway</h3>
+              </div>
+              <div class="card-header-actions">
+                <button type="button" class="btn" onclick="selectObject('gw02')">
+                  Inspect ORCA
+                  <span class="wcag-badge">44px</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="attr-grid">
+              <div class="attr-box" data-ooux="attribute">
+                <span class="attr-label">Uptime <span class="xray-badge b-attr">Attr</span></span>
+                <span class="attr-value" id="gw02-uptime">99.94%</span>
+                <span class="attr-meta">30 day rolling</span>
+              </div>
+              <div class="attr-box" data-ooux="attribute">
+                <span class="attr-label">Packet Loss <span class="xray-badge b-attr">Attr</span></span>
+                <span class="attr-value" id="gw02-loss">0.2%</span>
+                <span class="attr-meta">Last ping: <span id="gw02-ping-ms">24 ms</span></span>
+              </div>
+              <div class="attr-box" data-ooux="attribute">
+                <span class="attr-label">Connected Assets <span class="xray-badge b-attr">Attr</span></span>
+                <span class="attr-value">3</span>
+                <span class="attr-meta">Protocol: MQTT</span>
+              </div>
+            </div>
+
+            <div class="cta-row">
+              <button type="button" class="btn" id="btn-gw-ping" data-ooux="cta">
+                Ping / Reconnect Node
+                <span class="xray-badge b-cta">CTA</span>
+                <span class="wcag-badge">44px</span>
+              </button>
+              <div class="calm-feedback" id="gw02-feedback">Broker synced. No queued messages.</div>
+            </div>
+
+            <div class="rel-bar">
+              <span class="rel-label">Linked:</span>
+              <button type="button" class="rel-chip" data-ooux="relationship" onclick="highlightRelated('ch04', 'gw02')">
+                Child Asset: CH-04 (1 of 3)
+                <span class="xray-badge b-rel">Rel</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- OBJECT 3: WORK ORDER (WO-819) -->
+          <article class="object-card" id="card-wo819" data-object-id="wo819" data-ooux="object">
+            <div class="card-header">
+              <div class="card-title-group">
+                <div class="object-id-row">
+                  <span class="mono-id">WO-819</span>
+                  <span class="xray-badge b-obj">Object: Ticket</span>
+                  <span class="status-pill status-warn" id="wo819-status-pill">
+                    <span class="status-dot"></span>
+                    <span id="wo819-status-text">Open</span>
+                  </span>
+                </div>
+                <h3 class="card-title">Work Order: Pressure Sensor Calibration</h3>
+              </div>
+              <div class="card-header-actions">
+                <button type="button" class="btn" onclick="selectObject('wo819')">
+                  Inspect ORCA
+                  <span class="wcag-badge">44px</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="attr-grid">
+              <div class="attr-box" data-ooux="attribute">
+                <span class="attr-label">Priority <span class="xray-badge b-attr">Attr</span></span>
+                <span class="attr-value" id="wo819-priority">High</span>
+                <span class="attr-meta">SLA: 4h response</span>
+              </div>
+              <div class="attr-box" data-ooux="attribute">
+                <span class="attr-label">Assigned Tech <span class="xray-badge b-attr">Attr</span></span>
+                <span class="attr-value" id="wo819-tech" style="font-size:15px;">Unassigned</span>
+                <span class="attr-meta">Zone B maintenance</span>
+              </div>
+              <div class="attr-box" data-ooux="attribute">
+                <span class="attr-label">Checklist <span class="xray-badge b-attr">Attr</span></span>
+                <span class="attr-value" id="wo819-check-count">1 / 3</span>
+                <span class="attr-meta">Inline disclosure</span>
+              </div>
+            </div>
+
+            <div class="cta-row">
+              <div class="segmented-group" data-ooux="cta" role="group" aria-label="Work order status">
+                <button type="button" class="btn wo-status-btn" data-val="Open" aria-pressed="true">Open</button>
+                <button type="button" class="btn wo-status-btn" data-val="In Progress" aria-pressed="false">In Progress</button>
+                <button type="button" class="btn wo-status-btn" data-val="Resolved" aria-pressed="false">Resolved</button>
+              </div>
+
+              <div class="control-group">
+                <button type="button" class="btn" id="btn-wo-assign" data-ooux="cta">
+                  Assign M. Popescu
+                  <span class="xray-badge b-cta">CTA</span>
+                </button>
+                <button type="button" class="btn" id="btn-wo-drawer" aria-expanded="false" aria-controls="wo-checklist">
+                  Checklist (1/3)
+                </button>
+              </div>
+            </div>
+
+            <!-- Progressive Disclosure Drawer -->
+            <div class="disclosure-panel" id="wo-checklist">
+              <label class="checklist-item">
+                <input type="checkbox" class="wo-check" checked />
+                <span>Verify baseline manifold pressure at 2.4 bar</span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" class="wo-check" />
+                <span>Inspect glycol valve actuator response time (ms)</span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" class="wo-check" />
+                <span>Confirm MQTT telemetry packet sync with GW-02</span>
+              </label>
+            </div>
+
+            <div class="calm-feedback" id="wo819-feedback">Status changes update locally and sync when online.</div>
+
+            <div class="rel-bar">
+              <span class="rel-label">Linked:</span>
+              <button type="button" class="rel-chip" data-ooux="relationship" onclick="highlightRelated('ch04', 'wo819')">
+                Linked Asset: CH-04
+                <span class="xray-badge b-rel">Rel</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- RIGHT: ORCA INSPECTOR PANEL -->
+      <aside class="inspector-panel" aria-label="ORCA Object Matrix and Design Rationale">
+        <div class="inspector-tabs" role="tablist">
+          <button type="button" class="tab-btn" role="tab" id="tab-orca" aria-selected="true" aria-controls="pane-orca">
+            Object Map (ORCA)
+          </button>
+          <button type="button" class="tab-btn" role="tab" id="tab-state" aria-selected="false" aria-controls="pane-state">
+            State Machine
+          </button>
+          <button type="button" class="tab-btn" role="tab" id="tab-quotes" aria-selected="false" aria-controls="pane-quotes">
+            Book Receipts
+          </button>
+        </div>
+
+        <div class="inspector-body">
+          <!-- TAB 1: ORCA MATRIX -->
+          <div class="tab-pane active" id="pane-orca" role="tabpanel" aria-labelledby="tab-orca">
+            <div id="orca-content">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+
+          <!-- TAB 2: STATE MACHINE LOG -->
+          <div class="tab-pane" id="pane-state" role="tabpanel" aria-labelledby="tab-state">
+            <div class="state-log-header">
+              <span class="section-sub">Live transition history</span>
+              <button type="button" class="btn" id="btn-clear-log" style="min-height:44px;">Clear Log</button>
+            </div>
+            <div class="state-log-list" id="state-log-list" aria-live="polite">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+
+          <!-- TAB 3: BOOK RECEIPTS -->
+          <div class="tab-pane" id="pane-quotes" role="tabpanel" aria-labelledby="tab-quotes">
+            <div class="quote-card">
+              <p class="quote-text">"Show me your flowchart and conceal your tables, and I shall continue to be mystified. Show me your tables, and I won't usually need your flowchart; it'll be obvious."</p>
+              <span class="quote-author">Frederick P. Brooks Jr. (in Designing the Internet of Things)</span>
+              <p class="quote-note">This is why we map objects and attributes before drawing screens. Once the data model is clear, the UI structure is obvious.</p>
+            </div>
+
+            <div class="quote-card">
+              <p class="quote-text">"Everything hangs on something else."</p>
+              <span class="quote-author">Ray Eames (The Designer Says)</span>
+              <p class="quote-note">A chiller does not exist in a vacuum. It hangs on a gateway and a work order. Click any relationship chip to see how they connect.</p>
+            </div>
+
+            <div class="quote-card">
+              <p class="quote-text">"Calm technology engages both the center and the periphery of our attention, and in fact moves back and forth between the two."</p>
+              <span class="quote-author">Mark Weiser &amp; John Seely Brown (in Designing the Internet of Things)</span>
+              <p class="quote-note">Notice there are zero blocking popups or red sirens here. Even in fault mode, the alert stays inline so you can keep reading telemetry.</p>
+            </div>
+
+            <div class="quote-card">
+              <p class="quote-text">"Complex things may require explanation, but simple things should not. When simple things need pictures, labels, or instructions, the design has failed."</p>
+              <span class="quote-author">Donald Norman (in Designing the Internet of Things)</span>
+              <p class="quote-note">No hover traps or hidden tooltips. If a stepper changes the setpoint by 0.5 °C, the button just says +0.5 °C.</p>
+            </div>
+
+            <div class="quote-card">
+              <p class="quote-text">"Graphic design... is not good design if it is irrelevant."</p>
+              <span class="quote-author">Paul Rand (Thoughts on Design)</span>
+              <p class="quote-note">High contrast, 8px grid, monospace numbers so columns do not jitter during live updates. Everything has a job.</p>
+            </div>
+
+            <div class="quote-card">
+              <p class="quote-text">"Make your own tools."</p>
+              <span class="quote-author">Bruce Mau (The Designer Says)</span>
+              <p class="quote-note">Static mockups lie about latency and offline states. Writing a small sandbox in vanilla code saves everyone time.</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       APPLICATION STATE & ORCA DEFINITIONS
+       ========================================================================== */
+    const appState = {
+      mode: 'live', // 'live' | 'latency' | 'offline' | 'fault'
+      selectedObject: 'ch04',
+      ch04: {
+        temp: 18.4,
+        setpoint: 18.5,
+        pressure: 2.4,
+        power: 14.2,
+        mode: 'Auto',
+        fault: false
+      },
+      gw02: {
+        uptime: 99.94,
+        loss: 0.2,
+        pingMs: 24
+      },
+      wo819: {
+        status: 'Open',
+        priority: 'High',
+        tech: 'Unassigned'
+      }
+    };
+
+    const orcaDefinitions = {
+      ch04: {
+        name: 'HVAC Chiller Unit (CH-04)',
+        role: 'Primary physical IoT asset',
+        relationships: [
+          { target: 'Telemetry Gateway (GW-02)', cardinality: 'Many-to-1' },
+          { target: 'Work Order (WO-819)', cardinality: '1-to-Many' }
+        ],
+        ctas: [
+          { action: 'Adjust Setpoint (+/- 0.5 °C)', guard: 'Disabled when Offline; Optimistic on Latency' },
+          { action: 'Switch Mode (Auto / Eco / Override)', guard: 'Disabled when Offline' },
+          { action: 'Escalate Fault to Work Order', guard: 'Visible only in Fault state' }
+        ],
+        attributes: [
+          { name: 'Supply Temp (°C)', type: 'Core Telemetry' },
+          { name: 'Line Pressure (bar)', type: 'Core Telemetry' },
+          { name: 'Power Draw (kW)', type: 'Core Telemetry' },
+          { name: 'Asset ID (CH-04)', type: 'Metadata' }
+        ]
+      },
+      gw02: {
+        name: 'Telemetry Gateway (GW-02)',
+        role: 'Edge MQTT bridge node',
+        relationships: [
+          { target: 'HVAC Chiller Unit (CH-04)', cardinality: '1-to-Many (3 assets)' }
+        ],
+        ctas: [
+          { action: 'Ping / Reconnect Node', guard: 'Respects 1200ms latency; Calm inline status' }
+        ],
+        attributes: [
+          { name: 'Uptime (%)', type: 'Core Telemetry' },
+          { name: 'Packet Loss (%)', type: 'Core Telemetry' },
+          { name: 'Last Ping (ms)', type: 'Core Telemetry' },
+          { name: 'Protocol (MQTT)', type: 'Metadata' }
+        ]
+      },
+      wo819: {
+        name: 'Work Order (WO-819)',
+        role: 'Maintenance ticket & checklist',
+        relationships: [
+          { target: 'HVAC Chiller Unit (CH-04)', cardinality: 'Many-to-1' }
+        ],
+        ctas: [
+          { action: 'Switch Status (Open / In Progress / Resolved)', guard: 'Direct manipulation' },
+          { action: 'Assign / Unassign Tech', guard: 'Disabled when Offline' },
+          { action: 'Toggle Calibration Checklist', guard: 'Local progressive disclosure' }
+        ],
+        attributes: [
+          { name: 'Priority (High / Critical)', type: 'Core Content' },
+          { name: 'Assigned Tech', type: 'Core Content' },
+          { name: 'SLA Window', type: 'Metadata' }
+        ]
+      }
+    };
+
+    /* ==========================================================================
+       STATE MACHINE LOGGER
+       ========================================================================== */
+    function logTransition(entity, transition, level = 'ok') {
+      const list = document.getElementById('state-log-list');
+      const now = new Date();
+      const timeStr = now.toTimeString().split(' ')[0];
+
+      const item = document.createElement('div');
+      item.className = `log-entry log-${level}`;
+      item.innerHTML = `
+        <span class="log-time">${timeStr} · ${entity}</span>
+        <span class="log-transition">${transition}</span>
+      `;
+      list.prepend(item);
+
+      // Keep log tidy (max 25 entries)
+      while (list.children.length > 25) {
+        list.removeChild(list.lastChild);
+      }
+    }
+
+    /* ==========================================================================
+       ORCA INSPECTOR RENDERER
+       ========================================================================== */
+    function selectObject(objId) {
+      appState.selectedObject = objId;
+      document.querySelectorAll('.object-card').forEach(c => {
+        c.classList.toggle('selected', c.dataset.objectId === objId);
+      });
+
+      const def = orcaDefinitions[objId];
+      const container = document.getElementById('orca-content');
+
+      container.innerHTML = `
+        <div class="orca-section orca-o">
+          <div class="orca-header">
+            <span>O · Object</span>
+            <span>${objId.toUpperCase()}</span>
+          </div>
+          <ul class="orca-list">
+            <li><strong>${def.name}</strong> <span class="orca-tag">${def.role}</span></li>
+          </ul>
+        </div>
+
+        <div class="orca-section orca-r">
+          <div class="orca-header">
+            <span>R · Relationships</span>
+            <span>${def.relationships.length} linked</span>
+          </div>
+          <ul class="orca-list">
+            ${def.relationships.map(r => `
+              <li><span>${r.target}</span> <span class="orca-tag">${r.cardinality}</span></li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <div class="orca-section orca-c">
+          <div class="orca-header">
+            <span>C · Calls to Action</span>
+            <span>${def.ctas.length} actions</span>
+          </div>
+          <ul class="orca-list">
+            ${def.ctas.map(c => `
+              <li>
+                <div>
+                  <div><strong>${c.action}</strong></div>
+                  <div style="font-size:11px;color:var(--ink-muted);margin-top:2px;">Guard: ${c.guard}</div>
+                </div>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <div class="orca-section orca-a">
+          <div class="orca-header">
+            <span>A · Attributes</span>
+            <span>${def.attributes.length} fields</span>
+          </div>
+          <ul class="orca-list">
+            ${def.attributes.map(a => `
+              <li><span>${a.name}</span> <span class="orca-tag">${a.type}</span></li>
+            `).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       RELATIONSHIP HIGHLIGHTING
+       ========================================================================== */
+    function highlightRelated(targetId, sourceId) {
+      document.querySelectorAll('.object-card').forEach(c => c.classList.remove('rel-highlighted'));
+      const targetCard = document.getElementById(`card-${targetId}`);
+      if (targetCard) {
+        targetCard.classList.add('rel-highlighted');
+        targetCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        selectObject(targetId);
+        logTransition('RELATIONSHIP', `${sourceId.toUpperCase()} -> NAVIGATE_LINKED -> ${targetId.toUpperCase()}`, 'ok');
+        setTimeout(() => targetCard.classList.remove('rel-highlighted'), 2200);
+      }
+    }
+
+    /* ==========================================================================
+       LATENCY / MUTATION HELPER
+       ========================================================================== */
+    function runMutation(entity, feedbackElId, pendingText, commitFn) {
+      const fb = document.getElementById(feedbackElId);
+
+      if (appState.mode === 'offline') {
+        fb.textContent = 'Blocked: System is offline. Cached read data remains available.';
+        fb.className = 'calm-feedback cached';
+        logTransition(entity, 'WRITE_ATTEMPT -> REJECTED (OFFLINE_DEGRADED)', 'warn');
+        return;
+      }
+
+      if (appState.mode === 'latency') {
+        fb.textContent = `Optimistic update pending (1200ms simulated latency)...`;
+        fb.className = 'calm-feedback pending';
+        logTransition(entity, `IDLE -> OPTIMISTIC_PENDING (1200ms) [${pendingText}]`, 'pending');
+
+        setTimeout(() => {
+          if (appState.mode === 'offline') {
+            fb.textContent = 'Sync rolled back: connection dropped during request.';
+            fb.className = 'calm-feedback cached';
+            logTransition(entity, 'OPTIMISTIC_PENDING -> ROLLED_BACK (OFFLINE)', 'err');
+            return;
+          }
+          commitFn();
+          fb.textContent = `Committed after 1200ms latency.`;
+          fb.className = 'calm-feedback';
+          logTransition(entity, `OPTIMISTIC_PENDING -> COMMITTED [${pendingText}]`, 'ok');
+        }, 1200);
+      } else {
+        commitFn();
+        fb.textContent = `Committed (${pendingText}).`;
+        fb.className = 'calm-feedback';
+        logTransition(entity, `IDLE -> COMMITTED [${pendingText}]`, 'ok');
+      }
+    }
+
+    /* ==========================================================================
+       MODE SWITCHER (LIVE / LATENCY / OFFLINE / FAULT)
+       ========================================================================== */
+    function setMode(newMode) {
+      const prevMode = appState.mode;
+      appState.mode = newMode;
+
+      document.querySelectorAll('.btn-mode').forEach(btn => {
+        btn.setAttribute('aria-pressed', btn.dataset.mode === newMode ? 'true' : 'false');
+      });
+
+      const banner = document.getElementById('system-banner');
+      const bannerText = document.getElementById('banner-text');
+      const bannerTag = document.getElementById('banner-tag');
+      const clock = document.getElementById('telemetry-clock');
+
+      const isOffline = newMode === 'offline';
+      const isFault = newMode === 'fault';
+
+      // Toggle write buttons in offline mode (graceful degradation)
+      const writeControls = [
+        'btn-sp-down', 'btn-sp-up', 'btn-gw-ping', 'btn-wo-assign',
+        ...Array.from(document.querySelectorAll('.ch04-mode-btn')).map(el => el),
+        ...Array.from(document.querySelectorAll('.wo-status-btn')).map(el => el)
+      ];
+
+      writeControls.forEach(item => {
+        const el = typeof item === 'string' ? document.getElementById(item) : item;
+        if (el) el.disabled = isOffline;
+      });
+
+      // Update status pills
+      const chPill = document.getElementById('ch04-status-pill');
+      const chText = document.getElementById('ch04-status-text');
+      const gwPill = document.getElementById('gw02-status-pill');
+      const gwText = document.getElementById('gw02-status-text');
+      const faultBox = document.getElementById('ch04-fault-box');
+      const chCard = document.getElementById('card-ch04');
+
+      // Reset fault visuals first
+      faultBox.classList.remove('visible');
+      chCard.classList.remove('fault-active');
+      appState.ch04.fault = false;
+
+      if (newMode === 'live') {
+        banner.className = 'system-banner';
+        clock.textContent = 'Telemetry tick: active (2500ms)';
+        chPill.className = 'status-pill status-ok';
+        chText.textContent = 'Online';
+        gwPill.className = 'status-pill status-ok';
+        gwText.textContent = 'Connected';
+        document.getElementById('ch04-feedback').textContent = 'Ready. Direct edits commit immediately in Live Sim.';
+        document.getElementById('ch04-feedback').className = 'calm-feedback';
+      } else if (newMode === 'latency') {
+        banner.className = 'system-banner visible banner-info';
+        bannerText.textContent = 'High Latency Mode: remote writes delay by 1200ms with optimistic pending feedback.';
+        bannerTag.textContent = 'RTT: 1200 ms';
+        clock.textContent = 'Telemetry tick: delayed (1200ms RTT)';
+        chPill.className = 'status-pill status-ok';
+        chText.textContent = 'Online (Slow)';
+        gwPill.className = 'status-pill status-info';
+        gwText.textContent = 'High Latency';
+      } else if (newMode === 'offline') {
+        banner.className = 'system-banner visible banner-warn';
+        bannerText.textContent = 'Degraded / Offline Mode: remote write CTAs are disabled, but last cached telemetry stays readable.';
+        bannerTag.textContent = 'CACHED READ-ONLY';
+        clock.textContent = 'Telemetry tick: paused (cached)';
+        chPill.className = 'status-pill status-warn';
+        chText.textContent = 'Offline (Cached)';
+        gwPill.className = 'status-pill status-warn';
+        gwText.textContent = 'Disconnected';
+        document.getElementById('ch04-feedback').textContent = 'Offline: showing last cached values. Writes locked.';
+        document.getElementById('ch04-feedback').className = 'calm-feedback cached';
+      } else if (newMode === 'fault') {
+        appState.ch04.fault = true;
+        appState.ch04.pressure = 3.9;
+        document.getElementById('ch04-pressure').textContent = '3.9 bar';
+        banner.className = 'system-banner visible banner-err';
+        bannerText.textContent = 'Fault Injection Active: CH-04 condenser pressure spike. Inline recovery enabled without blocking modals.';
+        bannerTag.textContent = 'FAULT: CH-04';
+        clock.textContent = 'Telemetry tick: fault watch';
+        chPill.className = 'status-pill status-err';
+        chText.textContent = 'Fault (3.9 bar)';
+        gwPill.className = 'status-pill status-ok';
+        gwText.textContent = 'Connected';
+        faultBox.classList.add('visible');
+        chCard.classList.add('fault-active');
+      }
+
+      logTransition('SANDBOX', `${prevMode.toUpperCase()} -> ${newMode.toUpperCase()}`, isFault ? 'err' : isOffline ? 'warn' : 'ok');
+    }
+
+    /* ==========================================================================
+       EVENT LISTENERS & INTERACTIONS
+       ========================================================================== */
+    function initEvents() {
+      // Mode buttons
+      document.querySelectorAll('.btn-mode').forEach(btn => {
+        btn.addEventListener('click', () => setMode(btn.dataset.mode));
+      });
+
+      // Audit toggles
+      document.getElementById('toggle-xray').addEventListener('click', (e) => {
+        const active = document.body.classList.toggle('ooux-xray');
+        e.currentTarget.setAttribute('aria-pressed', active ? 'true' : 'false');
+        logTransition('AUDIT', `OOUX_XRAY -> ${active ? 'ENABLED' : 'DISABLED'}`, 'ok');
+      });
+
+      document.getElementById('toggle-wcag').addEventListener('click', (e) => {
+        const active = document.body.classList.toggle('wcag-audit');
+        e.currentTarget.setAttribute('aria-pressed', active ? 'true' : 'false');
+        logTransition('AUDIT', `WCAG_GRID_TARGETS -> ${active ? 'ENABLED' : 'DISABLED'}`, 'ok');
+      });
+
+      // Inspector Tabs
+      const tabs = document.querySelectorAll('.tab-btn');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+          document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+          tab.setAttribute('aria-selected', 'true');
+          document.getElementById(tab.getAttribute('aria-controls')).classList.add('active');
+        });
+      });
+
+      // Clear log
+      document.getElementById('btn-clear-log').addEventListener('click', () => {
+        document.getElementById('state-log-list').innerHTML = '';
+        logTransition('SANDBOX', 'LOG_CLEARED', 'ok');
+      });
+
+      // CH-04 Setpoint Stepper
+      const updateSetpoint = (delta) => {
+        const next = Math.round((appState.ch04.setpoint + delta) * 10) / 10;
+        if (next < 12.0 || next > 26.0) return;
+
+        // Optimistic display immediately
+        document.getElementById('ch04-setpoint').textContent = `${next.toFixed(1)} °C`;
+
+        runMutation('CH-04', 'ch04-feedback', `SETPOINT ${next.toFixed(1)} °C`, () => {
+          appState.ch04.setpoint = next;
+          document.getElementById('ch04-setpoint-meta').textContent = `${next.toFixed(1)} °C`;
+        });
+      };
+
+      document.getElementById('btn-sp-up').addEventListener('click', () => updateSetpoint(0.5));
+      document.getElementById('btn-sp-down').addEventListener('click', () => updateSetpoint(-0.5));
+
+      // CH-04 Mode Toggle
+      document.querySelectorAll('.ch04-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.val;
+          runMutation('CH-04', 'ch04-feedback', `MODE -> ${val.toUpperCase()}`, () => {
+            appState.ch04.mode = val;
+            document.querySelectorAll('.ch04-mode-btn').forEach(b => {
+              b.setAttribute('aria-pressed', b.dataset.val === val ? 'true' : 'false');
+            });
+            document.getElementById('ch04-mode-meta').textContent = val;
+          });
+        });
+      });
+
+      // CH-04 Fault Actions
+      document.getElementById('btn-escalate-wo').addEventListener('click', () => {
+        appState.wo819.priority = 'Critical';
+        document.getElementById('wo819-priority').textContent = 'Critical';
+        highlightRelated('wo819', 'ch04');
+        logTransition('CH-04', 'FAULT_ESCALATED -> WO-819 (PRIORITY: CRITICAL)', 'err');
+      });
+
+      document.getElementById('btn-clear-fault').addEventListener('click', () => {
+        appState.ch04.pressure = 2.4;
+        document.getElementById('ch04-pressure').textContent = '2.4 bar';
+        setMode('live');
+      });
+
+      // GW-02 Ping / Reconnect
+      document.getElementById('btn-gw-ping').addEventListener('click', () => {
+        runMutation('GW-02', 'gw02-feedback', 'PING_BROKER', () => {
+          const ms = appState.mode === 'latency' ? 1180 + Math.floor(Math.random() * 60) : 18 + Math.floor(Math.random() * 14);
+          appState.gw02.pingMs = ms;
+          document.getElementById('gw02-ping-ms').textContent = `${ms} ms`;
+        });
+      });
+
+      // WO-819 Status Switch
+      document.querySelectorAll('.wo-status-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.val;
+          runMutation('WO-819', 'wo819-feedback', `STATUS -> ${val.toUpperCase()}`, () => {
+            appState.wo819.status = val;
+            document.querySelectorAll('.wo-status-btn').forEach(b => {
+              b.setAttribute('aria-pressed', b.dataset.val === val ? 'true' : 'false');
+            });
+            const pill = document.getElementById('wo819-status-pill');
+            const text = document.getElementById('wo819-status-text');
+            text.textContent = val;
+            if (val === 'Resolved') pill.className = 'status-pill status-ok';
+            else if (val === 'In Progress') pill.className = 'status-pill status-info';
+            else pill.className = 'status-pill status-warn';
+          });
+        });
+      });
+
+      // WO-819 Assign Tech
+      document.getElementById('btn-wo-assign').addEventListener('click', (e) => {
+        const nextTech = appState.wo819.tech === 'Unassigned' ? 'M. Popescu' : 'Unassigned';
+        runMutation('WO-819', 'wo819-feedback', `ASSIGN -> ${nextTech}`, () => {
+          appState.wo819.tech = nextTech;
+          document.getElementById('wo819-tech').textContent = nextTech;
+          e.target.childNodes[0].textContent = nextTech === 'Unassigned' ? 'Assign M. Popescu ' : 'Unassign Tech ';
+        });
+      });
+
+      // WO-819 Progressive Disclosure Drawer
+      document.getElementById('btn-wo-drawer').addEventListener('click', (e) => {
+        const panel = document.getElementById('wo-checklist');
+        const isOpen = panel.classList.toggle('open');
+        e.currentTarget.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        logTransition('WO-819', `CHECKLIST_DRAWER -> ${isOpen ? 'OPEN' : 'CLOSED'}`, 'ok');
+      });
+
+      // WO-819 Checklist Counter
+      document.querySelectorAll('.wo-check').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const total = document.querySelectorAll('.wo-check').length;
+          const done = document.querySelectorAll('.wo-check:checked').length;
+          document.getElementById('wo819-check-count').textContent = `${done} / ${total}`;
+          document.getElementById('btn-wo-drawer').textContent = `Checklist (${done}/${total})`;
+          logTransition('WO-819', `CHECKLIST_PROGRESS -> ${done}/${total}`, 'ok');
+        });
+      });
+    }
+
+    /* ==========================================================================
+       LIVE TELEMETRY SIMULATION (2500ms TICK)
+       ========================================================================== */
+    function startTelemetryLoop() {
+      setInterval(() => {
+        if (appState.mode === 'offline') return;
+
+        // Slight realistic drift toward setpoint
+        const diff = appState.ch04.setpoint - appState.ch04.temp;
+        const jitter = (Math.random() - 0.5) * 0.2;
+        appState.ch04.temp = Math.round((appState.ch04.temp + diff * 0.15 + jitter) * 10) / 10;
+
+        if (!appState.ch04.fault) {
+          appState.ch04.pressure = Math.round((2.4 + (Math.random() - 0.5) * 0.2) * 10) / 10;
+        }
+
+        const basePower = appState.ch04.mode === 'Eco' ? 11.4 : appState.ch04.mode === 'Override' ? 17.8 : 14.2;
+        appState.ch04.power = Math.round((basePower + (Math.random() - 0.5) * 0.6) * 10) / 10;
+
+        document.getElementById('ch04-temp').textContent = `${appState.ch04.temp.toFixed(1)} °C`;
+        document.getElementById('ch04-pressure').textContent = `${appState.ch04.pressure.toFixed(1)} bar`;
+        document.getElementById('ch04-power').textContent = `${appState.ch04.power.toFixed(1)} kW`;
+      }, 2500);
+    }
+
+    window.onload = function () {
+      initEvents();
+      selectObject('ch04');
+      logTransition('SANDBOX', 'INIT -> LIVE_SIM_READY', 'ok');
+      startTelemetryLoop();
+    };
+  </script>
+</body>
+</html>

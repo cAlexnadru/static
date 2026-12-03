@@ -713,12 +713,67 @@ const projectsConfig = {
     {
       id: "p-ooux",
       slug: "ooux-sandbox",
-      title: "OOUX Component Sandbox",
-      description: "Interactive Object-Oriented UX pattern library.",
-      meta: "2023",
+      title: "OOUX Component Sandbox: Stress Testing Industrial UI",
+      description: "Interactive pattern library for IoT telemetry built with ORCA mapping, live state machines, latency simulation, and WCAG 2.2 guardrails.",
+      meta: "Design Systems & IoT",
       html: `
-        <h1>OOUX Component Sandbox</h1>
-        <p>Placeholder content for the sandbox project.</p>
+        <h1>OOUX Component Sandbox: Stress Testing Industrial UI</h1>
+        <p class="project-subtitle">Interactive pattern library for IoT telemetry built with ORCA mapping, live state machines, latency simulation, and WCAG 2.2 guardrails.</p>
+
+        <!-- Standalone Prototype Callout -->
+        <div class="prototype-banner">
+          <div class="prototype-badge">
+            <span class="badge-dot"></span> Standalone Interactive HTML Prototype
+          </div>
+          <p class="prototype-lead">
+            <strong>Interactive Sandbox:</strong> Stress-test three linked industrial IoT domain objects (<strong>CH-04 Chiller</strong>, <strong>GW-02 Edge Gateway</strong>, and <strong>WO-819 Work Order</strong>) live below. Switch between <strong>Live Sim</strong>, <strong>High Latency (1200ms)</strong>, <strong>Degraded / Offline</strong>, and <strong>Fault Injection</strong> modes, or enable <strong>OOUX X-Ray</strong> and <strong>WCAG 2.2 Grid &amp; Targets</strong> overlays alongside the live ORCA &amp; State Machine inspector.
+          </p>
+          <div class="prototype-actions">
+            <a href="/ooux-sandbox.html" target="_blank" rel="noopener noreferrer" class="btn primary">Launch Standalone Sandbox (Full Screen ↗)</a>
+            <a href="/prototypes/ooux-sandbox/index.html" target="_blank" rel="noopener noreferrer" class="btn">Direct Folder Link ↗</a>
+          </div>
+        </div>
+
+        <!-- Live Embedded Interactive Device Frame -->
+        <div class="device-frame-wrapper">
+          <div class="device-frame-header">
+            <div class="device-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <div class="device-url-bar">ooux-sandbox.html — Interactive Industrial OOUX &amp; Telemetry Sandbox</div>
+            <a href="/ooux-sandbox.html" target="_blank" rel="noopener noreferrer" class="device-open-btn" aria-label="Open OOUX Component Sandbox in new window">↗ Full Screen</a>
+          </div>
+          <div class="device-frame-container" style="height: 740px;">
+            <iframe src="/ooux-sandbox.html" title="OOUX Component Sandbox Interactive Prototype" loading="lazy"></iframe>
+          </div>
+          <p class="device-caption">Interactive sandbox running live above. Toggle latency, offline mode, fault injection, OOUX X-Ray, and WCAG 2.2 overlays — or launch full screen for the wide side-by-side inspector layout.</p>
+        </div>
+
+        <h2>The Problem</h2>
+        <p>Most design systems look great in Figma and fall apart the second real data hits the screen. In enterprise and IoT software, designers usually hand over clean, static cards with perfect labels and zero latency. Then engineering has to figure out what happens when a sensor drops offline, a gateway lags for two seconds, or a user needs to jump from a failing chiller straight to its active work order.</p>
+        <p>I built this sandbox to bridge that gap. Instead of another static UI kit, it is a live, coded environment for testing Object-Oriented UX architecture, state machines, and accessibility under realistic industrial conditions.</p>
+
+        <h2>What It Actually Does</h2>
+        <p>The sandbox models three linked domain objects pulled from typical smart building and telemetry workflows: a Chiller unit (<code>CH-04</code>), an Edge Gateway (<code>GW-02</code>), and a Maintenance Work Order (<code>WO-819</code>). Every component is built directly from an ORCA mapping (Objects, Relationships, CTAs, Attributes) so the interface mirrors how operators actually think about their hardware, not how the database tables happen to be structured.</p>
+        <p>Inside the prototype, you can break things on purpose to see how the UI holds up:</p>
+        <ul>
+          <li><strong>Live Telemetry and Latency:</strong> Toggle simulated network lag (1200ms) to verify that optimistic updates, loading states, and disabled controls prevent double submissions without locking up the whole screen.</li>
+          <li><strong>Offline Graceful Degradation:</strong> Cut the connection to see how stale data is flagged, which actions stay available, and how the layout avoids jarring content shifts.</li>
+          <li><strong>Inline Fault Injection:</strong> Trigger hardware alarms directly on an object card to test alert hierarchy, color-independent status indicators, and direct manipulation without forcing users into a rigid modal wizard.</li>
+          <li><strong>OOUX X-Ray and WCAG 2.2 Overlays:</strong> Flip on structural overlays to inspect object boundaries, parent-child relationships, contrast ratios, and minimum 24x24px target sizes in real time.</li>
+          <li><strong>Architecture Inspector:</strong> A side panel that exposes the live state machine, the ORCA breakdown, and the design rationale behind each pattern.</li>
+        </ul>
+
+        <h2>Why It Is Built This Way</h2>
+        <p>Good enterprise UX is mostly about removing friction and refusing to hide complexity behind decorative fluff. As Paul Rand put it in <em>Thoughts on Design</em>:</p>
+        <blockquote>"Design is so simple, that's why it is so complicated."</blockquote>
+        <p>Getting a high-density telemetry card to stay readable during a network outage takes way more upfront structural work than making a pretty dashboard.</p>
+        <p>The same goes for direct manipulation over linear wizards. In <em>The Essential Guide to User Interface Design</em>, Wilbert Galitz notes that users perform better when they can see and act on objects directly rather than remembering where a command is buried in a menu. By anchoring every CTA to its parent object and keeping cross-object links one click away, operators spend less time hunting through navigation trees and more time fixing actual problems.</p>
+
+        <h2>Takeaways</h2>
+        <p>Building this in plain HTML, CSS, and JavaScript forced every design decision to prove itself in the browser. It is a fast way to validate object models with developers before anyone writes production code, and it keeps accessibility and edge cases in the conversation from day one instead of bolting them on at the end of a sprint.</p>
       `
     },
     {
