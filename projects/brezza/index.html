@@ -99,32 +99,44 @@
       <!-- Projects Section -->
       <section id="projects" class="fade-in-section wrapper-section">
         <button class="section-header" aria-expanded="true" aria-controls="content-projects" onclick="toggleSection(this)">
-          <h2 class="section-title">Projects</h2>
+          <h2 class="section-title">Projects, Use Cases and Design Systems</h2>
           <svg class="chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
         </button>
         <div id="content-projects" class="section-content">
-          <h3 class="subsection-title">Concepts (Personal Work)</h3>
-          <div class="list-container" id="concepts-list">
-            <!-- Rendered dynamically from js/projects.js -->
+          <div class="subsection-group">
+            <button class="subsection-header" aria-expanded="true" aria-controls="content-concepts" onclick="toggleSection(this)">
+              <h3 class="subsection-title">Concepts (Personal Work)</h3>
+              <svg class="chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <div id="content-concepts" class="section-content">
+              <div class="list-container" id="concepts-list">
+                <!-- Rendered dynamically from js/projects.js -->
+              </div>
+            </div>
           </div>
 
-          <h3 class="subsection-title">Use Cases (NDA Sanitized)</h3>
-          <div class="list-container" id="usecases-list">
-            <!-- Rendered dynamically from js/projects.js -->
+          <div class="subsection-group">
+            <button class="subsection-header" aria-expanded="true" aria-controls="content-system-design" onclick="toggleSection(this)">
+              <h3 class="subsection-title">System Design</h3>
+              <svg class="chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <div id="content-system-design" class="section-content">
+              <div class="list-container" id="showcases-list">
+                <!-- Rendered dynamically from js/projects.js -->
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
 
-      <!-- System Design & Showcases Section -->
-      <section id="system-design" class="fade-in-section wrapper-section">
-        <button class="section-header" aria-expanded="true" aria-controls="content-system-design" onclick="toggleSection(this)">
-          <h2 class="section-title">System Design &amp; Showcases</h2>
-          <svg class="chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
-        </button>
-        <div id="content-system-design" class="section-content">
-          <p class="section-intro">Architecture &amp; design system showcases built so your business needs are met — or will be met.</p>
-          <div class="list-container" id="showcases-list">
-            <!-- Rendered dynamically from js/projects.js -->
+          <div class="subsection-group">
+            <button class="subsection-header" aria-expanded="true" aria-controls="content-usecases" onclick="toggleSection(this)">
+              <h3 class="subsection-title">Use Cases (NDA Sanitized)</h3>
+              <svg class="chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <div id="content-usecases" class="section-content">
+              <div class="list-container" id="usecases-list">
+                <!-- Rendered dynamically from js/projects.js -->
+              </div>
+            </div>
           </div>
         </div>
       </section>

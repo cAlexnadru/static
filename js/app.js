@@ -80,9 +80,9 @@
   const showcasesList = projectsConfig.showcases || [];
 
   const allProjects = [
-    ...conceptsList.map((p) => ({ ...p, sectionLabel: "Projects" })),
-    ...useCasesList.map((p) => ({ ...p, sectionLabel: "Projects" })),
+    ...conceptsList.map((p) => ({ ...p, sectionLabel: "Concepts" })),
     ...showcasesList.map((p) => ({ ...p, sectionLabel: "System Design" })),
+    ...useCasesList.map((p) => ({ ...p, sectionLabel: "Use Cases" })),
   ].map((project) => ({
     ...project,
     slug: project.slug || slugify(project.id || project.title),
@@ -142,11 +142,11 @@
   /* ---- Dynamically render project list items ---- */
   function renderProjectList() {
     const conceptsContainer = document.getElementById("concepts-list");
-    const useCasesContainer = document.getElementById("usecases-list");
     const showcasesContainer = document.getElementById("showcases-list");
+    const useCasesContainer = document.getElementById("usecases-list");
 
     const conceptCount = conceptsList.length;
-    const useCaseCount = useCasesList.length;
+    const showcaseCount = showcasesList.length;
 
     if (conceptsContainer) {
       allProjects.slice(0, conceptCount).forEach((p, idx) => {
@@ -154,15 +154,15 @@
       });
     }
 
-    if (useCasesContainer) {
-      allProjects.slice(conceptCount, conceptCount + useCaseCount).forEach((p, idx) => {
-        useCasesContainer.appendChild(createProjectLink(p, conceptCount + idx));
+    if (showcasesContainer) {
+      allProjects.slice(conceptCount, conceptCount + showcaseCount).forEach((p, idx) => {
+        showcasesContainer.appendChild(createProjectLink(p, conceptCount + idx));
       });
     }
 
-    if (showcasesContainer) {
-      allProjects.slice(conceptCount + useCaseCount).forEach((p, idx) => {
-        showcasesContainer.appendChild(createProjectLink(p, conceptCount + useCaseCount + idx));
+    if (useCasesContainer) {
+      allProjects.slice(conceptCount + showcaseCount).forEach((p, idx) => {
+        useCasesContainer.appendChild(createProjectLink(p, conceptCount + showcaseCount + idx));
       });
     }
   }
