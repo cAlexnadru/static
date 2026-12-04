@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en" data-lighting="night" data-density="comfortable" data-contrast="standard-aa" data-motion="normal" data-cvd="none" data-backdrop="steel">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VECTRA Atomic // OOUX Operational & Telemetry Design System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ==========================================================================
+       VECTRA ATOMIC DESIGN SYSTEM — LAYER 1: DTCG 2025.10 MULTI-AXIS TOKENS
+       5 Lighting × 3 Ergonomic Density × 2 Contrast = 30 Deterministic Builds
+       ========================================================================== */
+    :root {
+      /* 8x8px Spatial Grid Primitives */
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --space-4: 32px;
+      --space-6: 48px;
+      --space-10: 80px;
+
+      /* Typography Stacks (Self-hosted WOFF2 recommended in prod) */
+      --font-display: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-telemetry: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Ergonomic Density Defaults (Comfortable Console) */
+      --density-row-h: 44px;
+      --density-space-m: 16px;
+      --density-space-l: 24px;
+      --density-target-min: 48px;
+      --density-primary-w: auto;
+      --density-gap: 8px;
+
+      /* Focus Ring (WCAG 2.2 SC 2.4.13 AAA Dual-Ring) */
+      --focus-inner: #F8FAFC;
+      --focus-outer: #38BDF8;
+
+      /* Radius (Surgical Industrial) */
+      --radius-sm: 4px;
+      --radius-md: 6px;
+
+      /* Default Lighting: Night (Control Room Carbon Gray 100/90) */
+      --bg-canvas: #161616;
+      --bg-layer-1: #262626;
+      --bg-layer-2: #323232;
+      --bg-elevated: #3D3D3D;
+      --border-subtle: #525252;
+      --border-strong: #8D8D8D;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+
+      /* Semantic Telemetry States */
+      --st-nominal-bg: rgba(148, 163, 184, 0.14);
+      --st-nominal-bd: #94A3B8;
+      --st-nominal-tx: #CBD5E1;
+
+      --st-selected-bg: rgba(56, 189, 248, 0.16);
+      --st-selected-bd: #38BDF8;
+      --st-selected-tx: #BAE6FD;
+      --st-selected-fill: #38BDF8;
+      --st-selected-ink: #020617;
+
+      --st-warning-bg: rgba(245, 158, 11, 0.16);
+      --st-warning-bd: #FBBF24;
+      --st-warning-tx: #FDE68A;
+      --st-warning-fill: #F59E0B;
+      --st-warning-ink: #020617;
+
+      --st-critical-bg: rgba(239, 68, 68, 0.18);
+      --st-critical-bd: #F87171;
+      --st-critical-tx: #FCA5A5;
+      --st-critical-fill: #DC2626;
+      --st-critical-ink: #FFFFFF;
+      --st-critical-stroke: #FCA5A5;
+
+      --st-verified-bg: rgba(16, 185, 129, 0.16);
+      --st-verified-bd: #34D399;
+      --st-verified-tx: #A7F3D0;
+      --st-verified-fill: #10B981;
+      --st-verified-ink: #020617;
+
+      --st-freeze-bg: rgba(6, 182, 212, 0.18);
+      --st-freeze-bd: #22D3EE;
+      --st-freeze-tx: #A5F3FC;
+      --st-freeze-fill: #67E8F9;
+      --st-freeze-ink: #020617;
+
+      --st-stale-bg: rgba(220, 38, 38, 0.22);
+      --st-stale-bd: #F87171;
+      --st-stale-tx: #FECACA;
+    }
+
+    /* ---------------- LIGHTING PALETTES ---------------- */
+    [data-lighting="bright"] {
+      --bg-canvas: #FFFFFF;
+      --bg-layer-1: #F4F6F9;
+      --bg-layer-2: #E8EDF3;
+      --bg-elevated: #FFFFFF;
+      --border-subtle: #CBD5E1;
+      --border-strong: #64748B;
+      --text-primary: #0B0F19;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --focus-inner: #0B0F19;
+      --focus-outer: #0284C7;
+      --st-nominal-bg: #E2E8F0; --st-nominal-bd: #64748B; --st-nominal-tx: #1E293B;
+      --st-selected-bg: #E0F2FE; --st-selected-bd: #0284C7; --st-selected-tx: #0369A1;
+      --st-warning-bg: #FEF3C7; --st-warning-bd: #B45309; --st-warning-tx: #92400E;
+      --st-critical-bg: #FEE2E2; --st-critical-bd: #B91C1C; --st-critical-tx: #991B1B; --st-critical-stroke: #7F1D1D;
+      --st-verified-bg: #D1FAE5; --st-verified-bd: #047857; --st-verified-tx: #065F46;
+      --st-freeze-bg: #CFFAFE; --st-freeze-bd: #0E7490; --st-freeze-tx: #155E75;
+      --st-stale-bg: #FEE2E2; --st-stale-bd: #991B1B; --st-stale-tx: #7F1D1D;
+    }
+
+    [data-lighting="day"] {
+      --bg-canvas: #F8FAFC;
+      --bg-layer-1: #FFFFFF;
+      --bg-layer-2: #F1F5F9;
+      --bg-elevated: #FFFFFF;
+      --border-subtle: #CBD5E1;
+      --border-strong: #64748B;
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --focus-inner: #0F172A;
+      --focus-outer: #0284C7;
+      --st-nominal-bg: #F1F5F9; --st-nominal-bd: #64748B; --st-nominal-tx: #334155;
+      --st-selected-bg: #E0F2FE; --st-selected-bd: #0284C7; --st-selected-tx: #0369A1;
+      --st-warning-bg: #FEF3C7; --st-warning-bd: #D97706; --st-warning-tx: #92400E;
+      --st-critical-bg: #FEE2E2; --st-critical-bd: #DC2626; --st-critical-tx: #991B1B; --st-critical-stroke: #991B1B;
+      --st-verified-bg: #D1FAE5; --st-verified-bd: #059669; --st-verified-tx: #065F46;
+      --st-freeze-bg: #CFFAFE; --st-freeze-bd: #0891B2; --st-freeze-tx: #155E75;
+      --st-stale-bg: #FEE2E2; --st-stale-bd: #B91C1C; --st-stale-tx: #991B1B;
+    }
+
+    [data-lighting="dusk"] {
+      --bg-canvas: #1E2430;
+      --bg-layer-1: #272F3F;
+      --bg-layer-2: #313B4E;
+      --bg-elevated: #3B475E;
+      --border-subtle: #475569;
+      --border-strong: #94A3B8;
+      --text-primary: #F1F5F9;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+    }
+
+    [data-lighting="ar-scrim"] {
+      --bg-canvas: #E2E8F0;
+      --bg-layer-1: rgba(15, 23, 42, 0.90);
+      --bg-layer-2: rgba(15, 23, 42, 0.94);
+      --bg-elevated: rgba(15, 23, 42, 0.97);
+      --border-subtle: #64748B;
+      --border-strong: #94A3B8;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #CBD5E1;
+      --st-critical-tx: #FCA5A5;
+      --st-critical-bd: #F87171;
+      --st-critical-stroke: #FCA5A5;
+    }
+
+    /* Hardware Backdrop Simulation for AR Scrim */
+    [data-lighting="ar-scrim"][data-backdrop="steel"] body {
+      background: repeating-linear-gradient(135deg, #E2E8F0 0px, #E2E8F0 3px, #CBD5E1 3px, #CBD5E1 6px);
+    }
+    [data-lighting="ar-scrim"][data-backdrop="glare"] body {
+      background: radial-gradient(circle at 25% 15%, #FFFFFF 0%, #F8FAFC 55%, #E2E8F0 100%);
+    }
+    [data-lighting="ar-scrim"][data-backdrop="dark-bay"] body {
+      background: radial-gradient(circle at 50% 40%, #0F172A 0%, #020617 100%);
+    }
+
+    /* ---------------- ERGONOMIC DENSITY (Cloudscape: Font Never Shrinks) ---------------- */
+    [data-density="compact"] {
+      --density-row-h: 32px;
+      --density-space-m: 12px;
+      --density-space-l: 16px;
+      --density-target-min: 32px;
+      --density-primary-w: auto;
+      --density-gap: 6px;
+    }
+    [data-density="comfortable"] {
+      --density-row-h: 44px;
+      --density-space-m: 16px;
+      --density-space-l: 24px;
+      --density-target-min: 48px;
+      --density-primary-w: auto;
+      --density-gap: 8px;
+    }
+    [data-density="gloved-field"] {
+      --density-row-h: 64px;
+      --density-space-m: 20px;
+      --density-space-l: 24px;
+      --density-target-min: 56px;
+      --density-primary-w: 80px;
+      --density-gap: 12px;
+    }
+
+    /* ---------------- HIGH CONTRAST AAA ---------------- */
+    [data-contrast="high-contrast"] {
+      --border-subtle: var(--border-strong);
+    }
+    [data-contrast="high-contrast"] .surface-card,
+    [data-contrast="high-contrast"] .surface-sub {
+      border-width: 2px;
+    }
+
+    /* ---------------- CVD SIMULATION ---------------- */
+    [data-cvd="deuteranopia"] #app-shell { filter: url(#cvd-deuteranopia); }
+    [data-cvd="tritanopia"] #app-shell { filter: url(#cvd-tritanopia); }
+
+    /* ---------------- BASE & TYPOGRAPHY ---------------- */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-telemetry);
+      font-size: 14px;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
+    .font-mono-code { font-family: var(--font-mono); font-variant-ligatures: none; }
+    .tnum-zero {
+      font-family: var(--font-telemetry);
+      font-variant-numeric: tabular-nums slashed-zero;
+      font-feature-settings: "tnum" 1, "zero" 1;
+    }
+    .pnum-raw {
+      font-family: var(--font-telemetry);
+      font-variant-numeric: proportional-nums;
+      font-feature-settings: "tnum" 0, "zero" 0;
+    }
+
+    /* WCAG 2.2 SC 2.4.13 Dual-Ring Focus */
+    :focus-visible {
+      outline: 2px solid var(--focus-inner) !important;
+      outline-offset: 2px !important;
+      box-shadow: 0 0 0 5px var(--focus-outer) !important;
+    }
+
+    /* Surfaces */
+    .surface-card {
+      background: var(--bg-layer-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--density-space-m);
+    }
+    .surface-sub {
+      background: var(--bg-layer-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: var(--density-space-m);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: var(--density-target-min);
+      min-width: var(--density-primary-w);
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-layer-2);
+      color: var(--text-primary);
+      transition: background-color 0.1s ease, border-color 0.1s ease, transform 0.06s ease;
+      user-select: none;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--border-strong); background: var(--bg-elevated); }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn-primary { background: var(--st-selected-fill); color: var(--st-selected-ink); border-color: var(--st-selected-bd); }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); background: var(--st-selected-fill); }
+    .btn-ghost { background: transparent; border-color: transparent; }
+    .btn-ghost:hover:not(:disabled) { background: var(--bg-layer-2); border-color: var(--border-subtle); }
+    .btn-critical { background: var(--st-critical-fill); color: var(--st-critical-ink); border: 2px solid var(--st-critical-stroke); }
+    .btn-critical:hover:not(:disabled) { filter: brightness(1.08); background: var(--st-critical-fill); }
+    .btn-verified { background: var(--st-verified-fill); color: var(--st-verified-ink); border-color: var(--st-verified-bd); }
+    .btn-freeze { background: var(--st-freeze-fill); color: var(--st-freeze-ink); border-color: var(--st-freeze-bd); }
+    .btn-sm { min-height: 32px; min-width: auto; padding: 0 10px; font-size: 12px; }
+
+    /* IEC 60601-1-8 Flash Cadences */
+    @keyframes iec-high {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.75); border-color: var(--st-critical-bd); }
+      50% { box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.25); border-color: #FFFFFF; }
+    }
+    @keyframes iec-med {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.6); }
+      50% { box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2); }
+    }
+    .pulse-high { animation: iec-high 0.5s infinite ease-in-out; } /* 2.0 Hz */
+    .pulse-med { animation: iec-med 1.66s infinite ease-in-out; } /* 0.6 Hz */
+    [data-motion="reduced"] .pulse-high,
+    [data-motion="reduced"] .pulse-med { animation: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-high, .pulse-med { animation: none !important; }
+    }
+
+    /* Quad-Encoded Badges */
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-radius: 3px;
+      border: 2px solid transparent;
+      white-space: nowrap;
+    }
+    .q-nominal { background: var(--st-nominal-bg); border-color: var(--st-nominal-bd); color: var(--st-nominal-tx); }
+    .q-warning { background: var(--st-warning-bg); border-color: var(--st-warning-bd); color: var(--st-warning-tx); border-style: dashed; }
+    .q-critical { background: var(--st-critical-bg); border-color: var(--st-critical-bd); color: var(--st-critical-tx); border-left-width: 5px; }
+    .q-stale {
+      background: repeating-linear-gradient(45deg, var(--st-stale-bg), var(--st-stale-bg) 5px, transparent 5px, transparent 10px);
+      border-color: var(--st-stale-bd); color: var(--st-stale-tx);
+    }
+    .q-verified { background: var(--st-verified-bg); border-color: var(--st-verified-bd); color: var(--st-verified-tx); }
+    .q-freeze { background: var(--st-freeze-bg); border-color: var(--st-freeze-bd); color: var(--st-freeze-tx); border-style: double; border-width: 3px; }
+
+    /* Left Rail Nav Item */
+    .rail-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.1s ease, color 0.1s ease;
+    }
+    .rail-btn:hover { background: var(--bg-layer-2); color: var(--text-primary); }
+    .rail-btn.active {
+      background: var(--st-selected-bg);
+      border-color: var(--st-selected-bd);
+      color: var(--text-primary);
+    }
+
+    /* Data Table (Carbon 5 Row Heights) */
+    .carbon-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .carbon-table th {
+      text-align: left; padding: 0 12px; height: var(--table-row-h, var(--density-row-h));
+      background: var(--bg-layer-2); color: var(--text-secondary);
+      border-bottom: 2px solid var(--border-subtle); font-family: var(--font-display);
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer;
+    }
+    .carbon-table td {
+      padding: 0 12px; height: var(--table-row-h, var(--density-row-h));
+      border-bottom: 1px solid var(--border-subtle); vertical-align: middle;
+    }
+    .carbon-table tbody tr:hover { background: var(--bg-layer-2); }
+    .carbon-table tbody tr.row-selected { background: var(--st-selected-bg); }
+
+    /* Hold Guard */
+    .hold-btn { position: relative; overflow: hidden; }
+    .hold-fill { position: absolute; inset: 0; width: 0%; background: rgba(255,255,255,0.28); pointer-events: none; transition: width 0.04s linear; }
+
+    /* Template Grayscale Audit & Slot Boundaries */
+    .tpl-grayscale { filter: grayscale(100%) contrast(0.95); }
+    .tpl-slot { transition: outline 0.15s ease; position: relative; }
+    .show-slots .tpl-slot { outline: 2px dashed #E6007A; outline-offset: -2px; }
+    .slot-tag { display: none; position: absolute; top: 2px; right: 4px; font-size: 10px; font-family: var(--font-mono); background: #E6007A; color: #FFF; padding: 1px 5px; border-radius: 2px; z-index: 5; }
+    .show-slots .slot-tag { display: inline-block; }
+    .loud-note { display: none; background: #E6007A; color: #FFFFFF; font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 3px; font-family: var(--font-mono); }
+    .show-notes .loud-note { display: inline-block; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-canvas); }
+    ::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <!-- Inline SVG CVD Simulation Filters -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="cvd-deuteranopia">
+        <feColorMatrix type="matrix" values="0.367 0.861 -0.228 0 0  0.280 0.673 0.047 0 0  -0.012 0.043 0.969 0 0  0 0 0 1 0"/>
+      </filter>
+      <filter id="cvd-tritanopia">
+        <feColorMatrix type="matrix" values="1.256 -0.077 -0.179 0 0  -0.078 0.931 0.148 0 0  0.005 0.691 0.304 0 0  0 0 0 1 0"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <div id="app-shell" class="min-h-screen flex flex-col">
+    <!-- ========================================================================
+         1. GLOBAL DTCG 2025.10 MULTI-AXIS RESOLVER BAR
+         ======================================================================== -->
+    <header class="sticky top-0 z-40 border-b" style="background: var(--bg-layer-1); border-color: var(--border-subtle); backdrop-filter: blur(8px);">
+      <div class="max-w-[1440px] mx-auto px-4 py-2.5 flex flex-col gap-2">
+        <!-- Top Row: Brand + Permutation Badge + Active CSS Telemetry -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded flex items-center justify-center font-display font-bold text-xs" style="background: var(--st-selected-fill); color: var(--st-selected-ink);">VA</div>
+            <div>
+              <h1 class="font-display font-bold text-sm sm:text-base leading-tight">VECTRA Atomic // OOUX Operational & Telemetry Design System</h1>
+              <p class="text-[11px] font-mono-code" style="color: var(--text-secondary);">Brad Frost Atomic Hierarchy × 4-Layer OOUX × DTCG 2025.10 Resolver</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="css-var-telemetry" class="font-mono-code text-[11px] px-2.5 py-1 rounded border" style="background: var(--bg-layer-2); border-color: var(--border-subtle); color: var(--text-secondary);">
+              --density-row-h: 44px · --density-target-min: 48px
+            </span>
+            <span id="perm-badge" class="font-mono-code text-[11px] px-2.5 py-1 rounded border font-bold" style="background: var(--st-selected-bg); border-color: var(--st-selected-bd); color: var(--st-selected-tx);">
+              30 Builds · 1 Component Set (Build #11)
+            </span>
+          </div>
+        </div>
+
+        <!-- Bottom Row: Orthogonal Axes & Diagnostic Toggles -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <!-- Lighting -->
+          <div class="flex items-center gap-1 p-0.5 rounded border" style="background: var(--bg-layer-2); border-color: var(--border-subtle);">
+            <span class="px-1.5 font-mono-code text-[10px] font-bold" style="color: var(--text-muted);">LIGHTING</span>
+            <button class="ax-btn px-2 py-1 rounded font-semibold" data-ax="lighting" data-v="bright">Bright</button>
+            <button class="ax-btn px-2 py-1 rounded font-semibold" data-ax="lighting" data-v="day">Day</button>
+            <button class="ax-btn px-2 py-1 rounded font-semibold" data-ax="lighting" data-v="dusk">Dusk</button>
+            <button class="ax-btn px-2 py-1 rounded font-semibold" data-ax="lighting" data-v="night">Night</button>
+            <button class="ax-btn px-2 py-1 rounded font-semibold" data-ax="lighting" data-v="ar-scrim">AR Scrim</button>
+          </div>
+
+          <!-- Density -->
+          <div class="flex items-center gap-1 p-0.5 rounded border" style="background: var(--bg-layer-2); border-color: var(--border-subtle);">
+            <span class="px-1.5 font-mono-code text-[10px] font-bold" style="color: var(--text-muted);">DENSITY</span>
+            <button class="ax-btn px-2 py-1 rounded font-semibold" data-ax="density" data-v="compact">Compact</button>
+            <button class="ax-btn px-2 py-1 rounded font-semibold" data-ax="density" data-v="comfortable">Comfortable</button>
+            <button class="ax-btn px-2 py-1 rounded font-semibold" data-ax="density" data-v="gloved-field">Gloved (20mm)</button>
+          </div>
+
+          <!-- Contrast -->
+          <button id="btn-contrast" class="px-2.5 py-1 rounded border font-semibold" style="background: var(--bg-layer-2); border-color: var(--border-subtle);">Contrast: AA</button>
+
+          <!-- Hardware Backdrop -->
+          <select id="sel-backdrop" aria-label="Hardware Backdrop" class="px-2 py-1 rounded border font-semibold" style="background: var(--bg-layer-2); border-color: var(--border-subtle); color: var(--text-primary);">
+            <option value="steel">Backdrop: Brushed Steel</option>
+            <option value="glare">Backdrop: Specular Glare #FFF</option>
+            <option value="dark-bay">Backdrop: Dark Bay #020617</option>
+          </select>
+
+          <!-- CVD -->
+          <select id="sel-cvd" aria-label="CVD Simulator" class="px-2 py-1 rounded border font-semibold" style="background: var(--bg-layer-2); border-color: var(--border-subtle); color: var(--text-primary);">
+            <option value="none">CVD: Normal</option>
+            <option value="deuteranopia">CVD: Deuteranopia</option>
+            <option value="tritanopia">CVD: Tritanopia</option>
+          </select>
+
+          <!-- Motion -->
+          <button id="btn-motion" class="px-2.5 py-1 rounded border font-semibold" style="background: var(--bg-layer-2); border-color: var(--border-subtle);">Motion: 2Hz/0.6Hz</button>
+
+          <!-- Active Role -->
+          <select id="sel-role" aria-label="Active Operator Role" class="px-2 py-1 rounded border font-bold" style="background: var(--st-selected-bg); border-color: var(--st-selected-bd); color: var(--st-selected-tx);">
+            <option value="bench">Role: Bench Tech</option>
+            <option value="bmet">Role: In-House BMET</option>
+            <option value="fse" selected>Role: OEM FSE</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <!-- Toast Region -->
+    <div id="toast-box" aria-live="polite" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+    <!-- ========================================================================
+         MAIN SHELL: LEFT ATOMIC RAIL + CONTENT VIEWPORT
+         ======================================================================== -->
+    <div class="max-w-[1440px] w-full mx-auto flex-1 flex flex-col lg:flex-row">
+      <!-- 2. LEFT NAVIGATION RAIL -->
+      <aside class="lg:w-64 shrink-0 border-b lg:border-b-0 lg:border-r p-3" style="background: var(--bg-layer-1); border-color: var(--border-subtle);">
+        <div class="text-[10px] font-mono-code font-bold uppercase tracking-wider px-2 mb-2" style="color: var(--text-muted);">Atomic Hierarchy</div>
+        <nav class="flex lg:flex-col gap-1 overflow-x-auto" role="tablist">
+          <button class="rail-btn active" data-section="atoms" role="tab" aria-selected="true">
+            <div>
+              <div class="font-display font-bold text-xs">01 · Atoms</div>
+              <div class="text-[10px] font-mono-code" style="color: var(--text-muted);">Layer 1 & 2 Foundations</div>
+            </div>
+            <span class="font-mono-code text-[10px] px-1.5 py-0.5 rounded" style="background: var(--bg-layer-2);">7</span>
+          </button>
+          <button class="rail-btn" data-section="molecules" role="tab" aria-selected="false">
+            <div>
+              <div class="font-display font-bold text-xs">02 · Molecules</div>
+              <div class="text-[10px] font-mono-code" style="color: var(--text-muted);">Telemetry & Safety Units</div>
+            </div>
+            <span class="font-mono-code text-[10px] px-1.5 py-0.5 rounded" style="background: var(--bg-layer-2);">8</span>
+          </button>
+          <button class="rail-btn" data-section="organisms" role="tab" aria-selected="false">
+            <div>
+              <div class="font-display font-bold text-xs">03 · Organisms</div>
+              <div class="text-[10px] font-mono-code" style="color: var(--text-muted);">Layer 3 OOUX & Workhorses</div>
+            </div>
+            <span class="font-mono-code text-[10px] px-1.5 py-0.5 rounded" style="background: var(--bg-layer-2);">5</span>
+          </button>
+          <button class="rail-btn" data-section="templates" role="tab" aria-selected="false">
+            <div>
+              <div class="font-display font-bold text-xs">04 · Templates</div>
+              <div class="text-[10px] font-mono-code" style="color: var(--text-muted);">Layer 4 Slots & Grayscale</div>
+            </div>
+            <span class="font-mono-code text-[10px] px-1.5 py-0.5 rounded" style="background: var(--bg-layer-2);">4</span>
+          </button>
+          <button class="rail-btn" data-section="pages" role="tab" aria-selected="false">
+            <div>
+              <div class="font-display font-bold text-xs">05 · Pages</div>
+              <div class="text-[10px] font-mono-code" style="color: var(--text-muted);">Wired Operational Apps</div>
+            </div>
+            <span class="font-mono-code text-[10px] px-1.5 py-0.5 rounded" style="background: var(--bg-layer-2);">3</span>
+          </button>
+          <button class="rail-btn" data-section="code" role="tab" aria-selected="false">
+            <div>
+              <div class="font-display font-bold text-xs">06 · React & Angular</div>
+              <div class="text-[10px] font-mono-code" style="color: var(--text-muted);">Atomic Code Handoff</div>
+            </div>
+            <span class="font-mono-code text-[10px] px-1.5 py-0.5 rounded" style="background: var(--bg-layer-2);">5</span>
+          </button>
+        </nav>
+      </aside>
+
+      <!-- MAIN PANEL -->
+      <main class="flex-1 p-4 sm:p-6 min-w-0">
+
+        <!-- ====================================================================
+             TAB 1: ATOMS
+             ==================================================================== -->
+        <section id="sec-atoms" class="sec-panel flex flex-col gap-6">
+          <div class="flex flex-wrap items-end justify-between gap-2 border-b pb-3" style="border-color: var(--border-subtle);">
+            <div>
+              <span class="font-mono-code text-xs font-bold uppercase" style="color: var(--st-selected-tx);">01 · ATOMS // LAYER 1 & 2 FOUNDATIONS</span>
+              <h2 class="font-display font-bold text-xl">Foundational Tokens, Controls & Quad-Encoded Primitives</h2>
+            </div>
+          </div>
+
+          <!-- 1.1 Color & Surface Layering Tokens -->
+          <div class="surface-card flex flex-col gap-3">
+            <h3 class="font-display font-bold text-base">Color & Surface Layering Tokens (Live DTCG Output)</h3>
+            <div id="atom-swatches" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+          </div>
+
+          <!-- 1.2 Typography Scale + Tabular Toggle -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="surface-card flex flex-col gap-3">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <h3 class="font-display font-bold text-base">Typography Scale (Geist + Inter <span class="font-mono-code text-xs">tnum zero</span>)</h3>
+                <button id="btn-tnum" class="btn btn-sm btn-primary">tnum + zero: ON</button>
+              </div>
+              <div class="surface-sub flex flex-col gap-2.5">
+                <div class="flex justify-between items-baseline border-b pb-2" style="border-color: var(--border-subtle);">
+                  <span class="font-mono-code text-[11px]" style="color: var(--text-muted);">HUD Display 20/24</span>
+                  <span class="font-display font-bold text-xl">Bay 04 // Fluidics</span>
+                </div>
+                <div class="flex justify-between items-baseline border-b pb-2" style="border-color: var(--border-subtle);">
+                  <span class="font-mono-code text-[11px]" style="color: var(--text-muted);">Telemetry 28/32</span>
+                  <span id="atom-tick-val" class="text-[28px] leading-8 font-bold tnum-zero">0.35 bar</span>
+                </div>
+                <div class="flex justify-between items-baseline border-b pb-2" style="border-color: var(--border-subtle);">
+                  <span class="font-mono-code text-[11px]" style="color: var(--text-muted);">Serial / UDI 12/16</span>
+                  <span class="font-mono-code text-xs font-bold">SN-0O1I-409-B04 (No Ligatures)</span>
+                </div>
+                <div class="flex justify-between items-baseline">
+                  <span class="font-mono-code text-[11px]" style="color: var(--text-muted);">Hardware Callout 14/20</span>
+                  <span class="font-display text-sm font-medium">Check syringe salt crust</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 1.3 8x8px Spatial Grid & Gloved Touch Scale -->
+            <div class="surface-card flex flex-col gap-3">
+              <h3 class="font-display font-bold text-base">8×8 px Spatial Grid & Gloved Touch Ruler (96 DPI)</h3>
+              <div class="flex flex-col gap-2.5 text-xs">
+                <div class="flex items-center gap-3"><div class="h-4 w-2 rounded-sm" style="background: var(--border-strong);"></div><span class="font-mono-code w-24">space-1 (8px)</span><span style="color: var(--text-secondary);">2.12 mm · Adjacent target clearance</span></div>
+                <div class="flex items-center gap-3"><div class="h-4 w-6 rounded-sm" style="background: var(--st-nominal-bd);"></div><span class="font-mono-code w-24">space-3 (24px)</span><span style="color: var(--text-secondary);">6.35 mm · WCAG 2.2 AA minimum</span></div>
+                <div class="flex items-center gap-3"><div class="h-5 w-11 rounded-sm" style="background: var(--st-selected-fill);"></div><span class="font-mono-code w-24">44px (AAA)</span><span style="color: var(--text-secondary);">11.64 mm · WCAG 2.2 AAA console</span></div>
+                <div class="flex items-center gap-3"><div class="h-6 w-12 rounded-sm" style="background: var(--st-verified-fill);"></div><span class="font-mono-code w-24">space-6 (48px)</span><span style="color: var(--text-secondary);">12.70 mm · AR HUD & stepper button</span></div>
+                <div class="flex items-center gap-3"><div class="h-7 w-20 rounded-sm" style="background: var(--st-freeze-fill);"></div><span class="font-mono-code w-24">space-10 (80px)</span><span style="color: var(--text-secondary);">21.17 mm · ISO 9241-9 / MIL-STD-1472F Gloved</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1.4 Buttons & Form Controls -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="surface-card flex flex-col gap-3">
+              <h3 class="font-display font-bold text-base">Button Atoms (Density-Adaptive + Dual-Ring Focus)</h3>
+              <div class="flex flex-wrap gap-2">
+                <button class="btn btn-primary">Primary</button>
+                <button class="btn">Secondary</button>
+                <button class="btn btn-ghost">Ghost</button>
+                <button class="btn btn-critical">Critical (2px Stroke)</button>
+                <button class="btn" disabled>Disabled</button>
+                <button class="btn" aria-label="Lock Icon">🔒</button>
+              </div>
+            </div>
+
+            <div class="surface-card flex flex-col gap-3">
+              <h3 class="font-display font-bold text-base">Form Control Atoms</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <input type="text" value="Reaction Bath B-02" aria-label="Text Input" class="px-3 py-2 rounded border" style="background: var(--bg-canvas); border-color: var(--border-subtle); color: var(--text-primary);" />
+                <input type="text" value="UDI-0O1I-8841" aria-label="Serial Input" class="px-3 py-2 rounded border font-mono-code" style="background: var(--bg-canvas); border-color: var(--border-subtle); color: var(--text-primary);" />
+                <select aria-label="Subsystem Select" class="px-3 py-2 rounded border" style="background: var(--bg-canvas); border-color: var(--border-subtle); color: var(--text-primary);">
+                  <option>Fluidics Subsystem</option><option>Thermal Bath</option><option>Optics Path</option>
+                </select>
+                <div class="flex items-center gap-4">
+                  <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" checked class="accent-sky-400" /> Latched</label>
+                  <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="r1" checked class="accent-sky-400" /> Auto</label>
+                  <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="r1" class="accent-sky-400" /> Manual</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1.5 Quad-Encoded Badges + UCUM/Role/Cardinality Pills -->
+          <div class="surface-card flex flex-col gap-4">
+            <h3 class="font-display font-bold text-base">Quad-Encoded Status Badges (IEC 60601-1-8 + CVD Safe)</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+              <div class="surface-sub text-center"><span class="q-badge q-nominal">○ NOMINAL</span><div class="text-[10px] font-mono-code mt-1.5" style="color: var(--text-muted);">Circle · Static</div></div>
+              <div class="surface-sub text-center"><span class="q-badge q-warning pulse-med">◆ WARNING</span><div class="text-[10px] font-mono-code mt-1.5" style="color: var(--text-muted);">Diamond · 0.6Hz</div></div>
+              <div class="surface-sub text-center"><span class="q-badge q-critical pulse-high">⯄ CRITICAL</span><div class="text-[10px] font-mono-code mt-1.5" style="color: var(--text-muted);">Octagon · 2.0Hz</div></div>
+              <div class="surface-sub text-center"><span class="q-badge q-stale">▲ STALE</span><div class="text-[10px] font-mono-code mt-1.5" style="color: var(--text-muted);">Hatched · Null</div></div>
+              <div class="surface-sub text-center"><span class="q-badge q-verified">✓ VERIFIED</span><div class="text-[10px] font-mono-code mt-1.5" style="color: var(--text-muted);">Check Shield</div></div>
+              <div class="surface-sub text-center"><span class="q-badge q-freeze">■ FROZEN</span><div class="text-[10px] font-mono-code mt-1.5" style="color: var(--text-muted);">Double Border</div></div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t text-xs font-mono-code" style="border-color: var(--border-subtle);">
+              <span style="color: var(--text-muted);">UCUM:</span>
+              <span class="px-2 py-0.5 rounded border" style="border-color: var(--border-subtle);">bar</span>
+              <span class="px-2 py-0.5 rounded border" style="border-color: var(--border-subtle);">°C</span>
+              <span class="px-2 py-0.5 rounded border" style="border-color: var(--border-subtle);">nm</span>
+              <span class="px-2 py-0.5 rounded border" style="border-color: var(--border-subtle);">%</span>
+              <span class="ml-2" style="color: var(--text-muted);">ROLES:</span>
+              <span class="px-2 py-0.5 rounded" style="background: var(--st-nominal-bg);">BENCH</span>
+              <span class="px-2 py-0.5 rounded" style="background: var(--st-selected-bg); color: var(--st-selected-tx);">BMET</span>
+              <span class="px-2 py-0.5 rounded" style="background: var(--st-warning-bg); color: var(--st-warning-tx);">FSE</span>
+              <span class="ml-2" style="color: var(--text-muted);">NOM:</span>
+              <span class="px-2 py-0.5 rounded border" style="border-color: var(--st-selected-bd);">1:N Contains ↗</span>
+              <span class="px-2 py-0.5 rounded border" style="border-color: var(--st-selected-bd);">N:1 Belongs To ↙</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             TAB 2: MOLECULES
+             ==================================================================== -->
+        <section id="sec-molecules" class="sec-panel hidden flex-col gap-6">
+          <div class="border-b pb-3" style="border-color: var(--border-subtle);">
+            <span class="font-mono-code text-xs font-bold uppercase" style="color: var(--st-selected-tx);">02 · MOLECULES // LAYER 2 TELEMETRY & SAFETY UNITS</span>
+            <h2 class="font-display font-bold text-xl">Composed Telemetry Formatters, Interlocks & Transport Monitors</h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- 2.1 Grafana FieldConfig Playground -->
+            <div class="surface-card flex flex-col gap-3">
+              <h3 class="font-display font-bold text-base">Grafana FieldConfig Telemetry Readout</h3>
+              <p class="text-xs" style="color: var(--text-secondary);">Normalizes pressure to UCUM <span class="font-mono-code">bar</span>; intercepts Null/NaN so disconnected sensors never display <span class="font-mono-code">0.00 bar</span>.</p>
+              <div class="flex flex-wrap gap-2">
+                <button class="btn btn-sm fc-preset" data-v="0.54">Nominal 0.54</button>
+                <button class="btn btn-sm fc-preset" data-v="0.35">Droop 0.35</button>
+                <button class="btn btn-sm fc-preset" data-v="0.18">Critical 0.18</button>
+                <button class="btn btn-sm btn-critical fc-preset" data-v="null">Trigger Null/NaN Disconnect</button>
+              </div>
+              <input id="mol-fc-slider" type="range" min="0.00" max="0.80" step="0.01" value="0.35" class="w-full accent-sky-400" />
+              <div id="mol-fc-out" class="surface-sub flex items-center justify-between gap-3"></div>
+            </div>
+
+            <!-- 2.2 WCAG 2.2 SC 2.5.7 Accessible Range Stepper -->
+            <div class="surface-card flex flex-col gap-3">
+              <h3 class="font-display font-bold text-base">WCAG 2.2 SC 2.5.7 Accessible Range Stepper</h3>
+              <p class="text-xs" style="color: var(--text-secondary);">Reaction Bath Setpoint (37.0 ± 0.1 °C). Single-pointer <span class="font-mono-code">- / +</span> buttons eliminate gloved drag overshoot.</p>
+              <div class="surface-sub flex flex-col gap-3">
+                <div class="flex justify-between items-baseline">
+                  <span class="font-mono-code text-xs" style="color: var(--text-muted);">BATH SETPOINT</span>
+                  <span id="mol-step-val" class="text-2xl font-bold tnum-zero">37.0 °C</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <button id="mol-step-dec" class="btn w-12 h-12 p-0 text-xl shrink-0" aria-label="Decrease setpoint">−</button>
+                  <input id="mol-step-range" type="range" min="35.0" max="40.0" step="0.1" value="37.0" class="flex-1 accent-sky-400" />
+                  <button id="mol-step-inc" class="btn w-12 h-12 p-0 text-xl shrink-0" aria-label="Increase setpoint">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2.3 AAMI HE75 1.5s Hold Guard -->
+            <div class="surface-card flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-base">AAMI HE75 1.5s Hold-to-Actuate Guard</h3>
+                <span class="q-badge q-warning">SLIP GUARD</span>
+              </div>
+              <p class="text-xs" style="color: var(--text-secondary);">Press and hold (pointer or Space/Enter) for 1.5s to prime fluid line. Releasing early cancels safely. Requires BMET or FSE role.</p>
+              <button id="mol-hold-btn" class="btn btn-primary hold-btn w-full" data-min-role="bmet">
+                <span id="mol-hold-fill" class="hold-fill"></span>
+                <span class="relative z-10">Hold 1.5s to Prime Fluid Line</span>
+              </button>
+              <div id="mol-hold-msg" class="font-mono-code text-xs" style="color: var(--text-muted);">Standby · Waiting for deliberate 1.5s hold.</div>
+            </div>
+
+            <!-- 2.4 State Lock Mistake Prevention Gate -->
+            <div class="surface-card flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-base">State Lock Mistake Prevention Gate</h3>
+                <span class="q-badge q-critical">MISTAKE GUARD</span>
+              </div>
+              <p class="text-xs" style="color: var(--text-secondary);">Locks "Cycle Power" until volatile ERR 409 alarm traces & telemetry snapshots are archived.</p>
+              <div class="flex flex-wrap gap-2">
+                <button id="mol-save-trace" class="btn btn-verified flex-1">1. Save Volatile Trace</button>
+                <button id="mol-cycle-pwr" class="btn btn-critical flex-1" disabled>2. Cycle Power (Locked)</button>
+              </div>
+              <div id="mol-lock-msg" class="font-mono-code text-xs" style="color: var(--text-muted);">Gate: LOCKED — Save snapshot first.</div>
+            </div>
+          </div>
+
+          <!-- 2.5 Snapshot-Plus-Delta Transport Monitor -->
+          <div class="surface-card flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-display font-bold text-base">Snapshot-Plus-Delta Transport & Staleness Monitor</h3>
+              <div class="flex flex-wrap gap-1.5">
+                <button class="btn btn-sm tr-btn" data-tr="polling">Short Polling (700–800B)</button>
+                <button class="btn btn-sm tr-btn btn-primary" data-tr="sse">HTTP/2 SSE</button>
+                <button class="btn btn-sm tr-btn" data-tr="ws">WebSockets (2–14B)</button>
+                <button class="btn btn-sm tr-btn" data-tr="mqtt">MQTT Sparkplug B</button>
+              </div>
+            </div>
+            <div id="mol-tr-bar" class="surface-sub flex flex-wrap items-center justify-between gap-3 border-2" style="border-color: var(--st-verified-bd);">
+              <div class="flex items-center gap-3">
+                <span id="mol-tr-badge" class="q-badge q-verified">✓ LIVE</span>
+                <div>
+                  <div id="mol-tr-info" class="font-display font-bold text-xs">HTTP/2 SSE · Last-Event-ID: #4092 · X-Accel-Buffering: no</div>
+                  <div id="mol-tr-age" class="text-xs tnum-zero" style="color: var(--text-secondary);">Last synced 0s ago</div>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button id="mol-tr-drop" class="btn btn-sm btn-critical">Simulate Broker Drop / Seq Gap</button>
+                <button id="mol-tr-sync" class="btn btn-sm btn-primary">Re-fetch Snapshot</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2.6 NOM Chips, Property Filter Bar, Zone 2 Spatial Pins -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="surface-card flex flex-col gap-3">
+              <h3 class="font-display font-bold text-sm">OOUX NOM Relationship Chips</h3>
+              <div class="flex flex-wrap gap-2">
+                <button class="btn btn-sm" onclick="window.vectraToast('Navigated → Analyzer Unit (N:1)')">Belongs To: AU480 <span class="font-mono-code opacity-75">N:1</span></button>
+                <button class="btn btn-sm" onclick="window.vectraToast('Navigated → Consumable Cartridge (1:N)')">Houses: CELLPACK <span class="font-mono-code opacity-75">1:N</span></button>
+                <button class="btn btn-sm" onclick="window.vectraToast('Navigated → Diagnostic Fault (N:M)')">Resolves: ERR 409 <span class="font-mono-code opacity-75">N:M</span></button>
+              </div>
+            </div>
+
+            <div class="surface-card flex flex-col gap-3">
+              <h3 class="font-display font-bold text-sm">Cloudscape Property Filter Bar</h3>
+              <div id="mol-filter-chips" class="flex flex-wrap gap-1.5"></div>
+              <div class="flex gap-1.5">
+                <button class="btn btn-sm add-chip-btn" data-chip="status:critical">+ status:critical</button>
+                <button class="btn btn-sm add-chip-btn" data-chip="bay:fluidics">+ bay:fluidics</button>
+                <button class="btn btn-sm add-chip-btn" data-chip="unit:AU480">+ unit:AU480</button>
+              </div>
+            </div>
+
+            <div class="surface-card flex flex-col gap-3">
+              <h3 class="font-display font-bold text-sm">Zone 2 Spatial Pin Molecules</h3>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div class="p-2 rounded border" style="border-color: var(--st-nominal-bd);"><div class="font-mono-code text-[10px]">○ OPTICS</div><div class="font-bold">NOMINAL</div></div>
+                <div class="p-2 rounded border-2 pulse-high" style="border-color: var(--st-critical-bd); color: var(--st-critical-tx);"><div class="font-mono-code text-[10px]">⯄ THERM</div><div class="font-bold tnum-zero">38.4 °C</div></div>
+                <div class="p-2 rounded border-2 border-dashed pulse-med" style="border-color: var(--st-warning-bd); color: var(--st-warning-tx);"><div class="font-mono-code text-[10px]">◆ FLUID</div><div class="font-bold tnum-zero">0.35 bar</div></div>
+                <div class="p-2 rounded border-2 border-dotted" style="border-color: var(--border-strong);"><div class="font-mono-code text-[10px]">■ OCCLUDED</div><div class="font-bold font-mono-code">ERR 409</div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             TAB 3: ORGANISMS
+             ==================================================================== -->
+        <section id="sec-organisms" class="sec-panel hidden flex-col gap-6">
+          <div class="border-b pb-3" style="border-color: var(--border-subtle);">
+            <span class="font-mono-code text-xs font-bold uppercase" style="color: var(--st-selected-tx);">03 · ORGANISMS // LAYER 3 OOUX OBJECTS & WORKHORSES</span>
+            <h2 class="font-display font-bold text-xl">Carbon/Cloudscape Data Grid, 4-View OOUX Explorer & Circuit Breakers</h2>
+          </div>
+
+          <!-- 3.1 High-Density OOUX Object Data Table -->
+          <div class="surface-card flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-display font-bold text-base">High-Density OOUX Object Data Table (IBM Carbon 5 Row Heights)</h3>
+                <p class="text-xs" style="color: var(--text-secondary);">Select rows for contextual Batch Action Bar. Row click inspects without mutating status.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button class="btn btn-sm rowh-btn" data-h="24px">XS 24px</button>
+                <button class="btn btn-sm rowh-btn" data-h="32px">S 32px</button>
+                <button class="btn btn-sm rowh-btn btn-primary" data-h="40px">M 40px</button>
+                <button class="btn btn-sm rowh-btn" data-h="48px">L 48px</button>
+                <button class="btn btn-sm rowh-btn" data-h="64px">XL 64px</button>
+                <input id="org-table-search" type="search" placeholder="Search objects..." class="px-2.5 py-1.5 rounded border text-xs" style="background: var(--bg-canvas); border-color: var(--border-subtle); color: var(--text-primary);" />
+              </div>
+            </div>
+            <!-- Contextual Batch Action Bar -->
+            <div id="org-batch-bar" class="hidden items-center justify-between px-3 py-2 rounded text-xs font-semibold" style="background: var(--st-selected-fill); color: var(--st-selected-ink);">
+              <span id="org-batch-count">0 items selected</span>
+              <div class="flex gap-2">
+                <button class="px-2.5 py-1 rounded bg-black/20 font-bold" onclick="window.vectraToast('Batch Acknowledged selected alarms')">Acknowledge</button>
+                <button class="px-2.5 py-1 rounded bg-black/20 font-bold" onclick="window.vectraToast('Exported CMMS Audit CSV')">Export CMMS</button>
+              </div>
+            </div>
+            <div class="overflow-x-auto rounded border" style="border-color: var(--border-subtle);">
+              <table id="org-table" class="carbon-table" style="--table-row-h: 40px;">
+                <thead>
+                  <tr>
+                    <th class="w-10"><input id="org-check-all" type="checkbox" aria-label="Select all" /></th>
+                    <th data-sort="id">Object ID ↕</th>
+                    <th data-sort="name">Domain Entity ↕</th>
+                    <th data-sort="val">Telemetry ↕</th>
+                    <th>Quad State</th>
+                  </tr>
+                </thead>
+                <tbody id="org-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 3.2 Canonical OOUX 5-Object & 4-Synchronized-View Explorer -->
+          <div class="surface-card flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-display font-bold text-base">Canonical OOUX 5-Object & 4-Synchronized-View Explorer</h3>
+              <div class="flex flex-wrap gap-1.5">
+                <button class="btn btn-sm ooux-obj-btn" data-o="analyzer">Analyzer Unit</button>
+                <button class="btn btn-sm ooux-obj-btn btn-primary" data-o="bay">Submodule Bay</button>
+                <button class="btn btn-sm ooux-obj-btn" data-o="cartridge">Consumable Cartridge</button>
+                <button class="btn btn-sm ooux-obj-btn" data-o="calibration">Calibration Target</button>
+                <button class="btn btn-sm ooux-obj-btn" data-o="fault">Diagnostic Fault</button>
+              </div>
+            </div>
+            <div id="ooux-4views" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+
+          <!-- 3.3 Live Canvas Time-Series + QDP Forecast & Delegation Mandate Circuit Breaker -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="surface-card flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-base">Time-Series & Quantile Dotplot (QDP) Forecast</h3>
+                <span class="font-mono-code text-[11px]" style="color: var(--st-warning-tx);">SOLID = HISTORY · DASHED = FORECAST</span>
+              </div>
+              <canvas id="org-qdp-canvas" class="w-full h-44 rounded border block" style="background: var(--bg-canvas); border-color: var(--border-subtle);"></canvas>
+            </div>
+
+            <div class="surface-card flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-base">Delegation Mandate & Fail-Closed Circuit Breaker</h3>
+                <span id="cb-badge" class="q-badge q-verified">✓ CLOSED (0/3)</span>
+              </div>
+              <div class="surface-sub text-xs flex flex-col gap-1.5 font-mono-code">
+                <div>SCOPE: Auto-De-Bubble Fluidics L2 (Max 2 cycles/hr)</div>
+                <div>POLICY: POLICY_CHECK_FAIL_MODE=closed · TTL: 30s</div>
+                <div id="cb-status" style="color: var(--text-secondary);">State: Active · Healthy policy evaluations.</div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button id="cb-fail-btn" class="btn btn-sm btn-critical">Inject Policy Failure</button>
+                <button id="cb-revoke-btn" class="btn btn-sm">Revoke Mandate</button>
+                <button id="cb-reset-btn" class="btn btn-sm btn-primary">Reset Breaker</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3.4 Calm Tech Zone 1 Bottom Peripheral Dock -->
+          <div class="surface-card flex flex-wrap items-center justify-between gap-3">
+            <span class="font-mono-code text-xs font-bold" style="color: var(--text-muted);">ZONE 1 PERIPHERAL DOCK:</span>
+            <div class="flex flex-wrap gap-2">
+              <button class="btn btn-sm btn-critical" onclick="window.vectraToast('Jumped → THERM 38.4°C')">THERM 38.4°C</button>
+              <button class="btn btn-sm" style="border-color: var(--st-warning-bd); color: var(--st-warning-tx);" onclick="window.vectraToast('Jumped → FLUID 0.35 bar')">FLUID 0.35 bar</button>
+              <button class="btn btn-sm" onclick="window.vectraToast('Jumped → ERR 409')">ERR 409</button>
+              <button class="btn btn-sm btn-freeze" onclick="window.vectraToast('Toggled Freeze-Frame')">Freeze-Frame</button>
+              <button class="btn btn-sm" onclick="window.vectraToast('Toggled Declutter')">Declutter</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             TAB 4: TEMPLATES
+             ==================================================================== -->
+        <section id="sec-templates" class="sec-panel hidden flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b pb-3" style="border-color: var(--border-subtle);">
+            <div>
+              <span class="font-mono-code text-xs font-bold uppercase" style="color: var(--st-selected-tx);">04 · TEMPLATES // LAYER 4 SLOT BLUEPRINTS</span>
+              <h2 class="font-display font-bold text-xl">Caddick & Cable Grayscale Audit & Figma Native Slots</h2>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="tpl-toggle-gray" class="btn btn-sm">Grayscale Emphasis (Ch. 6): OFF</button>
+              <button id="tpl-toggle-notes" class="btn btn-sm">Loud-Color Notes (#E6007A): OFF</button>
+              <button id="tpl-toggle-slots" class="btn btn-sm btn-primary">Figma Slot Boundaries: ON</button>
+            </div>
+          </div>
+
+          <div id="tpl-container" class="show-slots grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Template 1: Control Room L1-L4 -->
+            <div class="surface-card flex flex-col gap-3">
+              <div class="flex justify-between items-center"><h3 class="font-display font-bold text-sm">1. Control Room L1–L4 (ISO 11064 Sightlines)</h3><span class="loud-note">[A1] 0°/+15° Wallboard</span></div>
+              <div class="flex flex-col gap-2 text-xs font-mono-code">
+                <div class="tpl-slot surface-sub text-center py-3"><span class="slot-tag">SLOT: L1 Wallboard</span>0° to +15° · Site Overview KPIs (Calm Muted Gray)</div>
+                <div class="tpl-slot surface-sub text-center py-6"><span class="slot-tag">SLOT: L2/L3 Console</span>0° to -15° · Primary 24–32" Radial Arc (650–850mm)</div>
+                <div class="tpl-slot surface-sub text-center py-2"><span class="slot-tag">SLOT: Tactile/E-Stop</span>-15° to -30° · Secondary Touch + Physical E-Stop</div>
+              </div>
+            </div>
+
+            <!-- Template 2: Engineering Split-View Console -->
+            <div class="surface-card flex flex-col gap-3">
+              <div class="flex justify-between items-center"><h3 class="font-display font-bold text-sm">2. Engineering Split-View Console (Cloudscape)</h3><span class="loud-note">[A2] Non-mutating Inspect</span></div>
+              <div class="grid grid-cols-12 gap-2 text-xs font-mono-code min-h-[160px]">
+                <div class="col-span-7 tpl-slot surface-sub flex items-center justify-center"><span class="slot-tag">SLOT: DataTable</span>Fleet Object Grid</div>
+                <div class="col-span-5 tpl-slot surface-sub flex items-center justify-center"><span class="slot-tag">SLOT: SplitInspector</span>Collapsible Inspector</div>
+              </div>
+            </div>
+
+            <!-- Template 3: Gloved Tablet & AR HUD 3-Zone Spatial -->
+            <div class="surface-card flex flex-col gap-3">
+              <div class="flex justify-between items-center flex-wrap gap-2">
+                <h3 class="font-display font-bold text-sm">3. Gloved Tablet & AR HUD 3-Zone Spatial</h3>
+                <button id="tpl-mirror-btn" class="btn btn-sm">Handedness: Right</button>
+              </div>
+              <span class="loud-note">[A3] Central 10° Clear Cone (FAA AC 25-11B)</span>
+              <div id="tpl-ar-grid" class="grid grid-cols-12 gap-2 text-xs font-mono-code min-h-[160px]">
+                <div class="col-span-8 tpl-slot surface-sub flex items-center justify-center border-dashed"><span class="slot-tag">ZONE 2: World Pins</span>Central 10° Clear Cone</div>
+                <div class="col-span-4 tpl-slot surface-sub flex items-center justify-center"><span class="slot-tag">ZONE 3: Paracentral</span>Tethered Card</div>
+                <div class="col-span-12 tpl-slot surface-sub text-center py-2"><span class="slot-tag">ZONE 1: Peripheral Dock</span>20mm Gloved Jump Pills</div>
+              </div>
+            </div>
+
+            <!-- Template 4: Canonical OOUX Detail Hub -->
+            <div class="surface-card flex flex-col gap-3">
+              <div class="flex justify-between items-center"><h3 class="font-display font-bold text-sm">4. Canonical OOUX Object Detail Hub</h3><span class="loud-note">[A4] Role-Gated CTAs</span></div>
+              <div class="flex flex-col gap-2 text-xs font-mono-code">
+                <div class="tpl-slot surface-sub flex justify-between py-2"><span class="slot-tag">SLOT: Identity+CTAs</span><span>Object Header</span><span>[Role CTAs]</span></div>
+                <div class="tpl-slot surface-sub py-8 text-center"><span class="slot-tag">SLOT: TabbedBody</span>Overview · Telemetry · NOM Links · Audit Log</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             TAB 5: PAGES (3 WIRED OPERATIONAL APPLICATIONS)
+             ==================================================================== -->
+        <section id="sec-pages" class="sec-panel hidden flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b pb-3" style="border-color: var(--border-subtle);">
+            <div>
+              <span class="font-mono-code text-xs font-bold uppercase" style="color: var(--st-selected-tx);">05 · PAGES // LIVE WIRED OPERATIONAL INTERFACES</span>
+              <h2 class="font-display font-bold text-xl">End-to-End Applications Built from VECTRA Atomic</h2>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button class="btn btn-sm page-sub-btn btn-primary" data-pg="pg-ar">Page A: Clinical AR HUD</button>
+              <button class="btn btn-sm page-sub-btn" data-pg="pg-fleet">Page B: Fleet Console</button>
+              <button class="btn btn-sm page-sub-btn" data-pg="pg-hub">Page C: Object Detail Hub</button>
+            </div>
+          </div>
+
+          <!-- PAGE A: Clinical Lab AR Diagnostic HUD -->
+          <div id="pg-ar" class="pg-panel flex flex-col gap-4">
+            <div class="flex flex-wrap gap-2">
+              <button id="pg-ar-e1" class="btn btn-sm btn-critical">E1: Tracking Lost</button>
+              <button id="pg-ar-e2" class="btn btn-sm">E2: Sensor Offline (--.- °C)</button>
+              <button id="pg-ar-freeze" class="btn btn-sm btn-freeze">Freeze-Frame: OFF</button>
+              <button id="pg-ar-declutter" class="btn btn-sm">Declutter: OFF</button>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <div id="pg-ar-stage" class="lg:col-span-8 relative rounded-md border-2 min-h-[340px] p-4 flex flex-col justify-between" style="background: radial-gradient(circle at 50% 45%, #1E293B 0%, #0B1120 100%); border-color: var(--border-subtle);">
+                <div class="flex justify-between text-[11px] font-mono-code px-3 py-1.5 rounded" style="background: rgba(15,23,42,0.9); color: #F8FAFC;">
+                  <span>BIO-ANALYZER BAY 04</span>
+                  <span id="pg-ar-slam" style="color: #34D399;">SLAM: 6DoF LOCKED</span>
+                  <span style="color: #FDE68A;">QC: LOCKED</span>
+                </div>
+                <div id="pg-ar-e1-box" class="hidden my-auto mx-auto max-w-md p-4 rounded text-center" style="background: rgba(15,23,42,0.96); border: 2px solid #F87171; color: #FCA5A5;">
+                  <div class="font-display font-bold">▲ E1: CAMERA TRACKING LOST</div>
+                  <div class="text-xs mt-1" style="color: #CBD5E1;">World pins suspended to prevent mislabeling valves. Aim at bezel QR or engage Freeze-Frame.</div>
+                </div>
+                <div id="pg-ar-pins" class="relative flex-1 my-4 flex items-center justify-center">
+                  <div class="w-36 h-36 rounded-full border border-dashed flex items-center justify-center text-center text-[10px] font-mono-code" style="border-color: rgba(148,163,184,0.45); color: rgba(203,213,225,0.6);">Central 10°<br/>Clear Cone</div>
+                  <button class="pg-pin absolute top-2 left-2 p-2 rounded text-left" data-pin="optics" style="background: rgba(15,23,42,0.9); border: 1px solid #94A3B8; color: #CBD5E1;"><div class="text-[10px] font-mono-code">○ OPTICS</div><div class="pg-pin-lbl text-xs font-bold">NOMINAL</div></button>
+                  <button id="pg-pin-therm" class="pg-pin pulse-high absolute top-2 right-2 p-2 rounded text-left" data-pin="therm" style="background: rgba(15,23,42,0.92); border: 2px solid #F87171; color: #FCA5A5;"><div class="text-[10px] font-mono-code">⯄ THERM BATH</div><div id="pg-pin-therm-val" class="pg-pin-lbl text-sm font-bold tnum-zero">38.4 °C</div></button>
+                  <button class="pg-pin pulse-med absolute bottom-2 left-2 p-2 rounded text-left" data-pin="fluid" style="background: rgba(15,23,42,0.92); border: 2px dashed #FBBF24; color: #FDE68A;"><div class="text-[10px] font-mono-code">◆ FLUIDICS L2</div><div class="pg-pin-lbl text-sm font-bold tnum-zero">0.35 bar</div></button>
+                  <button class="pg-pin absolute bottom-2 right-2 p-2 rounded text-left" data-pin="drv" style="background: rgba(15,23,42,0.9); border: 2px dotted #94A3B8; color: #F8FAFC;"><div class="text-[10px] font-mono-code">■ DRV-BD</div><div class="pg-pin-lbl text-xs font-bold font-mono-code">ERR 409</div></button>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2 pt-2 border-t" style="border-color: rgba(148,163,184,0.3);">
+                  <button class="btn btn-sm btn-critical" onclick="window.selectArPin('therm')">JUMP: THERM</button>
+                  <button class="btn btn-sm" onclick="window.selectArPin('fluid')" style="border-color:#FBBF24; color:#FDE68A; background:rgba(15,23,42,0.9);">JUMP: FLUID</button>
+                  <button class="btn btn-sm" onclick="window.selectArPin('drv')" style="background:rgba(15,23,42,0.9); color:#F8FAFC;">JUMP: ERR 409</button>
+                </div>
+              </div>
+              <!-- Zone 3 Tethered Detail Card -->
+              <div id="pg-ar-card" class="lg:col-span-4 surface-card flex flex-col gap-3">
+                <div class="font-mono-code text-[11px]" style="color: var(--st-selected-tx);">ZONE 3 · TETHERED DETAIL CARD</div>
+                <div id="pg-ar-card-body" class="flex flex-col gap-3"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PAGE B: Fleet Telemetry & Alarm Operations Console -->
+          <div id="pg-fleet" class="pg-panel hidden flex-col gap-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="surface-card"><div class="font-mono-code text-[10px]" style="color: var(--text-muted);">FLEET ONLINE</div><div class="text-2xl font-bold tnum-zero">14 / 15</div></div>
+              <div class="surface-card"><div class="font-mono-code text-[10px]" style="color: var(--st-critical-tx);">CRITICAL ALARMS</div><div class="text-2xl font-bold tnum-zero" style="color: var(--st-critical-tx);">2</div></div>
+              <div class="surface-card"><div class="font-mono-code text-[10px]" style="color: var(--text-muted);">ALARM RATE (ISA-18.2)</div><div class="text-2xl font-bold tnum-zero">0.4 / 10m</div></div>
+              <div class="surface-card"><div class="font-mono-code text-[10px]" style="color: var(--st-verified-tx);">SYNC STREAM</div><div class="text-2xl font-bold tnum-zero" style="color: var(--st-verified-tx);">HTTP/2 SSE</div></div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <div class="lg:col-span-7 surface-card flex flex-col gap-3">
+                <h3 class="font-display font-bold text-sm">ISA-18.2 Rationalized Alarm Queue vs. Event Log</h3>
+                <div class="surface-sub flex items-center justify-between"><span class="q-badge q-critical pulse-high">⯄ ERR 409</span><span class="text-xs">Action Required: Reseat DRV Board</span><button class="btn btn-sm btn-primary" onclick="window.vectraToast('Acknowledged ERR 409')">ACK</button></div>
+                <div class="surface-sub flex items-center justify-between"><span class="q-badge q-warning pulse-med">◆ 0.35 bar</span><span class="text-xs">Action Required: De-bubble Fluidics L2</span><button class="btn btn-sm btn-primary" onclick="window.vectraToast('Acknowledged Pressure Droop')">ACK</button></div>
+                <div class="text-[11px] font-mono-code pt-2 border-t" style="border-color: var(--border-subtle); color: var(--text-muted);">EVENT LOG (Non-Actionable): 08:12:04 · CELLPACK RFID Lot Verified · 08:05:11 · Auto-Zero Complete</div>
+              </div>
+              <div class="lg:col-span-5 surface-card flex flex-col gap-3">
+                <h3 class="font-display font-bold text-sm">Split-View Quick Inspector</h3>
+                <div class="surface-sub text-xs flex flex-col gap-1.5">
+                  <div class="font-bold">Reaction Bath B-02 (BAY-TH-02)</div>
+                  <div class="tnum-zero">Live: 38.4 °C (Spec 37.0 ± 0.1 °C)</div>
+                  <div style="color: var(--text-secondary);">Parent: Bio-Analyzer #04 · Linked: ERR 409</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PAGE C: Canonical Object Detail Hub -->
+          <div id="pg-hub" class="pg-panel hidden flex-col gap-4">
+            <div class="surface-card flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="q-badge q-critical pulse-high mb-1">⯄ SUBMODULE BAY · BAY-B04</span>
+                <h3 class="font-display font-bold text-lg">Submodule Bay B-04 (Fluidics & Reaction Bath)</h3>
+              </div>
+              <div class="flex gap-2">
+                <button class="btn btn-sm btn-primary" onclick="window.vectraToast('Exported FHIR DeviceMetric JSON')">Export FHIR</button>
+              </div>
+            </div>
+            <!-- Hard Pre-Release Clinical Clearance Gate -->
+            <div class="surface-card flex flex-col gap-3">
+              <h3 class="font-display font-bold text-base">Hard Pre-Release Clinical Clearance Gate (IEC 62366-1)</h3>
+              <p class="text-xs" style="color: var(--text-secondary);">Blocks "Clinically Cleared" status until all 3 mandatory verification gates confirm.</p>
+              <div class="flex flex-col gap-2 text-xs">
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="qc-gate-chk accent-emerald-400" /> 1. Electrical Safety & Ground Leakage Pass</label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="qc-gate-chk accent-emerald-400" /> 2. Full Analytical QC Panel Within Published Range</label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="qc-gate-chk accent-emerald-400" /> 3. Biohazard Wipe-Down Confirmed (70% IPA / 10% Bleach)</label>
+              </div>
+              <button id="btn-clinical-clear" class="btn btn-verified w-full sm:w-auto self-start" disabled>Clinically Cleared (Locked: 0/3)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             TAB 6: REACT 19+ & ANGULAR 19+ CODE HANDOFF
+             ==================================================================== -->
+        <section id="sec-code" class="sec-panel hidden flex-col gap-6">
+          <div class="border-b pb-3" style="border-color: var(--border-subtle);">
+            <span class="font-mono-code text-xs font-bold uppercase" style="color: var(--st-selected-tx);">06 · FRONTEND HANDOFF // REACT 19+ & ANGULAR 19+ SIGNALS</span>
+            <h2 class="font-display font-bold text-xl">Atomic Design Packages & DTCG 2025.10 Contracts</h2>
+          </div>
+          <div class="surface-card flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">
+                <button class="btn btn-sm code-btn btn-primary" data-c="dtcg">tokens.dtcg.json</button>
+                <button class="btn btn-sm code-btn" data-c="css">tokens.css</button>
+                <button class="btn btn-sm code-btn" data-c="contracts">ooux-contracts.ts</button>
+                <button class="btn btn-sm code-btn" data-c="react">React 19+ Atomic Kit</button>
+                <button class="btn btn-sm code-btn" data-c="angular">Angular 19+ Signals Kit</button>
+              </div>
+              <button id="btn-copy" class="btn btn-sm btn-primary">Copy Snippet</button>
+            </div>
+            <pre id="code-out" class="font-mono-code text-xs p-4 rounded overflow-x-auto max-h-[540px] leading-relaxed" style="background: var(--bg-canvas); border: 1px solid var(--border-subtle); color: var(--text-secondary);"></pre>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       VANILLA JS ENGINE
+       ========================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const st = {
+        lighting: 'night', density: 'comfortable', contrast: 'standard-aa',
+        backdrop: 'steel', cvd: 'none', motion: 'normal', role: 'fse',
+        tnum: true, trMode: 'sse', trAge: 0, trStale: false,
+        filterChips: ['status:critical', 'bay:fluidics'],
+        sortKey: 'id', sortAsc: true, selectedRows: new Set(),
+        oouxObj: 'bay', cbFails: 0, cbOpen: false,
+        arE1: false, arE2: false, arFreeze: false, arDeclutter: false, arPin: 'therm',
+        codeTab: 'dtcg', tplMirror: false
+      };
+
+      const roleRank = { bench: 1, bmet: 2, fse: 3 };
+      const lightIdx = { bright: 0, day: 1, dusk: 2, night: 3, 'ar-scrim': 4 };
+      const densIdx = { compact: 0, comfortable: 1, 'gloved-field': 2 };
+      const contIdx = { 'standard-aa': 0, 'high-contrast': 1 };
+
+      /* Toast Helper */
+      window.vectraToast = function (msg, type = 'info') {
+        const box = document.getElementById('toast-box');
+        const el = document.createElement('div');
+        const bd = type === 'critical' ? 'var(--st-critical-bd)' : type === 'verified' ? 'var(--st-verified-bd)' : 'var(--st-selected-bd)';
+        el.className = 'pointer-events-auto px-3.5 py-2.5 rounded shadow-lg text-xs font-semibold border-2';
+        el.style.background = 'var(--bg-elevated)';
+        el.style.borderColor = bd;
+        el.style.color = 'var(--text-primary)';
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(() => el.remove(), 3200);
+      };
+
+      /* Multi-Axis Resolver */
+      function applyAxes() {
+        const r = document.documentElement;
+        r.setAttribute('data-lighting', st.lighting);
+        r.setAttribute('data-density', st.density);
+        r.setAttribute('data-contrast', st.contrast);
+        r.setAttribute('data-backdrop', st.backdrop);
+        r.setAttribute('data-cvd', st.cvd);
+        r.setAttribute('data-motion', st.motion);
+
+        document.querySelectorAll('.ax-btn').forEach(b => {
+          const active = st[b.dataset.ax] === b.dataset.v;
+          b.style.background = active ? 'var(--st-selected-fill)' : 'transparent';
+          b.style.color = active ? 'var(--st-selected-ink)' : 'var(--text-secondary)';
+        });
+
+        const buildNum = (lightIdx[st.lighting] * 6) + (densIdx[st.density] * 2) + contIdx[st.contrast] + 1;
+        document.getElementById('perm-badge').textContent = `30 Builds · 1 Component Set (Build #${String(buildNum).padStart(2, '0')})`;
+        const cs = getComputedStyle(r);
+        document.getElementById('css-var-telemetry').textContent =
+          `--density-row-h: ${cs.getPropertyValue('--density-row-h').trim()} · --density-target-min: ${cs.getPropertyValue('--density-target-min').trim()}`;
+
+        renderAtomSwatches();
+        applyRoleGates();
+      }
+
+      function applyRoleGates() {
+        const rank = roleRank[st.role];
+        document.querySelectorAll('[data-min-role]').forEach(el => {
+          const req = roleRank[el.dataset.minRole];
+          el.disabled = rank < req;
+          el.title = rank < req ? `Requires ${el.dataset.minRole.toUpperCase()} role` : '';
+        });
+        renderOoux4Views();
+      }
+
+      document.querySelectorAll('.ax-btn').forEach(b => b.addEventListener('click', () => { st[b.dataset.ax] = b.dataset.v; applyAxes(); }));
+      document.getElementById('btn-contrast').addEventListener('click', e => {
+        st.contrast = st.contrast === 'standard-aa' ? 'high-contrast' : 'standard-aa';
+        e.target.textContent = st.contrast === 'standard-aa' ? 'Contrast: AA' : 'Contrast: AAA';
+        applyAxes();
+      });
+      document.getElementById('sel-backdrop').addEventListener('change', e => { st.backdrop = e.target.value; applyAxes(); });
+      document.getElementById('sel-cvd').addEventListener('change', e => { st.cvd = e.target.value; applyAxes(); });
+      document.getElementById('btn-motion').addEventListener('click', e => {
+        st.motion = st.motion === 'normal' ? 'reduced' : 'normal';
+        e.target.textContent = st.motion === 'normal' ? 'Motion: 2Hz/0.6Hz' : 'Motion: Reduced';
+        applyAxes();
+      });
+      document.getElementById('sel-role').addEventListener('change', e => { st.role = e.target.value; applyRoleGates(); window.vectraToast(`Switched active role → ${st.role.toUpperCase()}`); });
+
+      /* Left Rail Navigation */
+      document.querySelectorAll('.rail-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sec = btn.dataset.section;
+          document.querySelectorAll('.rail-btn').forEach(b => { b.classList.toggle('active', b === btn); b.setAttribute('aria-selected', b === btn ? 'true' : 'false'); });
+          document.querySelectorAll('.sec-panel').forEach(p => {
+            const match = p.id === `sec-${sec}`;
+            p.classList.toggle('hidden', !match);
+            p.classList.toggle('flex', match);
+          });
+          if (sec === 'organisms') requestAnimationFrame(drawQdpChart);
+        });
+      });
+
+      /* TAB 1: ATOMS */
+      function renderAtomSwatches() {
+        const cs = getComputedStyle(document.documentElement);
+        const list = [
+          { n: 'canvas', v: cs.getPropertyValue('--bg-canvas').trim(), r: 'Base' },
+          { n: 'layer-01', v: cs.getPropertyValue('--bg-layer-1').trim(), r: 'Card' },
+          { n: 'layer-02', v: cs.getPropertyValue('--bg-layer-2').trim(), r: 'Sub' },
+          { n: 'text-primary', v: cs.getPropertyValue('--text-primary').trim(), r: '12.9:1 AAA' },
+          { n: 'warning', v: cs.getPropertyValue('--st-warning-bd').trim(), r: '6.3:1 AA+' },
+          { n: 'critical-tx', v: cs.getPropertyValue('--st-critical-tx').trim(), r: '6.17:1 AA+' },
+          { n: 'verified', v: cs.getPropertyValue('--st-verified-bd').trim(), r: '5.6:1 AA+' },
+          { n: 'freeze', v: cs.getPropertyValue('--st-freeze-bd').trim(), r: '7.1:1 AAA' }
+        ];
+        document.getElementById('atom-swatches').innerHTML = list.map(s => `
+          <div class="surface-sub flex items-center gap-2.5 p-2">
+            <div class="w-8 h-8 rounded border shrink-0" style="background:${s.v}; border-color: var(--border-strong);"></div>
+            <div class="min-w-0">
+              <div class="font-mono-code text-[11px] font-bold truncate">${s.n}</div>
+              <div class="font-mono-code text-[10px] truncate" style="color: var(--text-muted);">${s.v}</div>
+              <div class="text-[10px] font-bold" style="color: var(--st-verified-tx);">${s.r}</div>
+            </div>
+          </div>`).join('');
+      }
+
+      let tick = 0;
+      setInterval(() => {
+        tick++;
+        document.getElementById('atom-tick-val').textContent = `${(0.32 + (tick % 6) * 0.01).toFixed(2)} bar`;
+      }, 800);
+
+      document.getElementById('btn-tnum').addEventListener('click', e => {
+        st.tnum = !st.tnum;
+        e.target.textContent = st.tnum ? 'tnum + zero: ON' : 'tnum + zero: OFF (Jitter)';
+        const el = document.getElementById('atom-tick-val');
+        el.classList.toggle('tnum-zero', st.tnum);
+        el.classList.toggle('pnum-raw', !st.tnum);
+      });
+
+      /* TAB 2: MOLECULES */
+      function renderFieldConfig(raw) {
+        const out = document.getElementById('mol-fc-out');
+        if (raw === 'null' || raw === null || Number.isNaN(Number(raw))) {
+          out.innerHTML = `<div><div class="text-xl font-bold tnum-zero">--.- bar</div><div class="text-[11px]" style="color:var(--st-stale-tx);">Last valid: 0.48 bar (4m 12s ago) · Suppressed 0.00</div></div><span class="q-badge q-stale">▲ FAULT: NO SIGNAL</span>`;
+          return;
+        }
+        const v = Number(raw);
+        let cls = 'q-verified', lbl = '✓ NOMINAL';
+        if (v < 0.25) { cls = 'q-critical pulse-high'; lbl = '⯄ CRITICAL LOW'; }
+        else if (v < 0.49) { cls = 'q-warning pulse-med'; lbl = '◆ PRESSURE LOW'; }
+        out.innerHTML = `<div><div class="text-xl font-bold tnum-zero">${v.toFixed(2)} bar</div><div class="text-[11px]" style="color:var(--text-secondary);">UCUM Normalized · Floor: 0.49 bar</div></div><span class="q-badge ${cls}">${lbl}</span>`;
+      }
+      document.getElementById('mol-fc-slider').addEventListener('input', e => renderFieldConfig(e.target.value));
+      document.querySelectorAll('.fc-preset').forEach(b => b.addEventListener('click', () => {
+        if (b.dataset.v !== 'null') document.getElementById('mol-fc-slider').value = b.dataset.v;
+        renderFieldConfig(b.dataset.v);
+      }));
+
+      // Stepper
+      function setStep(v) {
+        const c = Math.min(40.0, Math.max(35.0, Math.round(v * 10) / 10));
+        document.getElementById('mol-step-range').value = c;
+        document.getElementById('mol-step-val').textContent = `${c.toFixed(1)} °C`;
+      }
+      document.getElementById('mol-step-range').addEventListener('input', e => setStep(Number(e.target.value)));
+      document.getElementById('mol-step-dec').addEventListener('click', () => setStep(Number(document.getElementById('mol-step-range').value) - 0.1));
+      document.getElementById('mol-step-inc').addEventListener('click', () => setStep(Number(document.getElementById('mol-step-range').value) + 0.1));
+
+      // AAMI HE75 1.5s Hold Guard (Mouse, Touch, Keyboard Space/Enter)
+      let hTimer = null;
+      const hBtn = document.getElementById('mol-hold-btn');
+      const hFill = document.getElementById('mol-hold-fill');
+      const hMsg = document.getElementById('mol-hold-msg');
+      function startHold(e) {
+        if (hBtn.disabled || hTimer) return;
+        if (e.type === 'keydown' && e.key !== ' ' && e.key !== 'Enter') return;
+        e.preventDefault();
+        const t0 = Date.now();
+        hMsg.textContent = 'Holding... keep pressing for 1.5s.';
+        hTimer = setInterval(() => {
+          const pct = Math.min(100, ((Date.now() - t0) / 1500) * 100);
+          hFill.style.width = pct + '%';
+          if (pct >= 100) {
+            clearInterval(hTimer); hTimer = null;
+            hMsg.textContent = 'ACTUATED: Fluid line priming started safely.';
+            window.vectraToast('AAMI HE75 1.5s Hold Confirmed — Priming Fluid Line', 'verified');
+            setTimeout(() => hFill.style.width = '0%', 500);
+          }
+        }, 40);
+      }
+      function stopHold() {
+        if (!hTimer) return;
+        clearInterval(hTimer); hTimer = null; hFill.style.width = '0%';
+        hMsg.textContent = 'CANCELLED: Released early — accidental slip prevented.';
+      }
+      ['mousedown', 'touchstart', 'keydown'].forEach(ev => hBtn.addEventListener(ev, startHold));
+      ['mouseup', 'mouseleave', 'touchend', 'keyup'].forEach(ev => hBtn.addEventListener(ev, stopHold));
+
+      // State Lock
+      document.getElementById('mol-save-trace').addEventListener('click', () => {
+        const p = document.getElementById('mol-cycle-pwr');
+        p.disabled = false; p.textContent = '2. Cycle Power (Unlocked)';
+        document.getElementById('mol-lock-msg').textContent = `Gate: UNLOCKED — Volatile ERR 409 trace archived at ${new Date().toLocaleTimeString()}.`;
+        window.vectraToast('Volatile alarm trace archived to CMMS', 'verified');
+      });
+      document.getElementById('mol-cycle-pwr').addEventListener('click', () => window.vectraToast('Safe Power Cycle initiated', 'verified'));
+
+      // Transport Monitor
+      const trMeta = {
+        polling: 'Short Polling · 700–800B HTTP headers · ETag 304 + Page Visibility pause',
+        sse: 'HTTP/2 SSE · Last-Event-ID: #4092 · X-Accel-Buffering: no',
+        ws: 'WebSockets (RFC 6455) · 2–14B frame header · Custom heartbeat',
+        mqtt: 'MQTT Sparkplug B · NBIRTH/NDATA/NDEATH · Seq #4092'
+      };
+      document.querySelectorAll('.tr-btn').forEach(b => b.addEventListener('click', () => {
+        st.trMode = b.dataset.tr;
+        document.querySelectorAll('.tr-btn').forEach(x => x.classList.toggle('btn-primary', x === b));
+        document.getElementById('mol-tr-info').textContent = trMeta[st.trMode];
+      }));
+      setInterval(() => {
+        st.trAge++;
+        document.getElementById('mol-tr-age').textContent = st.trStale
+          ? `STALE: Last confirmed snapshot ${st.trAge}s ago — Re-fetch required`
+          : `Last synced ${st.trAge}s ago`;
+      }, 1000);
+      document.getElementById('mol-tr-drop').addEventListener('click', () => {
+        st.trStale = true;
+        document.getElementById('mol-tr-bar').style.borderColor = 'var(--st-critical-bd)';
+        const b = document.getElementById('mol-tr-badge'); b.className = 'q-badge q-stale pulse-high'; b.textContent = '▲ STALE';
+        window.vectraToast('Broker Drop / Seq Gap detected — Frozen green suppressed', 'critical');
+      });
+      document.getElementById('mol-tr-sync').addEventListener('click', () => {
+        st.trStale = false; st.trAge = 0;
+        document.getElementById('mol-tr-bar').style.borderColor = 'var(--st-verified-bd)';
+        const b = document.getElementById('mol-tr-badge'); b.className = 'q-badge q-verified'; b.textContent = '✓ LIVE';
+        window.vectraToast('Full versioned snapshot re-synced', 'verified');
+      });
+
+      // Property Filter Chips
+      function renderChips() {
+        document.getElementById('mol-filter-chips').innerHTML = st.filterChips.map(c =>
+          `<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded text-xs font-mono-code border" style="background:var(--st-selected-bg); border-color:var(--st-selected-bd); color:var(--st-selected-tx);">${c} <button class="rm-chip font-bold" data-c="${c}">×</button></span>`
+        ).join('');
+        document.querySelectorAll('.rm-chip').forEach(b => b.addEventListener('click', () => {
+          st.filterChips = st.filterChips.filter(x => x !== b.dataset.c); renderChips();
+        }));
+      }
+      document.querySelectorAll('.add-chip-btn').forEach(b => b.addEventListener('click', () => {
+        if (!st.filterChips.includes(b.dataset.chip)) { st.filterChips.push(b.dataset.chip); renderChips(); }
+      }));
+
+      /* TAB 3: ORGANISMS */
+      const orgRows = [
+        { id: 'BAY-TH-02', name: 'Reaction Bath B-02', val: '38.4 °C', cls: 'q-critical pulse-high', lbl: '⯄ FAULT 2.0Hz' },
+        { id: 'BAY-FL-04', name: 'Fluidics Manifold L2', val: '0.35 bar', cls: 'q-warning pulse-med', lbl: '◆ WARN 0.6Hz' },
+        { id: 'FLT-409', name: 'DRV Board Interlock', val: 'ERR 409', cls: 'q-critical pulse-high', lbl: '⯄ LATCHED' },
+        { id: 'CRT-8841', name: 'CELLPACK Diluent Lot', val: '64% (142)', cls: 'q-verified', lbl: '✓ VERIFIED' },
+        { id: 'SNS-P02', name: 'Pressure Transducer P-02', val: '--.- bar', cls: 'q-stale', lbl: '▲ NO SIGNAL' }
+      ];
+      function renderOrgTable() {
+        const q = document.getElementById('org-table-search').value.trim().toLowerCase();
+        let rows = orgRows.filter(r => !q || r.id.toLowerCase().includes(q) || r.name.toLowerCase().includes(q));
+        rows.sort((a, b) => st.sortAsc ? a[st.sortKey].localeCompare(b[st.sortKey]) : b[st.sortKey].localeCompare(a[st.sortKey]));
+        document.getElementById('org-table-body').innerHTML = rows.map(r => `
+          <tr class="${st.selectedRows.has(r.id) ? 'row-selected' : ''}">
+            <td><input type="checkbox" class="org-row-chk" data-id="${r.id}" ${st.selectedRows.has(r.id) ? 'checked' : ''} /></td>
+            <td class="font-mono-code font-bold">${r.id}</td>
+            <td class="font-display font-medium">${r.name}</td>
+            <td class="tnum-zero font-bold">${r.val}</td>
+            <td><span class="q-badge ${r.cls}">${r.lbl}</span></td>
+          </tr>`).join('');
+        document.querySelectorAll('.org-row-chk').forEach(c => c.addEventListener('change', () => {
+          c.checked ? st.selectedRows.add(c.dataset.id) : st.selectedRows.delete(c.dataset.id);
+          const bar = document.getElementById('org-batch-bar');
+          bar.classList.toggle('hidden', st.selectedRows.size === 0);
+          bar.classList.toggle('flex', st.selectedRows.size > 0);
+          document.getElementById('org-batch-count').textContent = `${st.selectedRows.size} item(s) selected`;
+          renderOrgTable();
+        }));
+      }
+      document.querySelectorAll('.rowh-btn').forEach(b => b.addEventListener('click', () => {
+        document.getElementById('org-table').style.setProperty('--table-row-h', b.dataset.h);
+        document.querySelectorAll('.rowh-btn').forEach(x => x.classList.toggle('btn-primary', x === b));
+      }));
+      document.getElementById('org-table-search').addEventListener('input', renderOrgTable);
+      document.querySelectorAll('#org-table th[data-sort]').forEach(th => th.addEventListener('click', () => {
+        st.sortAsc = st.sortKey === th.dataset.sort ? !st.sortAsc : true;
+        st.sortKey = th.dataset.sort; renderOrgTable();
+      }));
+      document.getElementById('org-check-all').addEventListener('change', e => {
+        st.selectedRows = e.target.checked ? new Set(orgRows.map(r => r.id)) : new Set();
+        const bar = document.getElementById('org-batch-bar');
+        bar.classList.toggle('hidden', st.selectedRows.size === 0);
+        bar.classList.toggle('flex', st.selectedRows.size > 0);
+        document.getElementById('org-batch-count').textContent = `${st.selectedRows.size} item(s) selected`;
+        renderOrgTable();
+      });
+
+      // 4-View OOUX Explorer
+      const oouxData = {
+        analyzer: { id: 'ANL-04', name: 'Bio-Analyzer #04', val: '3 Active Flags', cls: 'q-warning', lbl: '◆ DEGRADED', rel: 'Contains 13 Bays (1:N)', cta: 'Enter Standby', role: 'bench' },
+        bay: { id: 'BAY-B04', name: 'Reaction Bath B-04', val: '38.4 °C / 0.35 bar', cls: 'q-critical pulse-high', lbl: '⯄ FAULT 2.0Hz', rel: 'Belongs To AU480 (N:1)', cta: 'Reseat DRV Board', role: 'fse' },
+        cartridge: { id: 'CRT-8841', name: 'CELLPACK Diluent', val: '64% (142 tests)', cls: 'q-verified', lbl: '✓ VALID LOT', rel: 'Slotted In Fluidics (N:1)', cta: 'Replace & Prime', role: 'bench' },
+        calibration: { id: 'CAL-T04', name: 'Thermistor T-04', val: 'Drift +1.4 °C', cls: 'q-warning', lbl: '◆ CAL DUE', rel: 'Resolves ERR 409 (N:M)', cta: 'Zero Sensor', role: 'bmet' },
+        fault: { id: 'ERR-409', name: 'DRV Board Interlock', val: 'HIGH · LATCHED', cls: 'q-critical pulse-high', lbl: '⯄ ACTIVE', rel: 'Pinpoints Bay B-04 (N:1)', cta: 'Clear Latch', role: 'fse' }
+      };
+      function renderOoux4Views() {
+        const o = oouxData[st.oouxObj];
+        const allowed = roleRank[st.role] >= roleRank[o.role];
+        document.getElementById('ooux-4views').innerHTML = `
+          <div class="surface-sub"><div class="font-mono-code text-[10px] mb-1" style="color:var(--st-selected-tx);">1. DATA-GRID ROW</div><div class="flex justify-between items-center text-xs"><span class="font-mono-code font-bold">${o.id}</span><span>${o.name}</span><span class="q-badge ${o.cls}">${o.lbl}</span></div></div>
+          <div class="surface-sub border-l-4" style="border-left-color:var(--st-selected-bd);"><div class="font-mono-code text-[10px] mb-1" style="color:var(--st-selected-tx);">2. FIELD CARD & AR PIN</div><div class="font-bold text-sm">${o.name}</div><div class="tnum-zero text-base font-bold">${o.val}</div></div>
+          <div class="surface-sub"><div class="font-mono-code text-[10px] mb-1" style="color:var(--st-selected-tx);">3. SPLIT-VIEW INSPECTOR</div><div class="text-xs mb-2">NOM: ${o.rel}</div><button class="btn btn-sm btn-primary" ${allowed ? '' : 'disabled'}>${allowed ? '' : '🔒 '}${o.cta} (${o.role.toUpperCase()})</button></div>
+          <div class="surface-sub"><div class="font-mono-code text-[10px] mb-1" style="color:var(--st-selected-tx);">4. FULL DETAIL HUB</div><div class="text-xs">Overview · Live Telemetry · NOM Graph · Audit Log</div></div>`;
+      }
+      document.querySelectorAll('.ooux-obj-btn').forEach(b => b.addEventListener('click', () => {
+        st.oouxObj = b.dataset.o;
+        document.querySelectorAll('.ooux-obj-btn').forEach(x => x.classList.toggle('btn-primary', x === b));
+        renderOoux4Views();
+      }));
+
+      // Canvas QDP Forecast
+      function drawQdpChart() {
+        const c = document.getElementById('org-qdp-canvas');
+        if (!c) return;
+        const ctx = c.getContext('2d');
+        const w = c.width = c.parentElement.clientWidth || 400;
+        const h = c.height = 176;
+        ctx.clearRect(0, 0, w, h);
+        const hist = [37.0, 37.0, 37.1, 37.3, 37.7, 38.1, 38.4];
+        const fc = [38.6, 38.8, 39.1];
+        const all = [...hist, ...fc];
+        const xStep = (w - 40) / (all.length - 1);
+        const toY = v => h - 24 - ((v - 36.8) / 2.6) * (h - 48);
+
+        // Solid History
+        ctx.beginPath(); ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 2.5;
+        hist.forEach((v, i) => i === 0 ? ctx.moveTo(20 + i * xStep, toY(v)) : ctx.lineTo(20 + i * xStep, toY(v)));
+        ctx.stroke();
+
+        // NOW Marker
+        const nowX = 20 + (hist.length - 1) * xStep;
+        ctx.beginPath(); ctx.setLineDash([3, 3]); ctx.strokeStyle = '#94A3B8'; ctx.moveTo(nowX, 10); ctx.lineTo(nowX, h - 10); ctx.stroke();
+
+        // Dashed Forecast + QDP Dots
+        ctx.beginPath(); ctx.setLineDash([5, 4]); ctx.strokeStyle = '#FBBF24'; ctx.lineWidth = 2;
+        ctx.moveTo(nowX, toY(hist[hist.length - 1]));
+        fc.forEach((v, i) => ctx.lineTo(20 + (hist.length + i) * xStep, toY(v)));
+        ctx.stroke(); ctx.setLineDash([]);
+
+        // Quantile Dotplot (QDP) dots around final forecast
+        const endX = 20 + (all.length - 1) * xStep;
+        [-14, -7, 0, 7, 14].forEach(dy => {
+          ctx.beginPath(); ctx.fillStyle = '#FBBF24'; ctx.arc(endX, toY(39.1) + dy, 3, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+
+      // Circuit Breaker
+      document.getElementById('cb-fail-btn').addEventListener('click', () => {
+        st.cbFails++;
+        const b = document.getElementById('cb-badge');
+        const msg = document.getElementById('cb-status');
+        if (st.cbFails >= 3) {
+          st.cbOpen = true; b.className = 'q-badge q-critical pulse-high'; b.textContent = '⯄ OPEN (FAIL-CLOSED)';
+          msg.textContent = 'TRIPPED: 3 consecutive policy failures. Autonomous actuation blocked for 30s TTL.';
+          window.vectraToast('Fail-Closed Circuit Breaker TRIPPED (OPEN)', 'critical');
+        } else {
+          b.className = 'q-badge q-warning'; b.textContent = `◆ DEGRADED (${st.cbFails}/3)`;
+          msg.textContent = `Policy failure ${st.cbFails}/3 recorded.`;
+        }
+      });
+      document.getElementById('cb-revoke-btn').addEventListener('click', () => {
+        st.cbOpen = true; const b = document.getElementById('cb-badge'); b.className = 'q-badge q-stale'; b.textContent = '▲ REVOKED';
+        document.getElementById('cb-status').textContent = 'Mandate revoked immediately — backend vault token invalidated.';
+        window.vectraToast('Delegation Mandate revoked', 'critical');
+      });
+      document.getElementById('cb-reset-btn').addEventListener('click', () => {
+        st.cbFails = 0; st.cbOpen = false; const b = document.getElementById('cb-badge'); b.className = 'q-badge q-verified'; b.textContent = '✓ CLOSED (0/3)';
+        document.getElementById('cb-status').textContent = 'State: Active · Healthy policy evaluations.';
+      });
+
+      /* TAB 4: TEMPLATES */
+      const tplBox = document.getElementById('tpl-container');
+      document.getElementById('tpl-toggle-gray').addEventListener('click', e => {
+        const on = tplBox.classList.toggle('tpl-grayscale');
+        e.target.textContent = `Grayscale Emphasis (Ch. 6): ${on ? 'ON' : 'OFF'}`;
+        e.target.classList.toggle('btn-primary', on);
+      });
+      document.getElementById('tpl-toggle-notes').addEventListener('click', e => {
+        const on = tplBox.classList.toggle('show-notes');
+        e.target.textContent = `Loud-Color Notes (#E6007A): ${on ? 'ON' : 'OFF'}`;
+        e.target.classList.toggle('btn-primary', on);
+      });
+      document.getElementById('tpl-toggle-slots').addEventListener('click', e => {
+        const on = tplBox.classList.toggle('show-slots');
+        e.target.textContent = `Figma Slot Boundaries: ${on ? 'ON' : 'OFF'}`;
+        e.target.classList.toggle('btn-primary', on);
+      });
+      document.getElementById('tpl-mirror-btn').addEventListener('click', e => {
+        st.tplMirror = !st.tplMirror;
+        e.target.textContent = `Handedness: ${st.tplMirror ? 'Left (Mirrored)' : 'Right'}`;
+        const g = document.getElementById('tpl-ar-grid');
+        g.children[0].style.order = st.tplMirror ? 2 : 1;
+        g.children[1].style.order = st.tplMirror ? 1 : 2;
+        g.children[2].style.order = 3;
+      });
+
+      /* TAB 5: PAGES */
+      document.querySelectorAll('.page-sub-btn').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('.page-sub-btn').forEach(x => x.classList.toggle('btn-primary', x === b));
+        document.querySelectorAll('.pg-panel').forEach(p => {
+          const m = p.id === b.dataset.pg;
+          p.classList.toggle('hidden', !m); p.classList.toggle('flex', m);
+        });
+      }));
+
+      // Page A: AR HUD
+      const arPinInfo = {
+        optics: { t: 'Optics Bay (340–850 nm)', v: 'NOMINAL', d: 'All photometric baselines verified. Prune from fault tree.' },
+        therm: { t: 'Reaction Bath B-02', v: '38.4 °C (+1.4 °C)', d: 'Exceeds 37.0 ± 0.1 °C spec. Inspect cooling fan & bath circulation.' },
+        fluid: { t: 'Fluidics Manifold L2', v: '0.35 bar (LOW)', d: 'Below 0.49 bar floor. Check syringe salt crust and run De-Bubble.' },
+        drv: { t: 'DRV / MAIN Board (Rear)', v: 'ERR 409', d: 'Reseat DRV board ribbon connector before swapping probe motor.' }
+      };
+      window.selectArPin = function (k) {
+        st.arPin = k;
+        const p = arPinInfo[k];
+        document.getElementById('pg-ar-card-body').innerHTML = `
+          <div class="font-display font-bold text-base">${p.t}</div>
+          <div class="text-xl font-bold tnum-zero">${st.arE2 && k === 'therm' ? '--.- °C (OFFLINE)' : p.v}</div>
+          <p class="text-xs" style="color:var(--text-secondary);">${p.d}</p>
+          <button class="btn btn-sm btn-primary" onclick="window.vectraToast('Executed diagnostic action on ${p.t}', 'verified')">Run Guided Check</button>`;
+      };
+      document.querySelectorAll('.pg-pin').forEach(b => b.addEventListener('click', () => window.selectArPin(b.dataset.pin)));
+      document.getElementById('pg-ar-e1').addEventListener('click', e => {
+        st.arE1 = !st.arE1;
+        document.getElementById('pg-ar-e1-box').classList.toggle('hidden', !st.arE1);
+        document.getElementById('pg-ar-pins').classList.toggle('hidden', st.arE1);
+        document.getElementById('pg-ar-slam').textContent = st.arE1 ? 'SLAM: LOST (<65%)' : 'SLAM: 6DoF LOCKED';
+      });
+      document.getElementById('pg-ar-e2').addEventListener('click', () => {
+        st.arE2 = !st.arE2;
+        document.getElementById('pg-pin-therm-val').textContent = st.arE2 ? '--.- °C (OFFLINE)' : '38.4 °C';
+        window.selectArPin(st.arPin);
+      });
+      document.getElementById('pg-ar-freeze').addEventListener('click', e => {
+        st.arFreeze = !st.arFreeze;
+        e.target.textContent = `Freeze-Frame: ${st.arFreeze ? 'LOCKED' : 'OFF'}`;
+        document.getElementById('pg-ar-stage').style.borderColor = st.arFreeze ? 'var(--st-freeze-bd)' : 'var(--border-subtle)';
+      });
+      document.getElementById('pg-ar-declutter').addEventListener('click', e => {
+        st.arDeclutter = !st.arDeclutter;
+        e.target.textContent = `Declutter: ${st.arDeclutter ? 'ON' : 'OFF'}`;
+        document.querySelectorAll('.pg-pin-lbl').forEach(el => el.classList.toggle('hidden', st.arDeclutter));
+      });
+
+      // Page C: Hard Clinical Clearance Gate
+      document.querySelectorAll('.qc-gate-chk').forEach(c => c.addEventListener('change', () => {
+        const count = document.querySelectorAll('.qc-gate-chk:checked').length;
+        const btn = document.getElementById('btn-clinical-clear');
+        btn.disabled = count < 3;
+        btn.textContent = count === 3 ? '✓ Mark Clinically Cleared' : `Clinically Cleared (Locked: ${count}/3)`;
+      }));
+      document.getElementById('btn-clinical-clear').addEventListener('click', () => window.vectraToast('Analyzer Clinically Cleared & CMMS Audit Closed!', 'verified'));
+
+      /* TAB 6: CODE HANDOFF */
+      const snippets = {
+        dtcg: `{
+  "$description": "VECTRA Atomic DTCG 2025.10 Resolver",
+  "version": "2025.10",
+  "resolutionOrder": [
+    { "$ref": "#/sets/primitives" },
+    { "$ref": "#/modifiers/lighting" },
+    { "$ref": "#/modifiers/density" },
+    { "$ref": "#/modifiers/contrast" }
+  ],
+  "sets": {
+    "primitives": {
+      "space": { "base": { "$type": "dimension", "$value": "8px" }, "gloved": { "$type": "dimension", "$value": "80px" } },
+      "color": { "arScrim": { "$type": "color", "$value": "rgba(15, 23, 42, 0.90)" }, "criticalGlare": { "$type": "color", "$value": "#FCA5A5" } }
+    }
+  }
+}`,
+        css: `/* VECTRA Atomic Compiled Multi-Axis Tokens (tokens.css) */
+:root { --space-1: 8px; --space-6: 48px; --space-10: 80px; --density-row-h: 44px; --density-target-min: 48px; }
+[data-density="compact"] { --density-row-h: 32px; --density-target-min: 32px; }
+[data-density="gloved-field"] { --density-row-h: 64px; --density-target-min: 56px; }
+.tnum-zero { font-variant-numeric: tabular-nums slashed-zero; font-feature-settings: "tnum" 1, "zero" 1; }`,
+        contracts: `// ooux-contracts.ts — SIP Objects & Grafana-Style FieldConfig
+export type TelemetryState = 'nominal' | 'warning' | 'critical' | 'stale' | 'verified' | 'freeze';
+export interface DisplayValue { text: string; state: TelemetryState; label: string; }
+
+export function formatTelemetryField(raw: number | null | undefined, unit: 'bar' | '°C', floor = 0.49): DisplayValue {
+  if (raw == null || Number.isNaN(raw)) return { text: \`--.- \${unit}\`, state: 'stale', label: 'FAULT: NO SIGNAL' };
+  const isBad = unit === 'bar' ? raw < floor : Math.abs(raw - 37.0) > 0.1;
+  return { text: \`\${raw.toFixed(unit === 'bar' ? 2 : 1)} \${unit}\`, state: isBad ? 'critical' : 'verified', label: isBad ? 'OUT OF TOLERANCE' : 'NOMINAL' };
+}`,
+        react: `// React 19+ Atomic Kit: atoms/QuadStatusBadge.tsx & molecules/HoldActuateButton.tsx
+import React, { useRef, useState } from 'react';
+import type { TelemetryState } from './ooux-contracts';
+
+export function QuadStatusBadge({ state, label }: { state: TelemetryState; label: string }) {
+  const icons: Record<TelemetryState, string> = { nominal: '○', warning: '◆', critical: '⯄', stale: '▲', verified: '✓', freeze: '■' };
+  return <span className={\`q-badge q-\${state}\`}>{icons[state]} {label}</span>;
+}
+
+export function HoldActuateButton({ label, onConfirm, ms = 1500 }: { label: string; onConfirm: () => void; ms?: number }) {
+  const [pct, setPct] = useState(0);
+  const timer = useRef<number | null>(null);
+  const start = () => {
+    const t0 = Date.now();
+    timer.current = window.setInterval(() => {
+      const p = Math.min(100, ((Date.now() - t0) / ms) * 100);
+      setPct(p);
+      if (p >= 100) { stop(); onConfirm(); }
+    }, 40);
+  };
+  const stop = () => { if (timer.current) clearInterval(timer.current); timer.current = null; setPct(0); };
+  return (
+    <button onMouseDown={start} onMouseUp={stop} onMouseLeave={stop} onTouchStart={start} onTouchEnd={stop} className="btn btn-primary hold-btn">
+      <span className="hold-fill" style={{ width: \`\${pct}%\` }} />
+      <span className="relative z-10">{label}</span>
+    </button>
+  );
+}`,
+        angular: `// Angular 19+ Signals Atomic Kit: atoms/quad-status-badge.component.ts & molecules/hold-actuate-button.component.ts
+import { Component, computed, input, output, signal } from '@angular/core';
+import type { TelemetryState } from './ooux-contracts';
+
+@Component({
+  selector: 'vectra-quad-badge',
+  standalone: true,
+  template: \`<span [class]="'q-badge q-' + state()">{{ icon() }} {{ label() }}</span>\`
+})
+export class QuadStatusBadgeComponent {
+  state = input.required<TelemetryState>();
+  label = input.required<string>();
+  icon = computed(() => ({ nominal: '○', warning: '◆', critical: '⯄', stale: '▲', verified: '✓', freeze: '■' }[this.state()]));
+}
+
+@Component({
+  selector: 'vectra-hold-actuate',
+  standalone: true,
+  template: \`
+    <button class="btn btn-primary hold-btn" (mousedown)="start()" (mouseup)="stop()" (mouseleave)="stop()" (touchstart)="start()" (touchend)="stop()">
+      <span class="hold-fill" [style.width.%]="pct()"></span>
+      <span class="relative z-10">{{ label() }}</span>
+    </button>
+  \`
+})
+export class HoldActuateButtonComponent {
+  label = input.required<string>();
+  confirmed = output<void>();
+  pct = signal(0);
+  private timer: ReturnType<typeof setInterval> | null = null;
+  start() {
+    const t0 = Date.now();
+    this.timer = setInterval(() => {
+      const p = Math.min(100, ((Date.now() - t0) / 1500) * 100);
+      this.pct.set(p);
+      if (p >= 100) { this.stop(); this.confirmed.emit(); }
+    }, 40);
+  }
+  stop() { if (this.timer) clearInterval(this.timer); this.timer = null; this.pct.set(0); }
+}`
+      };
+      function renderCode() {
+        document.getElementById('code-out').textContent = snippets[st.codeTab];
+        document.querySelectorAll('.code-btn').forEach(b => b.classList.toggle('btn-primary', b.dataset.c === st.codeTab));
+      }
+      document.querySelectorAll('.code-btn').forEach(b => b.addEventListener('click', () => { st.codeTab = b.dataset.c; renderCode(); }));
+      document.getElementById('btn-copy').addEventListener('click', () => {
+        const ta = document.createElement('textarea'); ta.value = snippets[st.codeTab]; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); ta.remove(); window.vectraToast(`Copied ${st.codeTab} to clipboard!`, 'verified');
+      });
+
+      /* INIT */
+      applyAxes();
+      renderFieldConfig('0.35');
+      renderChips();
+      renderOrgTable();
+      renderOoux4Views();
+      window.selectArPin('therm');
+      renderCode();
+    })();
+  </script>
+</body>
+</html>

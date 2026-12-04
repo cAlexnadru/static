@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="en" data-lighting="night" data-density="comfortable" data-contrast="standard-aa" data-motion="normal" data-cvd="none" data-backdrop="steel">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VECTRA // Unified OOUX Operational Design System v1.0</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ==========================================================================
+       VECTRA DESIGN SYSTEM — LAYER 1: MULTI-AXIS DTCG 2025.10 TOKENS
+       8x8px Spatial Grid | Geist + Inter (tnum, zero) | WCAG 2.2 AA/AAA
+       ========================================================================== */
+    :root {
+      /* 8x8px Spatial Grid Primitives */
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --space-4: 32px;
+      --space-6: 48px;
+      --space-10: 80px;
+
+      /* Typography Stacks (Self-hosted WOFF2 recommended in prod to preserve OpenType) */
+      --font-display: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-telemetry: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Ergonomic Density Defaults (Comfortable) */
+      --density-row-height: 44px;
+      --density-space-m: 16px;
+      --density-space-l: 24px;
+      --density-target-min: 48px;
+      --density-primary-width: auto;
+      --density-gap: 8px;
+
+      /* Focus Ring Tokens (WCAG 2.2 SC 2.4.13 AAA) */
+      --focus-inner: #F8FAFC;
+      --focus-outer: #38BDF8;
+
+      /* Radius */
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+
+      /* Lighting Default: Night (Control Room Carbon Gray 100/90) */
+      --bg-canvas: #161616;
+      --bg-layer-1: #262626;
+      --bg-layer-2: #323232;
+      --bg-elevated: #393939;
+      --border-subtle: #525252;
+      --border-strong: #8D8D8D;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+
+      /* Semantic Telemetry States (Night / Dark Optimized) */
+      --state-nominal-bg: rgba(148, 163, 184, 0.14);
+      --state-nominal-border: #94A3B8;
+      --state-nominal-text: #CBD5E1;
+
+      --state-selected-bg: rgba(56, 189, 248, 0.16);
+      --state-selected-border: #38BDF8;
+      --state-selected-text: #BAE6FD;
+      --state-selected-fill: #38BDF8;
+      --state-selected-ink: #020617;
+
+      --state-warning-bg: rgba(245, 158, 11, 0.16);
+      --state-warning-border: #FBBF24;
+      --state-warning-text: #FDE68A;
+      --state-warning-fill: #F59E0B;
+      --state-warning-ink: #020617;
+
+      --state-critical-bg: rgba(239, 68, 68, 0.18);
+      --state-critical-border: #F87171;
+      --state-critical-text: #FCA5A5;
+      --state-critical-fill: #DC2626;
+      --state-critical-ink: #FFFFFF;
+      --state-critical-btn-stroke: #FCA5A5;
+
+      --state-verified-bg: rgba(16, 185, 129, 0.16);
+      --state-verified-border: #34D399;
+      --state-verified-text: #A7F3D0;
+      --state-verified-fill: #10B981;
+      --state-verified-ink: #020617;
+
+      --state-freeze-bg: rgba(6, 182, 212, 0.18);
+      --state-freeze-border: #22D3EE;
+      --state-freeze-text: #A5F3FC;
+      --state-freeze-fill: #67E8F9;
+      --state-freeze-ink: #020617;
+
+      --state-stale-bg: rgba(220, 38, 38, 0.22);
+      --state-stale-border: #F87171;
+      --state-stale-text: #FECACA;
+    }
+
+    /* ---------------- LIGHTING PALETTES ---------------- */
+    [data-lighting="bright"] {
+      --bg-canvas: #FFFFFF;
+      --bg-layer-1: #F4F6F9;
+      --bg-layer-2: #E8EDF3;
+      --bg-elevated: #FFFFFF;
+      --border-subtle: #CBD5E1;
+      --border-strong: #64748B;
+      --text-primary: #0B0F19;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --focus-inner: #0B0F19;
+      --focus-outer: #0284C7;
+
+      --state-nominal-bg: #E2E8F0;
+      --state-nominal-border: #64748B;
+      --state-nominal-text: #1E293B;
+      --state-selected-bg: #E0F2FE;
+      --state-selected-border: #0284C7;
+      --state-selected-text: #0369A1;
+      --state-warning-bg: #FEF3C7;
+      --state-warning-border: #B45309;
+      --state-warning-text: #92400E;
+      --state-critical-bg: #FEE2E2;
+      --state-critical-border: #B91C1C;
+      --state-critical-text: #991B1B;
+      --state-critical-btn-stroke: #7F1D1D;
+      --state-verified-bg: #D1FAE5;
+      --state-verified-border: #047857;
+      --state-verified-text: #065F46;
+      --state-freeze-bg: #CFFAFE;
+      --state-freeze-border: #0E7490;
+      --state-freeze-text: #155E75;
+      --state-stale-bg: #FEE2E2;
+      --state-stale-border: #991B1B;
+      --state-stale-text: #7F1D1D;
+    }
+
+    [data-lighting="day"] {
+      --bg-canvas: #F8FAFC;
+      --bg-layer-1: #FFFFFF;
+      --bg-layer-2: #F1F5F9;
+      --bg-elevated: #FFFFFF;
+      --border-subtle: #CBD5E1;
+      --border-strong: #64748B;
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --focus-inner: #0F172A;
+      --focus-outer: #0284C7;
+
+      --state-nominal-bg: #F1F5F9;
+      --state-nominal-border: #64748B;
+      --state-nominal-text: #334155;
+      --state-selected-bg: #E0F2FE;
+      --state-selected-border: #0284C7;
+      --state-selected-text: #0369A1;
+      --state-warning-bg: #FEF3C7;
+      --state-warning-border: #D97706;
+      --state-warning-text: #92400E;
+      --state-critical-bg: #FEE2E2;
+      --state-critical-border: #DC2626;
+      --state-critical-text: #991B1B;
+      --state-critical-btn-stroke: #991B1B;
+      --state-verified-bg: #D1FAE5;
+      --state-verified-border: #059669;
+      --state-verified-text: #065F46;
+      --state-freeze-bg: #CFFAFE;
+      --state-freeze-border: #0891B2;
+      --state-freeze-text: #155E75;
+      --state-stale-bg: #FEE2E2;
+      --state-stale-border: #B91C1C;
+      --state-stale-text: #991B1B;
+    }
+
+    [data-lighting="dusk"] {
+      --bg-canvas: #1E2430;
+      --bg-layer-1: #272F3F;
+      --bg-layer-2: #313B4E;
+      --bg-elevated: #3B475E;
+      --border-subtle: #475569;
+      --border-strong: #94A3B8;
+      --text-primary: #F1F5F9;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+    }
+
+    [data-lighting="ar-scrim"] {
+      --bg-canvas: #E2E8F0;
+      --bg-layer-1: rgba(15, 23, 42, 0.90);
+      --bg-layer-2: rgba(15, 23, 42, 0.94);
+      --bg-elevated: rgba(15, 23, 42, 0.96);
+      --border-subtle: #64748B;
+      --border-strong: #94A3B8;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #CBD5E1; /* Elevated for #272E3F glare scrim WCAG AA */
+      --state-critical-text: #FCA5A5; /* 6.17:1 on #272E3F */
+      --state-critical-border: #F87171; /* 4.23:1 on #272E3F */
+      --state-critical-btn-stroke: #FCA5A5;
+    }
+
+    /* AR Scrim Hardware Backdrop Simulation */
+    [data-lighting="ar-scrim"][data-backdrop="steel"] body {
+      background: repeating-linear-gradient(135deg, #E2E8F0 0px, #E2E8F0 3px, #CBD5E1 3px, #CBD5E1 6px);
+    }
+    [data-lighting="ar-scrim"][data-backdrop="glare"] body {
+      background: radial-gradient(circle at 30% 20%, #FFFFFF 0%, #F8FAFC 55%, #E2E8F0 100%);
+    }
+    [data-lighting="ar-scrim"][data-backdrop="dark-bay"] body {
+      background: radial-gradient(circle at 50% 40%, #0F172A 0%, #020617 100%);
+    }
+
+    /* ---------------- ERGONOMIC DENSITY MODES ---------------- */
+    [data-density="compact"] {
+      --density-row-height: 32px;
+      --density-space-m: 12px;
+      --density-space-l: 16px;
+      --density-target-min: 32px;
+      --density-gap: 8px;
+    }
+    [data-density="comfortable"] {
+      --density-row-height: 44px;
+      --density-space-m: 16px;
+      --density-space-l: 24px;
+      --density-target-min: 48px;
+      --density-gap: 8px;
+    }
+    [data-density="gloved-field"] {
+      --density-row-height: 64px;
+      --density-space-m: 24px;
+      --density-space-l: 24px;
+      --density-target-min: 56px;
+      --density-primary-width: 80px;
+      --density-gap: 12px;
+    }
+
+    /* ---------------- HIGH CONTRAST MODIFIER ---------------- */
+    [data-contrast="high-contrast"] {
+      --border-subtle: var(--border-strong);
+    }
+    [data-contrast="high-contrast"] .surface-card {
+      border-width: 2px;
+    }
+
+    /* ---------------- CVD SIMULATION FILTERS ---------------- */
+    [data-cvd="deuteranopia"] #app-root {
+      filter: url(#cvd-deuteranopia);
+    }
+    [data-cvd="tritanopia"] #app-root {
+      filter: url(#cvd-tritanopia);
+    }
+
+    /* ---------------- BASE & TYPOGRAPHY ---------------- */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-telemetry);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+      letter-spacing: -0.02em;
+    }
+    .font-mono-code {
+      font-family: var(--font-mono);
+      font-variant-ligatures: none;
+    }
+    .telemetry-num {
+      font-family: var(--font-telemetry);
+      font-variant-numeric: tabular-nums slashed-zero;
+      font-feature-settings: "tnum" 1, "zero" 1;
+    }
+    .telemetry-proportional {
+      font-family: var(--font-telemetry);
+      font-variant-numeric: proportional-nums;
+      font-feature-settings: "tnum" 0, "zero" 0;
+    }
+
+    /* WCAG 2.2 SC 2.4.13 Dual-Ring Focus Indicator */
+    :focus-visible {
+      outline: 2px solid var(--focus-inner) !important;
+      outline-offset: 2px !important;
+      box-shadow: 0 0 0 5px var(--focus-outer) !important;
+    }
+
+    /* Surfaces */
+    .surface-card {
+      background: var(--bg-layer-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--density-space-m);
+    }
+    .surface-sub {
+      background: var(--bg-layer-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: var(--density-space-m);
+    }
+
+    /* Buttons respecting density & gloved targets */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: var(--density-target-min);
+      min-width: var(--density-primary-width);
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-layer-2);
+      color: var(--text-primary);
+      transition: transform 0.08s ease, background-color 0.12s ease, border-color 0.12s ease;
+      user-select: none;
+    }
+    .btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+    }
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--state-selected-fill);
+      color: var(--state-selected-ink);
+      border-color: var(--state-selected-border);
+    }
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+      background: var(--state-selected-fill);
+    }
+    .btn-critical {
+      background: var(--state-critical-fill);
+      color: var(--state-critical-ink);
+      border: 2px solid var(--state-critical-btn-stroke);
+    }
+    .btn-critical:hover:not(:disabled) {
+      filter: brightness(1.08);
+      background: var(--state-critical-fill);
+    }
+    .btn-verified {
+      background: var(--state-verified-fill);
+      color: var(--state-verified-ink);
+      border-color: var(--state-verified-border);
+    }
+    .btn-freeze {
+      background: var(--state-freeze-fill);
+      color: var(--state-freeze-ink);
+      border-color: var(--state-freeze-border);
+    }
+    .btn-sm {
+      min-height: 36px;
+      min-width: auto;
+      padding: 0 12px;
+      font-size: 13px;
+    }
+
+    /* IEC 60601-1-8 Alarm Flash Cadences */
+    @keyframes iec-critical-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.7); border-color: var(--state-critical-border); }
+      50% { box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.25); border-color: #FFFFFF; }
+    }
+    @keyframes iec-warning-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.55); }
+      50% { box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2); }
+    }
+    .pulse-critical {
+      animation: iec-critical-pulse 0.5s infinite ease-in-out; /* 2.0 Hz */
+    }
+    .pulse-warning {
+      animation: iec-warning-pulse 1.66s infinite ease-in-out; /* 0.6 Hz */
+    }
+    [data-motion="reduced"] .pulse-critical,
+    [data-motion="reduced"] .pulse-warning {
+      animation: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-critical, .pulse-warning { animation: none !important; }
+    }
+
+    /* Quad-Encoded Status Badges */
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      border: 2px solid transparent;
+      white-space: nowrap;
+    }
+    .q-nominal { background: var(--state-nominal-bg); border-color: var(--state-nominal-border); color: var(--state-nominal-text); }
+    .q-selected { background: var(--state-selected-bg); border-color: var(--state-selected-border); color: var(--state-selected-text); }
+    .q-warning { background: var(--state-warning-bg); border-color: var(--state-warning-border); color: var(--state-warning-text); border-style: dashed; }
+    .q-critical { background: var(--state-critical-bg); border-color: var(--state-critical-border); color: var(--state-critical-text); border-left-width: 5px; }
+    .q-verified { background: var(--state-verified-bg); border-color: var(--state-verified-border); color: var(--state-verified-text); }
+    .q-freeze { background: var(--state-freeze-bg); border-color: var(--state-freeze-border); color: var(--state-freeze-text); border-style: double; border-width: 3px; }
+    .q-stale {
+      background: repeating-linear-gradient(45deg, var(--state-stale-bg), var(--state-stale-bg) 6px, transparent 6px, transparent 12px);
+      border-color: var(--state-stale-border);
+      color: var(--state-stale-text);
+    }
+
+    /* Data Table Density */
+    .vectra-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px; /* Never shrinks in compact mode */
+    }
+    .vectra-table th {
+      text-align: left;
+      padding: 0 12px;
+      height: var(--density-row-height);
+      background: var(--bg-layer-2);
+      color: var(--text-secondary);
+      border-bottom: 2px solid var(--border-subtle);
+      font-family: var(--font-display);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .vectra-table td {
+      padding: 0 12px;
+      height: var(--density-row-height);
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
+    .vectra-table tbody tr:hover {
+      background: var(--bg-layer-2);
+    }
+
+    /* Editorial Quote Block */
+    .editorial-quote {
+      border-left: 3px solid var(--state-selected-border);
+      background: var(--bg-layer-2);
+      padding: 12px 16px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Hold Guard Button Progress */
+    .hold-guard-btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .hold-guard-fill {
+      position: absolute;
+      inset: 0;
+      width: 0%;
+      background: rgba(255, 255, 255, 0.28);
+      pointer-events: none;
+      transition: width 0.05s linear;
+    }
+
+    /* Tab Navigation */
+    .nav-tab {
+      min-height: 44px;
+      padding: 0 16px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-secondary);
+      border-bottom: 3px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.12s ease, border-color 0.12s ease;
+    }
+    .nav-tab:hover { color: var(--text-primary); }
+    .nav-tab.active {
+      color: var(--text-primary);
+      border-bottom-color: var(--state-selected-border);
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-canvas); }
+    ::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <!-- Inline SVG Filters for CVD Simulation (Machado et al. 2009 approximations) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="cvd-deuteranopia">
+        <feColorMatrix type="matrix" values="
+          0.367 0.861 -0.228 0 0
+          0.280 0.673  0.047 0 0
+         -0.012 0.043  0.969 0 0
+          0     0      0     1 0"/>
+      </filter>
+      <filter id="cvd-tritanopia">
+        <feColorMatrix type="matrix" values="
+          1.256 -0.077 -0.179 0 0
+         -0.078  0.931  0.148 0 0
+          0.005  0.691  0.304 0 0
+          0      0      0     1 0"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <div id="app-root" class="min-h-screen flex flex-col">
+    <!-- ========================================================================
+         TOP PERSISTENT MULTI-AXIS CONTEXT CONTROLLER (DTCG 2025.10 RESOLVER BAR)
+         ======================================================================== -->
+    <header class="sticky top-0 z-40 border-b" style="background: var(--bg-layer-1); border-color: var(--border-subtle); backdrop-filter: blur(8px);">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col gap-3">
+        <!-- Brand + Permutation Badge -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-md flex items-center justify-center font-display font-bold text-sm" style="background: var(--state-selected-fill); color: var(--state-selected-ink);">V1</div>
+            <div>
+              <h1 class="font-display font-bold text-base sm:text-lg leading-tight">VECTRA // Unified OOUX Operational Design System</h1>
+              <p class="text-xs font-mono-code" style="color: var(--text-secondary);">DTCG 2025.10 Resolver · 8×8px Grid · React 19 & Angular 19 Ready</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="permutation-badge" class="font-mono-code text-xs px-3 py-1.5 rounded border font-semibold" style="background: var(--bg-layer-2); border-color: var(--state-selected-border); color: var(--state-selected-text);">
+              BUILD #11/30 · night × comfortable × standard-aa
+            </span>
+          </div>
+        </div>
+
+        <!-- Multi-Axis Controls -->
+        <div class="flex flex-wrap items-center gap-3 text-xs">
+          <!-- Axis 1: Lighting -->
+          <div class="flex items-center gap-1.5 p-1 rounded border" style="background: var(--bg-layer-2); border-color: var(--border-subtle);">
+            <span class="px-2 font-mono-code font-semibold" style="color: var(--text-muted);">LIGHTING:</span>
+            <button class="axis-btn px-2.5 py-1.5 rounded font-semibold" data-axis="lighting" data-val="bright">Bright</button>
+            <button class="axis-btn px-2.5 py-1.5 rounded font-semibold" data-axis="lighting" data-val="day">Day</button>
+            <button class="axis-btn px-2.5 py-1.5 rounded font-semibold" data-axis="lighting" data-val="dusk">Dusk</button>
+            <button class="axis-btn px-2.5 py-1.5 rounded font-semibold" data-axis="lighting" data-val="night">Night</button>
+            <button class="axis-btn px-2.5 py-1.5 rounded font-semibold" data-axis="lighting" data-val="ar-scrim">AR Scrim</button>
+          </div>
+
+          <!-- Conditional AR Backdrop Selector -->
+          <div id="ar-backdrop-bar" class="hidden items-center gap-1.5 p-1 rounded border" style="background: var(--bg-layer-2); border-color: var(--state-freeze-border);">
+            <span class="px-2 font-mono-code font-semibold" style="color: var(--state-freeze-text);">BACKDROP:</span>
+            <button class="axis-btn px-2 py-1 rounded font-semibold" data-axis="backdrop" data-val="steel">Steel #E2E8F0</button>
+            <button class="axis-btn px-2 py-1 rounded font-semibold" data-axis="backdrop" data-val="glare">Glare #FFF</button>
+            <button class="axis-btn px-2 py-1 rounded font-semibold" data-axis="backdrop" data-val="dark-bay">Dark Bay</button>
+          </div>
+
+          <!-- Axis 2: Density -->
+          <div class="flex items-center gap-1.5 p-1 rounded border" style="background: var(--bg-layer-2); border-color: var(--border-subtle);">
+            <span class="px-2 font-mono-code font-semibold" style="color: var(--text-muted);">DENSITY:</span>
+            <button class="axis-btn px-2.5 py-1.5 rounded font-semibold" data-axis="density" data-val="compact">Compact</button>
+            <button class="axis-btn px-2.5 py-1.5 rounded font-semibold" data-axis="density" data-val="comfortable">Comfortable</button>
+            <button class="axis-btn px-2.5 py-1.5 rounded font-semibold" data-axis="density" data-val="gloved-field">Gloved (20mm)</button>
+          </div>
+
+          <!-- Axis 3: Contrast, Motion & CVD -->
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="toggle-contrast" class="px-2.5 py-1.5 rounded border font-semibold" style="background: var(--bg-layer-2); border-color: var(--border-subtle);">Contrast: AA</button>
+            <button id="toggle-motion" class="px-2.5 py-1.5 rounded border font-semibold" style="background: var(--bg-layer-2); border-color: var(--border-subtle);">Motion: Live (2Hz/0.6Hz)</button>
+            <select id="select-cvd" aria-label="Simulate Color Vision Deficiency" class="px-2.5 py-1.5 rounded border font-semibold" style="background: var(--bg-layer-2); border-color: var(--border-subtle); color: var(--text-primary);">
+              <option value="none">CVD: Normal Vision</option>
+              <option value="deuteranopia">CVD: Deuteranopia</option>
+              <option value="tritanopia">CVD: Tritanopia</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary 4-Layer + Handoff Navigation -->
+      <nav class="max-w-7xl mx-auto px-4 flex overflow-x-auto gap-2 border-t" style="border-color: var(--border-subtle);" role="tablist">
+        <button class="nav-tab active" data-tab="layer1" role="tab" aria-selected="true">01. Tokens & Foundations</button>
+        <button class="nav-tab" data-tab="layer2" role="tab" aria-selected="false">02. Primitives & Telemetry</button>
+        <button class="nav-tab" data-tab="layer3" role="tab" aria-selected="false">03. OOUX Domain Objects</button>
+        <button class="nav-tab" data-tab="layer4" role="tab" aria-selected="false">04. Workspace & Safety</button>
+        <button class="nav-tab" data-tab="handoff" role="tab" aria-selected="false">05. React & Angular Code</button>
+      </nav>
+    </header>
+
+    <!-- Toast Feedback Region (Replaces alert/confirm) -->
+    <div id="toast-region" aria-live="polite" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+    <!-- ========================================================================
+         MAIN CONTENT AREA
+         ======================================================================== -->
+    <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1">
+
+      <!-- ====================================================================
+           TAB 1: LAYER 1 — TOKEN RESOLVER & FOUNDATIONS
+           ==================================================================== -->
+      <section id="tab-layer1" class="tab-panel flex flex-col gap-6">
+        <div class="editorial-quote">
+          <p class="italic">"Design is so simple, that's why it is so complicated."</p>
+          <p class="mt-1 font-mono-code text-xs" style="color: var(--text-muted);">— Paul Rand · Multi-axis DTCG 2025.10 tokens absorb environmental lighting, density, and contrast shifts so a single component library never explodes into hundreds of variants.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Live 3-Tier Token Swatch Matrix -->
+          <div class="lg:col-span-7 surface-card flex flex-col gap-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div>
+                <h2 class="font-display font-bold text-lg">Three-Tier Resolved Token Matrix</h2>
+                <p class="text-xs" style="color: var(--text-secondary);">Primitive → Semantic → Object/Component roles updating live from the Resolver Bar.</p>
+              </div>
+              <span class="q-badge q-verified">WCAG 2.2 AA/AAA</span>
+            </div>
+
+            <div id="token-swatch-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+
+          <!-- Right: Live DTCG 2025.10 .resolver.json -->
+          <div class="lg:col-span-5 surface-card flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display font-bold text-lg">Live DTCG 2025.10 Resolver</h2>
+              <span class="font-mono-code text-xs px-2 py-1 rounded" style="background: var(--bg-layer-2); color: var(--state-selected-text);">system.resolver.json</span>
+            </div>
+            <pre id="live-resolver-json" class="font-mono-code text-xs p-3 rounded overflow-x-auto leading-relaxed" style="background: var(--bg-canvas); border: 1px solid var(--border-subtle); color: var(--text-secondary);"></pre>
+          </div>
+        </div>
+
+        <!-- Spatial Grid & Gloved Target Visualizer + Typography Specimen -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- 8x8px Spatial Grid & Gloved Ergonomics -->
+          <div class="surface-card flex flex-col gap-4">
+            <div>
+              <h2 class="font-display font-bold text-lg">8×8 px Spatial Grid & Gloved Target Scale</h2>
+              <p class="text-xs" style="color: var(--text-secondary);">At 96 DPI (1 CSS px = 0.2646 mm), consumer 24–48px targets shrink under nitrile gloves. Gloved-field mode enforces ≥20mm (80px) primary actions.</p>
+            </div>
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-6 h-6 rounded flex items-center justify-center text-[10px] font-mono-code font-bold shrink-0" style="background: var(--bg-layer-2); border: 1px solid var(--border-strong);">24</div>
+                <div class="text-xs"><span class="font-semibold">WCAG 2.2 AA Floor (24×24 px / 6.35 mm)</span> — Bare-finger desktop minimum.</div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded flex items-center justify-center text-xs font-mono-code font-bold shrink-0" style="background: var(--state-selected-bg); border: 1px solid var(--state-selected-border); color: var(--state-selected-text);">44</div>
+                <div class="text-xs"><span class="font-semibold">WCAG 2.2 AAA (44×44 px / 11.64 mm)</span> — Comfortable console baseline.</div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded flex items-center justify-center text-xs font-mono-code font-bold shrink-0" style="background: var(--state-verified-bg); border: 2px solid var(--state-verified-border); color: var(--state-verified-text);">48</div>
+                <div class="text-xs"><span class="font-semibold">AR HUD Primary (48×48 px / 12.70 mm)</span> — Stepper & spatial pin hit box.</div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-20 h-14 rounded flex items-center justify-center text-xs font-mono-code font-bold shrink-0" style="background: var(--state-freeze-bg); border: 2px solid var(--state-freeze-border); color: var(--state-freeze-text);">80×56</div>
+                <div class="text-xs"><span class="font-semibold">ISO 9241-9 Gloved Field (≥20 mm / 80 px)</span> — Freeze-Frame & critical actuation bar with ≥8 px gaps.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Typography Specimen: Tabular vs Proportional -->
+          <div class="surface-card flex flex-col gap-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div>
+                <h2 class="font-display font-bold text-lg">Telemetry Typography (<span class="font-mono-code">tnum + zero</span>)</h2>
+                <p class="text-xs" style="color: var(--text-secondary);">Prevents horizontal column jitter and 0 vs O ambiguity on live sensor streams.</p>
+              </div>
+              <button id="toggle-tabular" class="btn btn-sm btn-primary">Mode: Tabular + Slashed Zero</button>
+            </div>
+            <div class="surface-sub flex flex-col gap-3">
+              <div class="flex items-baseline justify-between border-b pb-2" style="border-color: var(--border-subtle);">
+                <span class="text-xs font-mono-code" style="color: var(--text-muted);">LINE PRESSURE (UCUM: bar)</span>
+                <span id="live-type-pressure" class="text-2xl font-bold telemetry-num">0.35 bar</span>
+              </div>
+              <div class="flex items-baseline justify-between border-b pb-2" style="border-color: var(--border-subtle);">
+                <span class="text-xs font-mono-code" style="color: var(--text-muted);">REACTION BATH TEMP</span>
+                <span id="live-type-temp" class="text-2xl font-bold telemetry-num" style="color: var(--state-critical-text);">38.4 °C</span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span class="text-xs font-mono-code" style="color: var(--text-muted);">SERIAL / GLYPH CHECK</span>
+                <span id="live-type-serial" class="text-lg font-mono-code font-semibold">SN-0O1I-409 // ERR 409</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 2: LAYER 2 — PRIMITIVES & TELEMETRY ENGINE
+           ==================================================================== -->
+      <section id="tab-layer2" class="tab-panel hidden flex-col gap-6">
+        <div class="editorial-quote">
+          <p class="italic">"Color is never alone. It is always part of a system of shapes, contrast, and meaning."</p>
+          <p class="mt-1 font-mono-code text-xs" style="color: var(--text-muted);">— Inspired by Sean Adams · Under Deuteranopia & Tritanopia, red/green and sky/cyan distances collapse. Every VECTRA badge is quad-encoded: geometric shape + icon + border/IEC 60601-1-8 cadence + text.</p>
+        </div>
+
+        <!-- Quad-Encoded Status Badge Matrix -->
+        <div class="surface-card flex flex-col gap-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <h2 class="font-display font-bold text-lg">Quad-Encoded Status Badge Matrix (7 States)</h2>
+              <p class="text-xs" style="color: var(--text-secondary);">Switch the CVD simulator in the top bar to verify every state remains distinct without relying on hue.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+            <div class="surface-sub flex flex-col items-center gap-2 text-center">
+              <span class="q-badge q-nominal">○ IDLE</span>
+              <span class="text-[11px] font-mono-code" style="color: var(--text-muted);">Circle · Static</span>
+            </div>
+            <div class="surface-sub flex flex-col items-center gap-2 text-center">
+              <span class="q-badge q-selected">◎ ACTIVE</span>
+              <span class="text-[11px] font-mono-code" style="color: var(--text-muted);">Bullseye · Solid</span>
+            </div>
+            <div class="surface-sub flex flex-col items-center gap-2 text-center">
+              <span class="q-badge q-warning pulse-warning">▲ WARN</span>
+              <span class="text-[11px] font-mono-code" style="color: var(--text-muted);">Triangle · 0.6 Hz</span>
+            </div>
+            <div class="surface-sub flex flex-col items-center gap-2 text-center">
+              <span class="q-badge q-critical pulse-critical">⯄ FAULT</span>
+              <span class="text-[11px] font-mono-code" style="color: var(--text-muted);">Octagon · 2.0 Hz</span>
+            </div>
+            <div class="surface-sub flex flex-col items-center gap-2 text-center">
+              <span class="q-badge q-verified">✓ PASS</span>
+              <span class="text-[11px] font-mono-code" style="color: var(--text-muted);">Check · Verified</span>
+            </div>
+            <div class="surface-sub flex flex-col items-center gap-2 text-center">
+              <span class="q-badge q-freeze">🔒 LOCKED</span>
+              <span class="text-[11px] font-mono-code" style="color: var(--text-muted);">Double Border</span>
+            </div>
+            <div class="surface-sub flex flex-col items-center gap-2 text-center">
+              <span class="q-badge q-stale">⊘ NO SIGNAL</span>
+              <span class="text-[11px] font-mono-code" style="color: var(--text-muted);">Hatched · Null</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Telemetry FieldConfig Formatter Playground + Accessible Stepper -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 surface-card flex flex-col gap-4">
+            <div>
+              <h2 class="font-display font-bold text-lg">Telemetry FieldConfig Formatter Playground</h2>
+              <p class="text-xs" style="color: var(--text-secondary);">Grafana-style middleware normalizing mixed vendor units (MPa, mmHg → UCUM bar) and intercepting Null/NaN so disconnected sensors never render <span class="font-mono-code">0.00 bar</span>.</p>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button class="btn btn-sm preset-btn" data-val="0.52" data-unit="bar">Nominal 0.52 bar</button>
+              <button class="btn btn-sm preset-btn" data-val="0.035" data-unit="MPa">Droop 0.035 MPa</button>
+              <button class="btn btn-sm preset-btn" data-val="262.5" data-unit="mmHg">Droop 262.5 mmHg</button>
+              <button class="btn btn-sm preset-btn" data-val="38.4" data-unit="°C">Thermal 38.4 °C</button>
+              <button class="btn btn-sm preset-btn" data-val="null" data-unit="bar">Null / Disconnected</button>
+              <button class="btn btn-sm preset-btn" data-val="NaN" data-unit="°C">NaN / Bus Timeout</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1 text-xs font-semibold">
+                Raw Sensor Payload
+                <input id="fc-raw-input" type="text" value="0.035" class="px-3 py-2 rounded border font-mono-code text-sm" style="background: var(--bg-canvas); border-color: var(--border-subtle); color: var(--text-primary);" />
+              </label>
+              <label class="flex flex-col gap-1 text-xs font-semibold">
+                Raw Vendor Unit
+                <select id="fc-unit-select" class="px-3 py-2 rounded border font-mono-code text-sm" style="background: var(--bg-canvas); border-color: var(--border-subtle); color: var(--text-primary);">
+                  <option value="bar">bar (UCUM Canonical)</option>
+                  <option value="MPa" selected>MPa (× 10 → bar)</option>
+                  <option value="mmHg">mmHg (× 0.001333 → bar)</option>
+                  <option value="°C">°C (Thermal Bath)</option>
+                </select>
+              </label>
+            </div>
+
+            <!-- Resolved DisplayValue Output -->
+            <div id="fc-output-card" class="surface-sub flex flex-wrap items-center justify-between gap-4">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- WCAG 2.2 SC 2.5.7 Accessible Threshold Stepper -->
+          <div class="lg:col-span-5 surface-card flex flex-col gap-4">
+            <div>
+              <h2 class="font-display font-bold text-lg">WCAG 2.2 SC 2.5.7 Single-Pointer Control</h2>
+              <p class="text-xs" style="color: var(--text-secondary);">Every drag slider is paired with 48×48 px <span class="font-mono-code">- / +</span> steppers to prevent gloved drag overshoot.</p>
+            </div>
+            <div class="surface-sub flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono-code" style="color: var(--text-muted);">PRESSURE FLOOR THRESHOLD</span>
+                <span id="stepper-readout" class="text-xl font-bold telemetry-num">0.49 bar</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <button id="step-dec" class="btn w-12 h-12 p-0 text-xl shrink-0" aria-label="Decrease pressure floor">−</button>
+                <input id="step-slider" type="range" min="0.20" max="0.80" step="0.01" value="0.49" class="flex-1 accent-sky-400" aria-label="Pressure floor threshold slider" />
+                <button id="step-inc" class="btn w-12 h-12 p-0 text-xl shrink-0" aria-label="Increase pressure floor">+</button>
+              </div>
+              <p class="text-xs" style="color: var(--text-secondary);">Adjusting this floor dynamically re-evaluates the FieldConfig Playground threshold on the left.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- High-Density Server-Filtered Data Table -->
+        <div class="surface-card flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display font-bold text-lg">High-Density Fleet Data Table</h2>
+              <p class="text-xs" style="color: var(--text-secondary);">Row heights & toolbars scale with Ergonomic Density (32px / 44px / 64px) while preserving 14px body legibility.</p>
+            </div>
+            <input id="table-filter" type="search" placeholder="Filter by ID, subsystem, or state..." class="px-3 py-2 rounded border text-sm min-w-[240px]" style="background: var(--bg-canvas); border-color: var(--border-subtle); color: var(--text-primary);" />
+          </div>
+          <div class="overflow-x-auto rounded border" style="border-color: var(--border-subtle);">
+            <table class="vectra-table">
+              <thead>
+                <tr>
+                  <th>Object ID</th>
+                  <th>Domain Entity</th>
+                  <th>Live Telemetry (UCUM)</th>
+                  <th>Quad-Encoded State</th>
+                  <th>Snapshot Age</th>
+                </tr>
+              </thead>
+              <tbody id="fleet-table-body">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 3: LAYER 3 — OOUX DOMAIN OBJECTS (4 SYNCHRONIZED VIEWS)
+           ==================================================================== -->
+      <section id="tab-layer3" class="tab-panel hidden flex-col gap-6">
+        <div class="editorial-quote">
+          <p class="italic">"Show me your flowchart and conceal your tables, and I shall continue to be mystified. Show me your tables, and I won't usually need your flowchart; it'll be obvious."</p>
+          <p class="mt-1 font-mono-code text-xs" style="color: var(--text-muted);">— Frederick P. Brooks, Jr., The Mythical Man-Month (1975) · Every SIP-qualified OOUX object below renders across 4 synchronized slot views—zero shapeshifters, zero isolated objects.</p>
+        </div>
+
+        <!-- Object Selector + Role Gate Bar -->
+        <div class="surface-card flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-mono-code font-bold mr-1" style="color: var(--text-muted);">SIP OBJECT:</span>
+            <button class="btn btn-sm obj-select-btn" data-obj="analyzer">Analyzer Unit</button>
+            <button class="btn btn-sm obj-select-btn" data-obj="bay">Submodule Bay</button>
+            <button class="btn btn-sm obj-select-btn" data-obj="cartridge">Consumable Cartridge</button>
+            <button class="btn btn-sm obj-select-btn" data-obj="calibration">Calibration Target</button>
+            <button class="btn btn-sm obj-select-btn" data-obj="fault">Diagnostic Fault</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-mono-code font-bold" style="color: var(--text-muted);">OPERATOR ROLE:</span>
+            <select id="role-select" class="px-3 py-2 rounded border text-xs font-semibold" style="background: var(--bg-layer-2); border-color: var(--border-subtle); color: var(--text-primary);">
+              <option value="bench">Bench Technologist</option>
+              <option value="bmet">In-House BMET</option>
+              <option value="fse" selected>OEM Field Service Engineer (FSE)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 4 Synchronized Views Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- View 1 & View 2 (Left Column) -->
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <!-- View 1: Data-Grid Row -->
+            <div class="surface-card flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono-code text-xs font-bold uppercase" style="color: var(--state-selected-text);">View 1 · Data-Grid Row (Slot Shell)</span>
+                <span class="text-[11px] font-mono-code" style="color: var(--text-muted);">Dense Fleet Scan</span>
+              </div>
+              <div id="ooux-view-row" class="rounded border overflow-hidden" style="border-color: var(--border-subtle);"></div>
+            </div>
+
+            <!-- View 2: Field Card & AR Pin -->
+            <div class="surface-card flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono-code text-xs font-bold uppercase" style="color: var(--state-selected-text);">View 2 · Field Card & AR Pin</span>
+                <span class="text-[11px] font-mono-code" style="color: var(--text-muted);">Distinct Object Silhouette</span>
+              </div>
+              <div id="ooux-view-card"></div>
+            </div>
+          </div>
+
+          <!-- View 3: Split-View Inspector (Right Column) -->
+          <div class="lg:col-span-7 surface-card flex flex-col gap-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <span class="font-mono-code text-xs font-bold uppercase" style="color: var(--state-selected-text);">View 3 · Split-View Inspector (Live Telemetry + NOM Links + Role-Gated CTAs)</span>
+            </div>
+            <div id="ooux-view-inspector" class="flex flex-col gap-4"></div>
+          </div>
+        </div>
+
+        <!-- View 4: Full Detail Hub -->
+        <div class="surface-card flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3" style="border-color: var(--border-subtle);">
+            <div>
+              <span class="font-mono-code text-xs font-bold uppercase" style="color: var(--state-selected-text);">View 4 · Full Detail Hub</span>
+              <h3 id="hub-title" class="font-display font-bold text-lg mt-0.5"></h3>
+            </div>
+            <div class="flex gap-2">
+              <button class="btn btn-sm hub-tab-btn" data-hubtab="overview">Overview</button>
+              <button class="btn btn-sm hub-tab-btn" data-hubtab="telemetry">Telemetry + Forecast</button>
+              <button class="btn btn-sm hub-tab-btn" data-hubtab="audit">Audit Log</button>
+            </div>
+          </div>
+          <div id="ooux-view-hub"></div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 4: LAYER 4 — OPERATIONAL WORKSPACE & SAFETY INTERLOCKS
+           ==================================================================== -->
+      <section id="tab-layer4" class="tab-panel hidden flex-col gap-6">
+        <div class="editorial-quote">
+          <p class="italic">"Calm technology engages both the center and the periphery of our attention, and in fact moves back and forth between the two."</p>
+          <p class="mt-1 font-mono-code text-xs" style="color: var(--text-muted);">— Mark Weiser & John Seely Brown · Paired with Donald Norman's slip-vs.-mistake guards (AAMI HE75 1.5s hold + State Lock) and Snapshot-plus-Delta staleness contracts.</p>
+        </div>
+
+        <!-- Snapshot-plus-Delta Staleness Bar -->
+        <div id="staleness-bar" class="surface-card flex flex-wrap items-center justify-between gap-4 border-2" style="border-color: var(--state-verified-border);">
+          <div class="flex items-center gap-3">
+            <span id="staleness-badge" class="q-badge q-verified">✓ LIVE STREAM</span>
+            <div>
+              <div id="staleness-title" class="font-display font-bold text-sm">MQTT Sparkplug B → HTTP/2 SSE Bridge · Seq #4092</div>
+              <div id="staleness-age" class="text-xs telemetry-num" style="color: var(--text-secondary);">Last confirmed snapshot: 0s ago</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-drop-pub" class="btn btn-sm btn-critical">Simulate Publisher Drop (NDEATH)</button>
+            <button id="btn-resync" class="btn btn-sm btn-primary">Re-sync Snapshot</button>
+          </div>
+        </div>
+
+        <!-- Calm Tech Spatial Viewport -->
+        <div class="surface-card flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display font-bold text-lg">Calm Technology Spatial AR Viewport (Bay 04)</h2>
+              <p class="text-xs" style="color: var(--text-secondary);">Keeps central 10° FOV clear (FAA AC 25-11B). Tap bottom peripheral jump pills or test Freeze-Frame, Declutter, and Tracking Lost (E1).</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="btn-freeze-ar" class="btn btn-sm">Freeze-Frame: OFF</button>
+              <button id="btn-declutter-ar" class="btn btn-sm">Declutter: OFF</button>
+              <button id="btn-tracking-lost" class="btn btn-sm btn-critical">Simulate Tracking Lost (E1)</button>
+            </div>
+          </div>
+
+          <!-- Simulated Hardware Stage -->
+          <div id="ar-viewport" class="relative rounded-lg border-2 overflow-hidden min-h-[340px] flex flex-col justify-between p-4" style="background: radial-gradient(circle at 50% 45%, #1E293B 0%, #0B1120 100%); border-color: var(--border-subtle);">
+            <!-- Top Peripheral Header -->
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-code px-3 py-2 rounded" style="background: rgba(15, 23, 42, 0.90); color: #F8FAFC; border: 1px solid #475569;">
+              <span>ASSET: BIO-ANALYZER #04</span>
+              <span id="ar-slam-status" style="color: #34D399;">SLAM: 6DoF LOCKED (94%)</span>
+              <span style="color: #FDE68A;">QC: LOCKED</span>
+            </div>
+
+            <!-- E1 Tracking Lost Banner (Hidden by default) -->
+            <div id="ar-e1-banner" class="hidden my-auto mx-auto max-w-lg p-4 rounded-md text-center" style="background: rgba(15, 23, 42, 0.96); border: 2px solid #F87171; color: #FCA5A5;">
+              <div class="font-display font-bold text-base">⊘ E1: CAMERA TRACKING LOST — WORLD PINS SUSPENDED</div>
+              <p class="text-xs mt-1" style="color: #CBD5E1;">Specular glare dropped 6DoF confidence below 65%. World pins hidden to prevent mislabeling valves. Aim at bezel QR or tap Freeze-Frame.</p>
+            </div>
+
+            <!-- Central 10° Clear Cone + World Pins -->
+            <div id="ar-world-layer" class="relative flex-1 my-4 flex items-center justify-center">
+              <!-- Central 10° Clear Cone Ring -->
+              <div class="w-40 h-40 rounded-full border border-dashed flex items-center justify-center text-center p-2 pointer-events-none" style="border-color: rgba(148,163,184,0.45); color: rgba(203,213,225,0.65);">
+                <span class="font-mono-code text-[10px] uppercase">Central 10° Clear Cone<br/>(Unobstructed)</span>
+              </div>
+
+              <!-- World Pin 1: Optics Nominal -->
+              <button class="ar-pin absolute top-2 left-2 sm:left-6 p-2 rounded text-left" data-pin="optics" style="background: rgba(15,23,42,0.90); border: 1px solid #94A3B8; color: #CBD5E1;">
+                <div class="text-[11px] font-mono-code">○ OPTICS</div>
+                <div class="ar-pin-label text-xs font-bold telemetry-num">NOMINAL</div>
+              </button>
+
+              <!-- World Pin 2: Thermal 38.4 °C -->
+              <button class="ar-pin pulse-critical absolute top-2 right-2 sm:right-6 p-2 rounded text-left" data-pin="thermal" style="background: rgba(15,23,42,0.92); border: 2px solid #F87171; color: #FCA5A5;">
+                <div class="text-[11px] font-mono-code">⯄ THERM BATH</div>
+                <div class="ar-pin-label text-sm font-bold telemetry-num">38.4 °C</div>
+              </button>
+
+              <!-- World Pin 3: Fluidics 0.35 bar -->
+              <button class="ar-pin pulse-warning absolute bottom-2 left-2 sm:left-6 p-2 rounded text-left" data-pin="fluidics" style="background: rgba(15,23,42,0.92); border: 2px dashed #FBBF24; color: #FDE68A;">
+                <div class="text-[11px] font-mono-code">▲ FLUIDICS L2</div>
+                <div class="ar-pin-label text-sm font-bold telemetry-num">0.35 bar</div>
+              </button>
+
+              <!-- World Pin 4: DRV Board ERR 409 -->
+              <button class="ar-pin absolute bottom-2 right-2 sm:right-6 p-2 rounded text-left" data-pin="drv" style="background: rgba(15,23,42,0.90); border: 2px dotted #94A3B8; color: #F8FAFC;">
+                <div class="text-[11px] font-mono-code">■ DRV-BD (OCCLUDED)</div>
+                <div class="ar-pin-label text-xs font-bold font-mono-code">ERR 409</div>
+              </button>
+            </div>
+
+            <!-- Zone 1 Bottom Peripheral Jump Dock -->
+            <div class="flex flex-wrap items-center justify-center gap-2 pt-2 border-t" style="border-color: rgba(148,163,184,0.3);">
+              <button class="btn btn-sm btn-critical ar-jump-btn" data-target="THERM BATH 38.4 °C">JUMP: THERM 38.4 °C</button>
+              <button class="btn btn-sm ar-jump-btn" data-target="FLUIDICS 0.35 bar" style="border-color: #FBBF24; color: #FDE68A; background: rgba(15,23,42,0.9);">JUMP: FLUID 0.35 bar</button>
+              <button class="btn btn-sm ar-jump-btn" data-target="DRV-BD ERR 409" style="background: rgba(15,23,42,0.9); color: #F8FAFC;">JUMP: ERR 409</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slip vs Mistake Safety Interlocks -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Slip Guard: AAMI HE75 1.5s Hold -->
+          <div class="surface-card flex flex-col gap-4">
+            <div>
+              <span class="q-badge q-warning mb-2">SLIP PREVENTION · AAMI HE75</span>
+              <h3 class="font-display font-bold text-base">1.5-Second Hold Actuation Guard</h3>
+              <p class="text-xs mt-1" style="color: var(--text-secondary);">Prevents accidental gloved taps from energizing pressurized fluid valves. Press and hold for 1.5s; releasing early safely cancels.</p>
+            </div>
+            <div class="flex flex-col gap-2">
+              <button id="hold-guard-btn" class="btn btn-primary hold-guard-btn w-full">
+                <span class="hold-guard-fill" id="hold-guard-fill"></span>
+                <span class="relative z-10" id="hold-guard-label">Hold 1.5s to Prime Fluid Line</span>
+              </button>
+              <div id="hold-guard-status" class="text-xs font-mono-code" style="color: var(--text-muted);">Status: Standby · Waiting for deliberate 1.5s hold.</div>
+            </div>
+          </div>
+
+          <!-- Mistake Guard: State Lock Gate -->
+          <div class="surface-card flex flex-col gap-4">
+            <div>
+              <span class="q-badge q-critical mb-2">MISTAKE PREVENTION · STATE LOCK</span>
+              <h3 class="font-display font-bold text-base">Volatile Trace Pre-Reboot Gate</h3>
+              <p class="text-xs mt-1" style="color: var(--text-secondary);">Blocks hasty power-cycling under turnaround pressure until volatile alarm traces (ERR 409) are saved to CMMS.</p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button id="btn-save-trace" class="btn btn-verified flex-1">1. Save Volatile Alarm Trace</button>
+              <button id="btn-cycle-power" class="btn btn-critical flex-1" disabled>2. Cycle Power (Locked)</button>
+            </div>
+            <div id="state-lock-status" class="text-xs font-mono-code" style="color: var(--text-muted);">Gate: LOCKED — Save alarm snapshot to unlock Cycle Power.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 5: REACT & ANGULAR FRONTEND HANDOFF
+           ==================================================================== -->
+      <section id="tab-handoff" class="tab-panel hidden flex-col gap-6">
+        <div class="editorial-quote">
+          <p class="italic">"A good persona is not based on demographics or stories; it's based on the tasks, behaviors, and attitudes of your users."</p>
+          <p class="mt-1 font-mono-code text-xs" style="color: var(--text-muted);">— Richard Caddick & Steve Cable, Communicating the User Experience (2011) · Below is the production-ready code contract bridging DTCG 2025.10 tokens to React 19+ and Angular 19+.</p>
+        </div>
+
+        <div class="surface-card flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b pb-3" style="border-color: var(--border-subtle);">
+            <div class="flex flex-wrap gap-2">
+              <button class="btn btn-sm code-tab-btn" data-code="dtcg">DTCG 2025.10 JSON</button>
+              <button class="btn btn-sm code-tab-btn" data-code="css">tokens.css</button>
+              <button class="btn btn-sm code-tab-btn" data-code="contracts">contracts.ts</button>
+              <button class="btn btn-sm code-tab-btn" data-code="react">React 19+ (.tsx)</button>
+              <button class="btn btn-sm code-tab-btn" data-code="angular">Angular 19+ Signals (.ts)</button>
+            </div>
+            <button id="btn-copy-code" class="btn btn-sm btn-primary">Copy Code</button>
+          </div>
+          <pre id="code-viewer" class="font-mono-code text-xs p-4 rounded overflow-x-auto leading-relaxed max-h-[540px]" style="background: var(--bg-canvas); border: 1px solid var(--border-subtle); color: var(--text-secondary);"></pre>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t py-4 px-4 text-xs" style="background: var(--bg-layer-1); border-color: var(--border-subtle); color: var(--text-muted);">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <span>VECTRA v1.0 · Unified OOUX Operational Design System · 8×8px Grid · WCAG 2.2 AA/AAA</span>
+        <span class="font-mono-code">ISA-101 · IEC 60601-1-8 · AAMI HE75 · DTCG 2025.10</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==========================================================================
+       APPLICATION LOGIC (SELF-CONTAINED VANILLA JS)
+       ========================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------- STATE ---------------- */
+      const state = {
+        lighting: 'night',
+        backdrop: 'steel',
+        density: 'comfortable',
+        contrast: 'standard-aa',
+        motion: 'normal',
+        cvd: 'none',
+        tabular: true,
+        pressureFloor: 0.49,
+        selectedObj: 'bay',
+        role: 'fse',
+        hubTab: 'overview',
+        activeCode: 'dtcg',
+        snapshotAge: 0,
+        isStale: false,
+        arFrozen: false,
+        arDecluttered: false,
+        arTrackingLost: false,
+        traceSaved: false
+      };
+
+      const lightingIndex = { bright: 0, day: 1, dusk: 2, night: 3, 'ar-scrim': 4 };
+      const densityIndex = { compact: 0, comfortable: 1, 'gloved-field': 2 };
+      const contrastIndex = { 'standard-aa': 0, 'high-contrast': 1 };
+
+      /* ---------------- TOAST HELPER (NO alert/confirm) ---------------- */
+      function showToast(msg, type = 'info') {
+        const region = document.getElementById('toast-region');
+        const el = document.createElement('div');
+        const border = type === 'critical' ? 'var(--state-critical-border)' : type === 'verified' ? 'var(--state-verified-border)' : 'var(--state-selected-border)';
+        el.className = 'pointer-events-auto px-4 py-3 rounded-md shadow-lg text-xs font-semibold border-2';
+        el.style.background = 'var(--bg-elevated)';
+        el.style.borderColor = border;
+        el.style.color = 'var(--text-primary)';
+        el.textContent = msg;
+        region.appendChild(el);
+        setTimeout(() => el.remove(), 3500);
+      }
+
+      /* ---------------- MULTI-AXIS CONTEXT CONTROLLER ---------------- */
+      function applyContext() {
+        const root = document.documentElement;
+        root.setAttribute('data-lighting', state.lighting);
+        root.setAttribute('data-backdrop', state.backdrop);
+        root.setAttribute('data-density', state.density);
+        root.setAttribute('data-contrast', state.contrast);
+        root.setAttribute('data-motion', state.motion);
+        root.setAttribute('data-cvd', state.cvd);
+
+        // Show/hide AR backdrop bar
+        const arBar = document.getElementById('ar-backdrop-bar');
+        arBar.classList.toggle('hidden', state.lighting !== 'ar-scrim');
+        arBar.classList.toggle('flex', state.lighting === 'ar-scrim');
+
+        // Highlight active axis buttons
+        document.querySelectorAll('.axis-btn').forEach(btn => {
+          const axis = btn.dataset.axis;
+          const val = btn.dataset.val;
+          const active = state[axis] === val;
+          btn.style.background = active ? 'var(--state-selected-fill)' : 'transparent';
+          btn.style.color = active ? 'var(--state-selected-ink)' : 'var(--text-secondary)';
+        });
+
+        // Permutation # out of 30
+        const permNum = (lightingIndex[state.lighting] * 6) + (densityIndex[state.density] * 2) + contrastIndex[state.contrast] + 1;
+        document.getElementById('permutation-badge').textContent =
+          `BUILD #${String(permNum).padStart(2, '0')}/30 · ${state.lighting} × ${state.density} × ${state.contrast}`;
+
+        renderLayer1();
+        if (document.getElementById('tab-layer3').classList.contains('flex')) {
+          renderOouxObject();
+        }
+      }
+
+      document.querySelectorAll('.axis-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state[btn.dataset.axis] = btn.dataset.val;
+          applyContext();
+        });
+      });
+
+      document.getElementById('toggle-contrast').addEventListener('click', (e) => {
+        state.contrast = state.contrast === 'standard-aa' ? 'high-contrast' : 'standard-aa';
+        e.target.textContent = state.contrast === 'standard-aa' ? 'Contrast: AA' : 'Contrast: High (AAA)';
+        applyContext();
+      });
+
+      document.getElementById('toggle-motion').addEventListener('click', (e) => {
+        state.motion = state.motion === 'normal' ? 'reduced' : 'normal';
+        e.target.textContent = state.motion === 'normal' ? 'Motion: Live (2Hz/0.6Hz)' : 'Motion: Reduced (Static)';
+        applyContext();
+      });
+
+      document.getElementById('select-cvd').addEventListener('change', (e) => {
+        state.cvd = e.target.value;
+        applyContext();
+      });
+
+      /* ---------------- TAB NAVIGATION ---------------- */
+      document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.tab;
+          document.querySelectorAll('.nav-tab').forEach(t => {
+            t.classList.toggle('active', t === tab);
+            t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+          });
+          document.querySelectorAll('.tab-panel').forEach(p => {
+            const match = p.id === `tab-${target}`;
+            p.classList.toggle('hidden', !match);
+            p.classList.toggle('flex', match);
+          });
+          if (target === 'layer3') renderOouxObject();
+        });
+      });
+
+      /* ---------------- LAYER 1: TOKEN MATRIX & RESOLVER ---------------- */
+      function renderLayer1() {
+        const cs = getComputedStyle(document.documentElement);
+        const swatches = [
+          { name: 'surface.canvas', val: cs.getPropertyValue('--bg-canvas').trim(), contrast: 'Base Layer' },
+          { name: 'surface.layer-1', val: cs.getPropertyValue('--bg-layer-1').trim(), contrast: state.lighting === 'ar-scrim' ? '#272E3F Glare' : 'Card Shell' },
+          { name: 'text.primary', val: cs.getPropertyValue('--text-primary').trim(), contrast: '12.93:1 AAA' },
+          { name: 'text.secondary', val: cs.getPropertyValue('--text-secondary').trim(), contrast: '9.11:1 AAA' },
+          { name: 'state.critical.text', val: cs.getPropertyValue('--state-critical-text').trim(), contrast: '6.17:1 AA+' },
+          { name: 'state.critical.border', val: cs.getPropertyValue('--state-critical-border').trim(), contrast: '4.23:1 SC 1.4.11' },
+          { name: 'state.warning.border', val: cs.getPropertyValue('--state-warning-border').trim(), contrast: '6.33:1 SC 1.4.11' },
+          { name: 'state.verified.border', val: cs.getPropertyValue('--state-verified-border').trim(), contrast: '5.63:1 SC 1.4.11' }
+        ];
+
+        const grid = document.getElementById('token-swatch-grid');
+        grid.innerHTML = swatches.map(s => `
+          <div class="surface-sub flex items-center gap-3 p-2.5">
+            <div class="w-10 h-10 rounded border shrink-0" style="background:${s.val}; border-color: var(--border-strong);"></div>
+            <div class="min-w-0">
+              <div class="font-mono-code text-xs font-bold truncate">${s.name}</div>
+              <div class="font-mono-code text-[11px] truncate" style="color: var(--text-muted);">${s.val}</div>
+              <div class="text-[11px] font-semibold" style="color: var(--state-verified-text);">${s.contrast}</div>
+            </div>
+          </div>
+        `).join('');
+
+        const resolverJson = {
+          version: "2025.10",
+          resolutionOrder: [
+            { $ref: "#/sets/primitives" },
+            { $ref: "#/modifiers/lighting", context: state.lighting },
+            { $ref: "#/modifiers/density", context: state.density },
+            { $ref: "#/modifiers/contrast", context: state.contrast }
+          ],
+          resolved: {
+            "surface.layer1": cs.getPropertyValue('--bg-layer-1').trim(),
+            "density.rowHeight": cs.getPropertyValue('--density-row-height').trim(),
+            "density.targetMin": cs.getPropertyValue('--density-target-min').trim(),
+            "state.critical.text": cs.getPropertyValue('--state-critical-text').trim()
+          }
+        };
+        document.getElementById('live-resolver-json').textContent = JSON.stringify(resolverJson, null, 2);
+      }
+
+      // Live Ticking Telemetry Specimen (Tabular vs Proportional)
+      let tickStep = 0;
+      setInterval(() => {
+        tickStep++;
+        const p = (0.34 + (tickStep % 5) * 0.01).toFixed(2);
+        const t = (38.2 + (tickStep % 4) * 0.1).toFixed(1);
+        document.getElementById('live-type-pressure').textContent = `${p} bar`;
+        document.getElementById('live-type-temp').textContent = `${t} °C`;
+      }, 900);
+
+      document.getElementById('toggle-tabular').addEventListener('click', (e) => {
+        state.tabular = !state.tabular;
+        e.target.textContent = state.tabular ? 'Mode: Tabular + Slashed Zero' : 'Mode: Proportional (Jitter)';
+        ['live-type-pressure', 'live-type-temp'].forEach(id => {
+          const el = document.getElementById(id);
+          el.classList.toggle('telemetry-num', state.tabular);
+          el.classList.toggle('telemetry-proportional', !state.tabular);
+        });
+      });
+
+      /* ---------------- LAYER 2: FIELDCONFIG FORMATTER & DATA TABLE ---------------- */
+      function formatTelemetry(rawStr, unit) {
+        const trimmed = String(rawStr).trim().toLowerCase();
+        const isTemp = unit === '°C';
+        const ucumUnit = isTemp ? '°C' : 'bar';
+
+        if (trimmed === '' || trimmed === 'null' || trimmed === 'nan' || isNaN(Number(trimmed))) {
+          return {
+            text: `--.- ${ucumUnit}`,
+            badgeClass: 'q-stale',
+            badgeLabel: '⊘ FAULT: NO SIGNAL',
+            note: 'Special Value Mapping intercepted Null/NaN — suppressed 0.00 to prevent false-safe reading. Last valid: 4m 12s ago.'
+          };
+        }
+
+        let val = Number(trimmed);
+        if (unit === 'MPa') val = val * 10;
+        if (unit === 'mmHg') val = val * 0.00133322;
+
+        if (isTemp) {
+          const formatted = `${val.toFixed(1)} °C`;
+          if (val > 37.1 || val < 36.9) {
+            return { text: formatted, badgeClass: 'q-critical pulse-critical', badgeLabel: '⯄ OUT OF TOLERANCE', note: `Spec: 37.0 ± 0.1 °C (Delta: ${(val - 37.0 >= 0 ? '+' : '')}${(val - 37.0).toFixed(1)} °C)` };
+          }
+          return { text: formatted, badgeClass: 'q-verified', badgeLabel: '✓ IN TOLERANCE', note: 'Spec: 37.0 ± 0.1 °C' };
+        } else {
+          const formatted = `${val.toFixed(2)} bar`;
+          if (val < state.pressureFloor) {
+            return { text: formatted, badgeClass: 'q-warning pulse-warning', badgeLabel: '▲ PRESSURE LOW', note: `Normalized from ${rawStr} ${unit} → UCUM bar. Below floor (${state.pressureFloor.toFixed(2)} bar).` };
+          }
+          return { text: formatted, badgeClass: 'q-verified', badgeLabel: '✓ NOMINAL', note: `Normalized from ${rawStr} ${unit} → UCUM bar. Above floor (${state.pressureFloor.toFixed(2)} bar).` };
+        }
+      }
+
+      function updateFieldConfig() {
+        const raw = document.getElementById('fc-raw-input').value;
+        const unit = document.getElementById('fc-unit-select').value;
+        const res = formatTelemetry(raw, unit);
+        document.getElementById('fc-output-card').innerHTML = `
+          <div>
+            <div class="text-[11px] font-mono-code" style="color: var(--text-muted);">RESOLVED DISPLAYVALUE</div>
+            <div class="text-2xl font-bold telemetry-num mt-0.5">${res.text}</div>
+            <div class="text-xs mt-1" style="color: var(--text-secondary);">${res.note}</div>
+          </div>
+          <span class="q-badge ${res.badgeClass}">${res.badgeLabel}</span>
+        `;
+      }
+
+      document.getElementById('fc-raw-input').addEventListener('input', updateFieldConfig);
+      document.getElementById('fc-unit-select').addEventListener('change', updateFieldConfig);
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('fc-raw-input').value = btn.dataset.val;
+          document.getElementById('fc-unit-select').value = btn.dataset.unit;
+          updateFieldConfig();
+        });
+      });
+
+      // Stepper
+      function setPressureFloor(v) {
+        state.pressureFloor = Math.min(0.80, Math.max(0.20, Math.round(v * 100) / 100));
+        document.getElementById('step-slider').value = state.pressureFloor;
+        document.getElementById('stepper-readout').textContent = `${state.pressureFloor.toFixed(2)} bar`;
+        updateFieldConfig();
+      }
+      document.getElementById('step-slider').addEventListener('input', (e) => setPressureFloor(Number(e.target.value)));
+      document.getElementById('step-dec').addEventListener('click', () => setPressureFloor(state.pressureFloor - 0.01));
+      document.getElementById('step-inc').addEventListener('click', () => setPressureFloor(state.pressureFloor + 0.01));
+
+      // Fleet Data Table
+      const fleetRows = [
+        { id: 'BAY-TH-02', entity: 'Reaction Bath B-02', val: '38.4 °C', badge: 'q-critical pulse-critical', label: '⯄ FAULT 2.0Hz', age: '2s ago' },
+        { id: 'BAY-FL-04', entity: 'Fluidics Manifold L2', val: '0.35 bar', badge: 'q-warning pulse-warning', label: '▲ WARN 0.6Hz', age: '3s ago' },
+        { id: 'FLT-409', entity: 'DRV Board Interlock', val: 'ERR 409', badge: 'q-critical pulse-critical', label: '⯄ LATCHED', age: '12s ago' },
+        { id: 'CRT-8841', entity: 'CELLPACK Diluent Lot', val: '64% (142 tests)', badge: 'q-verified', label: '✓ PASS', age: '5s ago' },
+        { id: 'SNS-P02', entity: 'Pressure Transducer P-02', val: '--.- bar', badge: 'q-stale', label: '⊘ NO SIGNAL', age: '4m 12s ago' }
+      ];
+
+      function renderFleetTable(filter = '') {
+        const q = filter.trim().toLowerCase();
+        const filtered = fleetRows.filter(r => !q || r.id.toLowerCase().includes(q) || r.entity.toLowerCase().includes(q) || r.label.toLowerCase().includes(q));
+        const tbody = document.getElementById('fleet-table-body');
+        if (!filtered.length) {
+          tbody.innerHTML = `<tr><td colspan="5" class="text-center py-6 text-xs" style="color: var(--text-muted);">Zero results matching "${filter}". Clear filter to restore fleet view.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = filtered.map(r => `
+          <tr>
+            <td class="font-mono-code font-semibold">${r.id}</td>
+            <td class="font-display font-medium">${r.entity}</td>
+            <td class="telemetry-num font-bold">${r.val}</td>
+            <td><span class="q-badge ${r.badge}">${r.label}</span></td>
+            <td class="telemetry-num text-xs" style="color: var(--text-secondary);">${r.age}</td>
+          </tr>
+        `).join('');
+      }
+      document.getElementById('table-filter').addEventListener('input', (e) => renderFleetTable(e.target.value));
+
+      /* ---------------- LAYER 3: OOUX DOMAIN OBJECTS ---------------- */
+      const domainObjects = {
+        analyzer: {
+          key: 'analyzer', type: 'Analyzer Unit', id: 'ANL-CI-04', name: 'Bio-Analyzer Chem-Immuno #04',
+          silhouette: 'Chassis Root · FHIR Device',
+          telemetry: '3 Active Flags · 38.4 °C Peak', spec: 'Mode: STANDBY · Cover: CLOSED',
+          badgeClass: 'q-warning pulse-warning', badgeLabel: '▲ DEGRADED',
+          history: [37.0, 37.1, 37.0, 37.3, 37.8, 38.1, 38.4], forecast: [38.5, 38.7, 38.9],
+          links: [{ label: 'Contains: Reaction Bath B-02', target: 'bay' }, { label: 'Hosts: ERR 409 Fault', target: 'fault' }, { label: 'Inventories: CELLPACK #CP-8841', target: 'cartridge' }],
+          ctas: [
+            { label: 'Enter Standby Mode', minRole: 'bench', style: 'btn-primary' },
+            { label: 'Freeze Spatial Anchor', minRole: 'bench', style: 'btn-freeze' },
+            { label: 'Execute Safe Shutdown', minRole: 'bmet', style: 'btn-critical' }
+          ],
+          audit: ['08:14:02 · FSE locked spatial anchor (6DoF 94%)', '08:11:45 · Escalated ERR 409 from DRV Board']
+        },
+        bay: {
+          key: 'bay', type: 'Submodule Bay', id: 'BAY-TH-02', name: 'Reaction Bath B-02 / Fluidics L2',
+          silhouette: 'Modular Bay · DeviceComponent',
+          telemetry: '38.4 °C / 0.35 bar', spec: 'Target: 37.0 ± 0.1 °C · Floor: 0.49 bar',
+          badgeClass: 'q-critical pulse-critical', badgeLabel: '⯄ FAULT 2.0Hz',
+          history: [37.0, 37.0, 37.2, 37.5, 37.9, 38.2, 38.4], forecast: [38.6, 38.8, 39.0],
+          links: [{ label: 'Belongs To: Chem-Immuno #04', target: 'analyzer' }, { label: 'Originates: ERR 409 Fault', target: 'fault' }, { label: 'Exposes: Thermistor T-04', target: 'calibration' }],
+          ctas: [
+            { label: 'Prime Fluid Line (1.5s Hold)', minRole: 'bench', style: 'btn-primary' },
+            { label: 'Run Pinch Valve Test', minRole: 'bmet', style: '' },
+            { label: 'Reseat DRV Board Interlock', minRole: 'fse', style: 'btn-critical' }
+          ],
+          audit: ['08:15:10 · Thermal excursion +1.4 °C detected', '08:14:55 · Line pressure drooped to 0.35 bar']
+        },
+        cartridge: {
+          key: 'cartridge', type: 'Consumable Cartridge', id: 'CRT-CP-8841', name: 'CELLPACK Diluent Lot #CP-8841',
+          silhouette: 'RFID Pack · Inventory Asset',
+          telemetry: '64% (142 Tests Left)', spec: 'Exp: 2027-04-15 · Onboard: 18h left',
+          badgeClass: 'q-verified', badgeLabel: '✓ VALID LOT',
+          history: [92, 88, 84, 79, 74, 69, 64], forecast: [58, 52, 46],
+          links: [{ label: 'Slotted In: Fluidics L2 Bay', target: 'bay' }, { label: 'Supplies: Thermistor/Blank Cal', target: 'calibration' }],
+          ctas: [
+            { label: 'Verify RFID Lot Barcode', minRole: 'bench', style: 'btn-verified' },
+            { label: 'Replace & Prime Pack', minRole: 'bench', style: 'btn-primary' }
+          ],
+          audit: ['07:30:00 · RFID Lot #CP-8841 verified on startup', '07:31:12 · Onboard stability timer initialized']
+        },
+        calibration: {
+          key: 'calibration', type: 'Calibration Target', id: 'CAL-T04', name: 'Thermistor Probe T-04 / Transducer P-02',
+          silhouette: 'Metrology Node · FHIR DeviceMetric',
+          telemetry: 'Drift +1.4 °C · Offset -0.14 bar', spec: 'Protocol: ACAL / Zero-Point',
+          badgeClass: 'q-warning pulse-warning', badgeLabel: '▲ CAL DUE',
+          history: [0.05, 0.08, 0.12, 0.25, 0.60, 1.10, 1.40], forecast: [1.55, 1.70, 1.85],
+          links: [{ label: 'Monitors: Reaction Bath B-02', target: 'bay' }, { label: 'Resolves: ERR 409 / Thermal Fault', target: 'fault' }],
+          ctas: [
+            { label: 'Zero Pressure Sensor', minRole: 'bmet', style: 'btn-primary' },
+            { label: 'Laser & Optical Calibration', minRole: 'fse', style: 'btn-critical' }
+          ],
+          audit: ['08:00:00 · Auto-zero check flagged +1.4 °C drift', 'Yesterday · Last passed Water Blank check']
+        },
+        fault: {
+          key: 'fault', type: 'Diagnostic Fault', id: 'ERR-409', name: 'ERR 409 · DRV Board Interlock / High Thermal',
+          silhouette: 'IEC 60601-1-8 Alert · DeviceAlert',
+          telemetry: 'HIGH PRIORITY · LATCHING', spec: 'Probable Cause: Loose DRV ribbon or bath fan',
+          badgeClass: 'q-critical pulse-critical', badgeLabel: '⯄ ACTIVE 2.0Hz',
+          history: [0, 0, 1, 1, 2, 2, 3], forecast: [3, 3, 3],
+          links: [{ label: 'Pinpoints: Reaction Bath B-02', target: 'bay' }, { label: 'Hosts On: Chem-Immuno #04', target: 'analyzer' }, { label: 'Remediated By: Thermistor T-04', target: 'calibration' }],
+          ctas: [
+            { label: 'Audio Pause (120s)', minRole: 'bench', style: '' },
+            { label: 'Acknowledge Fault', minRole: 'bmet', style: 'btn-primary' },
+            { label: 'Clear Latch & Run QC Gate', minRole: 'fse', style: 'btn-verified' }
+          ],
+          audit: ['08:15:12 · IEC 60601-1-8 High Priority Latch triggered', '08:15:15 · Recommended: Reseat DRV board before motor swap']
+        }
+      };
+
+      const roleRank = { bench: 1, bmet: 2, fse: 3 };
+
+      function drawSparkline(canvas, history, forecast = null) {
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width = canvas.parentElement.clientWidth || 280;
+        const h = canvas.height = 84;
+        ctx.clearRect(0, 0, w, h);
+
+        const all = forecast ? [...history, ...forecast] : history;
+        const min = Math.min(...all) * 0.96;
+        const max = Math.max(...all) * 1.04 || 1;
+        const pad = 12;
+        const xStep = (w - pad * 2) / (all.length - 1);
+        const toY = v => h - pad - ((v - min) / (max - min || 1)) * (h - pad * 2);
+
+        // Observed Solid Line
+        ctx.beginPath();
+        ctx.strokeStyle = '#38BDF8';
+        ctx.lineWidth = 2.5;
+        history.forEach((v, i) => {
+          const x = pad + i * xStep;
+          const y = toY(v);
+          i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        // "Now" Marker + Dashed Forecast
+        if (forecast && forecast.length) {
+          const nowIdx = history.length - 1;
+          const nowX = pad + nowIdx * xStep;
+          ctx.beginPath();
+          ctx.setLineDash([3, 3]);
+          ctx.strokeStyle = '#94A3B8';
+          ctx.lineWidth = 1;
+          ctx.moveTo(nowX, 6);
+          ctx.lineTo(nowX, h - 6);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.setLineDash([5, 4]);
+          ctx.strokeStyle = '#FBBF24';
+          ctx.lineWidth = 2;
+          ctx.moveTo(nowX, toY(history[nowIdx]));
+          forecast.forEach((v, i) => {
+            ctx.lineTo(pad + (nowIdx + 1 + i) * xStep, toY(v));
+          });
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+      }
+
+      function renderOouxObject() {
+        const obj = domainObjects[state.selectedObj];
+        const userRank = roleRank[state.role];
+
+        // Highlight selector buttons
+        document.querySelectorAll('.obj-select-btn').forEach(b => {
+          const active = b.dataset.obj === state.selectedObj;
+          b.classList.toggle('btn-primary', active);
+        });
+
+        // View 1: Data-Grid Row
+        document.getElementById('ooux-view-row').innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 px-3" style="min-height: var(--density-row-height); background: var(--bg-layer-2);">
+            <div class="flex items-center gap-2">
+              <span class="font-mono-code text-xs font-bold">${obj.id}</span>
+              <span class="font-display font-semibold text-sm">${obj.name}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="telemetry-num text-xs font-bold">${obj.telemetry}</span>
+              <span class="q-badge ${obj.badgeClass}">${obj.badgeLabel}</span>
+            </div>
+          </div>
+        `;
+
+        // View 2: Field Card & AR Pin
+        document.getElementById('ooux-view-card').innerHTML = `
+          <div class="surface-sub border-l-4 flex flex-col gap-2" style="border-left-color: var(--state-selected-border);">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-mono-code text-[11px] uppercase" style="color: var(--text-muted);">${obj.type} · ${obj.id}</div>
+                <div class="font-display font-bold text-base">${obj.name}</div>
+              </div>
+              <span class="q-badge ${obj.badgeClass}">${obj.badgeLabel}</span>
+            </div>
+            <div class="text-lg font-bold telemetry-num">${obj.telemetry}</div>
+            <div class="text-xs" style="color: var(--text-secondary);">${obj.spec}</div>
+          </div>
+        `;
+
+        // View 3: Split-View Inspector
+        const ctasHtml = obj.ctas.map(c => {
+          const allowed = userRank >= roleRank[c.minRole];
+          return `<button class="btn btn-sm ${c.style} ooux-cta-btn" data-label="${c.label}" ${allowed ? '' : 'disabled'} title="${allowed ? '' : 'Requires ' + c.minRole.toUpperCase() + ' role'}">
+            ${allowed ? '' : '🔒 '}${c.label} ${allowed ? '' : '(' + c.minRole.toUpperCase() + ' ONLY)'}
+          </button>`;
+        }).join('');
+
+        const linksHtml = obj.links.map(l => `
+          <button class="btn btn-sm ooux-link-btn" data-target="${l.target}" style="border-color: var(--state-selected-border); color: var(--state-selected-text);">
+            ↗ ${l.label}
+          </button>
+        `).join('');
+
+        document.getElementById('ooux-view-inspector').innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-mono-code text-xs" style="color: var(--text-muted);">${obj.silhouette}</div>
+              <div class="font-display font-bold text-lg">${obj.name}</div>
+            </div>
+            <span class="q-badge ${obj.badgeClass}">${obj.badgeLabel}</span>
+          </div>
+          <div class="surface-sub">
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-mono-code" style="color: var(--text-muted);">LIVE SPARKLINE (OBSERVED)</span>
+              <span class="telemetry-num font-bold">${obj.telemetry}</span>
+            </div>
+            <canvas id="inspector-sparkline" class="w-full block"></canvas>
+          </div>
+          <div>
+            <div class="font-mono-code text-[11px] font-bold mb-2" style="color: var(--text-muted);">NOM RELATIONSHIPS (CLICK TO CROSS-NAVIGATE)</div>
+            <div class="flex flex-wrap gap-2">${linksHtml}</div>
+          </div>
+          <div>
+            <div class="font-mono-code text-[11px] font-bold mb-2" style="color: var(--text-muted);">OBJECT-SCOPED CTAS (ROLE: ${state.role.toUpperCase()})</div>
+            <div class="flex flex-wrap gap-2">${ctasHtml}</div>
+          </div>
+        `;
+
+        // View 4: Full Detail Hub
+        document.getElementById('hub-title').textContent = `${obj.id} // ${obj.name}`;
+        document.querySelectorAll('.hub-tab-btn').forEach(b => b.classList.toggle('btn-primary', b.dataset.hubtab === state.hubTab));
+        const hubEl = document.getElementById('ooux-view-hub');
+        if (state.hubTab === 'overview') {
+          hubEl.innerHTML = `
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+              <div class="surface-sub"><div class="font-mono-code mb-1" style="color: var(--text-muted);">CORE IDENTITY</div><div class="font-semibold">${obj.name} (${obj.id})</div></div>
+              <div class="surface-sub"><div class="font-mono-code mb-1" style="color: var(--text-muted);">TELEMETRY SPEC</div><div class="font-semibold telemetry-num">${obj.spec}</div></div>
+              <div class="surface-sub"><div class="font-mono-code mb-1" style="color: var(--text-muted);">SCHEMA CONTRACT</div><div class="font-mono-code">${obj.silhouette}</div></div>
+            </div>`;
+        } else if (state.hubTab === 'telemetry') {
+          hubEl.innerHTML = `
+            <div class="surface-sub">
+              <div class="flex justify-between text-xs mb-2">
+                <span class="font-mono-code" style="color: var(--text-muted);">OBSERVED HISTORY (SOLID) vs. PROBABILISTIC FORECAST (DASHED)</span>
+                <span class="font-mono-code" style="color: var(--state-warning-text);">| NOW MARKER</span>
+              </div>
+              <canvas id="hub-forecast-canvas" class="w-full block"></canvas>
+            </div>`;
+        } else {
+          hubEl.innerHTML = `<ul class="flex flex-col gap-2 font-mono-code text-xs">${obj.audit.map(a => `<li class="surface-sub">${a}</li>`).join('')}</ul>`;
+        }
+
+        // Bind cross-navigation & CTAs
+        document.querySelectorAll('.ooux-link-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.selectedObj = btn.dataset.target;
+            renderOouxObject();
+            showToast(`Navigated via NOM link → ${domainObjects[state.selectedObj].name}`);
+          });
+        });
+        document.querySelectorAll('.ooux-cta-btn').forEach(btn => {
+          btn.addEventListener('click', () => showToast(`Executed object CTA: ${btn.dataset.label}`, 'verified'));
+        });
+
+        // Render Canvases
+        requestAnimationFrame(() => {
+          drawSparkline(document.getElementById('inspector-sparkline'), obj.history);
+          if (state.hubTab === 'telemetry') {
+            drawSparkline(document.getElementById('hub-forecast-canvas'), obj.history, obj.forecast);
+          }
+        });
+      }
+
+      document.querySelectorAll('.obj-select-btn').forEach(b => {
+        b.addEventListener('click', () => { state.selectedObj = b.dataset.obj; renderOouxObject(); });
+      });
+      document.getElementById('role-select').addEventListener('change', (e) => { state.role = e.target.value; renderOouxObject(); });
+      document.querySelectorAll('.hub-tab-btn').forEach(b => {
+        b.addEventListener('click', () => { state.hubTab = b.dataset.hubtab; renderOouxObject(); });
+      });
+
+      /* ---------------- LAYER 4: STALENESS, AR VIEWPORT & INTERLOCKS ---------------- */
+      setInterval(() => {
+        state.snapshotAge++;
+        const ageEl = document.getElementById('staleness-age');
+        if (state.isStale) {
+          ageEl.textContent = `STALE: Last confirmed snapshot ${state.snapshotAge}s ago — Re-fetching full snapshot...`;
+        } else {
+          ageEl.textContent = `Last confirmed snapshot: ${state.snapshotAge}s ago (Delta stream healthy)`;
+        }
+      }, 1000);
+
+      document.getElementById('btn-drop-pub').addEventListener('click', () => {
+        state.isStale = true;
+        const bar = document.getElementById('staleness-bar');
+        const badge = document.getElementById('staleness-badge');
+        bar.style.borderColor = 'var(--state-critical-border)';
+        badge.className = 'q-badge q-stale pulse-critical';
+        badge.textContent = '⊘ STALE / OFFLINE';
+        showToast('NDEATH received: Publisher dropped. Frozen green readouts suppressed.', 'critical');
+      });
+
+      document.getElementById('btn-resync').addEventListener('click', () => {
+        state.isStale = false;
+        state.snapshotAge = 0;
+        const bar = document.getElementById('staleness-bar');
+        const badge = document.getElementById('staleness-badge');
+        bar.style.borderColor = 'var(--state-verified-border)';
+        badge.className = 'q-badge q-verified';
+        badge.textContent = '✓ LIVE STREAM';
+        showToast('Full versioned snapshot re-synced (Seq #4098).', 'verified');
+      });
+
+      // AR Viewport Controls
+      document.getElementById('btn-freeze-ar').addEventListener('click', (e) => {
+        state.arFrozen = !state.arFrozen;
+        e.target.textContent = state.arFrozen ? 'Freeze-Frame: LOCKED' : 'Freeze-Frame: OFF';
+        e.target.classList.toggle('btn-freeze', state.arFrozen);
+        document.getElementById('ar-viewport').style.borderColor = state.arFrozen ? 'var(--state-freeze-border)' : 'var(--border-subtle)';
+        showToast(state.arFrozen ? 'Freeze-Frame engaged: Set tablet down safely for two-handed probing.' : 'Resumed live 6DoF tracking.');
+      });
+
+      document.getElementById('btn-declutter-ar').addEventListener('click', (e) => {
+        state.arDecluttered = !state.arDecluttered;
+        e.target.textContent = state.arDecluttered ? 'Declutter: ON' : 'Declutter: OFF';
+        document.querySelectorAll('.ar-pin-label').forEach(el => el.classList.toggle('hidden', state.arDecluttered));
+      });
+
+      document.getElementById('btn-tracking-lost').addEventListener('click', (e) => {
+        state.arTrackingLost = !state.arTrackingLost;
+        e.target.textContent = state.arTrackingLost ? 'Restore 6DoF Tracking' : 'Simulate Tracking Lost (E1)';
+        document.getElementById('ar-e1-banner').classList.toggle('hidden', !state.arTrackingLost);
+        document.getElementById('ar-world-layer').classList.toggle('hidden', state.arTrackingLost);
+        const slam = document.getElementById('ar-slam-status');
+        slam.textContent = state.arTrackingLost ? 'SLAM: LOST (<65%)' : 'SLAM: 6DoF LOCKED (94%)';
+        slam.style.color = state.arTrackingLost ? '#FCA5A5' : '#34D399';
+      });
+
+      document.querySelectorAll('.ar-jump-btn').forEach(b => {
+        b.addEventListener('click', () => showToast(`Non-linear jump → Tethered Zone 3 card to ${b.dataset.target}`));
+      });
+
+      // AAMI HE75 1.5s Hold Guard
+      let holdTimer = null;
+      let holdStart = 0;
+      const holdBtn = document.getElementById('hold-guard-btn');
+      const holdFill = document.getElementById('hold-guard-fill');
+      const holdStatus = document.getElementById('hold-guard-status');
+
+      function startHold(e) {
+        e.preventDefault();
+        holdStart = Date.now();
+        holdStatus.textContent = 'Holding... keep pressing for 1.5s to actuate valve.';
+        holdTimer = setInterval(() => {
+          const pct = Math.min(100, ((Date.now() - holdStart) / 1500) * 100);
+          holdFill.style.width = pct + '%';
+          if (pct >= 100) {
+            clearInterval(holdTimer);
+            holdTimer = null;
+            holdStatus.textContent = 'ACTUATED: Fluid line priming sequence started safely.';
+            showToast('AAMI HE75 1.5s Hold Confirmed — Priming Fluid Line.', 'verified');
+            setTimeout(() => { holdFill.style.width = '0%'; }, 600);
+          }
+        }, 40);
+      }
+
+      function cancelHold() {
+        if (!holdTimer) return;
+        clearInterval(holdTimer);
+        holdTimer = null;
+        holdFill.style.width = '0%';
+        holdStatus.textContent = 'CANCELLED: Released before 1.5s — accidental slip prevented.';
+      }
+
+      holdBtn.addEventListener('mousedown', startHold);
+      holdBtn.addEventListener('touchstart', startHold, { passive: false });
+      ['mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach(ev => holdBtn.addEventListener(ev, cancelHold));
+
+      // State Lock Gate
+      document.getElementById('btn-save-trace').addEventListener('click', () => {
+        state.traceSaved = true;
+        const ts = new Date().toLocaleTimeString();
+        const powerBtn = document.getElementById('btn-cycle-power');
+        powerBtn.disabled = false;
+        powerBtn.textContent = '2. Cycle Power (Unlocked)';
+        document.getElementById('state-lock-status').textContent = `Gate: UNLOCKED — Volatile ERR 409 trace archived at ${ts}.`;
+        showToast('Volatile alarm trace & telemetry snapshot saved to CMMS.', 'verified');
+      });
+
+      document.getElementById('btn-cycle-power').addEventListener('click', () => {
+        showToast('Safe Power Cycle initiated with archived diagnostic trace.', 'verified');
+      });
+
+      /* ---------------- TAB 5: REACT & ANGULAR CODE HANDOFF ---------------- */
+      const codeSnippets = {
+        dtcg: `{
+  "$description": "VECTRA DTCG 2025.10 Resolver & Semantic Tokens",
+  "version": "2025.10",
+  "resolutionOrder": [
+    { "$ref": "#/sets/primitives" },
+    { "$ref": "#/modifiers/lighting" },
+    { "$ref": "#/modifiers/density" },
+    { "$ref": "#/modifiers/contrast" }
+  ],
+  "sets": {
+    "primitives": {
+      "grid": {
+        "base": { "$type": "dimension", "$value": { "value": 8, "unit": "px" } },
+        "glovedPrimary": { "$type": "dimension", "$value": { "value": 80, "unit": "px" } }
+      },
+      "color": {
+        "scrimDark": { "$type": "color", "$value": "rgba(15, 23, 42, 0.90)" },
+        "criticalTextGlare": { "$type": "color", "$value": "#FCA5A5" },
+        "criticalBorderGlare": { "$type": "color", "$value": "#F87171" }
+      }
+    }
+  }
+}`,
+        css: `/* VECTRA Compiled Tokens (tokens.css) */
+:root {
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-6: 48px;
+  --space-10: 80px;
+  --font-telemetry: "InterVariable", "Inter", system-ui, sans-serif;
+}
+
+.telemetry-value {
+  font-family: var(--font-telemetry);
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+
+:focus-visible {
+  outline: 2px solid #F8FAFC;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #38BDF8;
+}`,
+        contracts: `// VECTRA Domain Contracts & Telemetry Formatter (contracts.ts)
+export type TelemetryState = 'nominal' | 'selected' | 'warning' | 'critical' | 'verified' | 'freeze' | 'stale';
+
+export interface DisplayValue {
+  text: string;
+  state: TelemetryState;
+  badgeLabel: string;
+}
+
+export function formatPressureUCUM(raw: number | null | undefined, unit: 'bar' | 'MPa' | 'mmHg', floorBar = 0.49): DisplayValue {
+  if (raw === null || raw === undefined || Number.isNaN(raw)) {
+    return { text: '--.- bar', state: 'stale', badgeLabel: 'FAULT: NO SIGNAL' };
+  }
+  const bar = unit === 'MPa' ? raw * 10 : unit === 'mmHg' ? raw * 0.00133322 : raw;
+  return {
+    text: \`\${bar.toFixed(2)} bar\`,
+    state: bar < floorBar ? 'warning' : 'verified',
+    badgeLabel: bar < floorBar ? 'PRESSURE LOW' : 'NOMINAL'
+  };
+}`,
+        react: `// React 19+ HoldGuardButton.tsx (AAMI HE75 1.5s Slip Guard)
+import React, { useRef, useState } from 'react';
+
+export function HoldGuardButton({ label, onConfirm, durationMs = 1500 }: {
+  label: string; onConfirm: () => void; durationMs?: number;
+}) {
+  const [progress, setProgress] = useState(0);
+  const timerRef = useRef<number | null>(null);
+
+  const start = () => {
+    const t0 = Date.now();
+    timerRef.current = window.setInterval(() => {
+      const pct = Math.min(100, ((Date.now() - t0) / durationMs) * 100);
+      setProgress(pct);
+      if (pct >= 100) { clear(); onConfirm(); }
+    }, 40);
+  };
+
+  const clear = () => {
+    if (timerRef.current) clearInterval(timerRef.current);
+    timerRef.current = null;
+    setProgress(0);
+  };
+
+  return (
+    <button
+      onMouseDown={start} onMouseUp={clear} onMouseLeave={clear}
+      onTouchStart={start} onTouchEnd={clear}
+      className="btn btn-primary relative overflow-hidden"
+    >
+      <span style={{ width: \`\${progress}%\` }} className="absolute inset-0 bg-white/25 pointer-events-none" />
+      <span className="relative z-10">{label}</span>
+    </button>
+  );
+}`,
+        angular: `// Angular 19+ Standalone Signals Component (hold-guard-button.component.ts)
+import { Component, input, output, signal } from '@angular/core';
+
+@Component({
+  selector: 'vectra-hold-guard',
+  standalone: true,
+  template: \`
+    <button
+      class="btn btn-primary relative overflow-hidden"
+      (mousedown)="start()" (mouseup)="cancel()" (mouseleave)="cancel()"
+      (touchstart)="start()" (touchend)="cancel()">
+      <span class="absolute inset-0 bg-white/25 pointer-events-none" [style.width.%]="progress()"></span>
+      <span class="relative z-10">{{ label() }}</span>
+    </button>
+  \`
+})
+export class HoldGuardButtonComponent {
+  label = input.required<string>();
+  durationMs = input<number>(1500);
+  confirmed = output<void>();
+  progress = signal(0);
+  private timer: any = null;
+
+  start() {
+    const t0 = Date.now();
+    this.timer = setInterval(() => {
+      const pct = Math.min(100, ((Date.now() - t0) / this.durationMs()) * 100);
+      this.progress.set(pct);
+      if (pct >= 100) { this.cancel(); this.confirmed.emit(); }
+    }, 40);
+  }
+
+  cancel() {
+    if (this.timer) clearInterval(this.timer);
+    this.timer = null;
+    this.progress.set(0);
+  }
+}`
+      };
+
+      function renderCodeTab() {
+        document.getElementById('code-viewer').textContent = codeSnippets[state.activeCode];
+        document.querySelectorAll('.code-tab-btn').forEach(b => b.classList.toggle('btn-primary', b.dataset.code === state.activeCode));
+      }
+
+      document.querySelectorAll('.code-tab-btn').forEach(b => {
+        b.addEventListener('click', () => { state.activeCode = b.dataset.code; renderCodeTab(); });
+      });
+
+      document.getElementById('btn-copy-code').addEventListener('click', () => {
+        const ta = document.createElement('textarea');
+        ta.value = codeSnippets[state.activeCode];
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast(`Copied ${state.activeCode.toUpperCase()} snippet to clipboard!`, 'verified');
+      });
+
+      /* ---------------- INIT ---------------- */
+      applyContext();
+      updateFieldConfig();
+      renderFleetTable();
+      renderOouxObject();
+      renderCodeTab();
+    })();
+  </script>
+</body>
+</html>

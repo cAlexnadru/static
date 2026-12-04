@@ -998,6 +998,191 @@ const projectsConfig = {
       `
     },
   ],
+
+  /* ---------- System Design & Showcases ---------- */
+  showcases: [
+    {
+      id: "p-vectra",
+      slug: "vectra-design-system",
+      title: "VECTRA: An OOUX Design System Built for Real-World Operations",
+      description: "Multi-axis DTCG 2025.10 tokens, OOUX object contracts, WCAG 2.2 safety guardrails, and production-ready React & Angular kits built to scale without stalling product teams.",
+      meta: "Design Systems & OOUX",
+      html: `
+        <h1>VECTRA: An OOUX Design System Built for Real-World Operations</h1>
+        <p class="project-subtitle">Multi-axis DTCG 2025.10 tokens, OOUX object contracts, WCAG 2.2 safety guardrails, and production-ready React &amp; Angular kits built to scale without stalling product teams.</p>
+
+        <div class="project-tags" aria-label="Project tags">
+          <span class="project-tag">Design Systems</span>
+          <span class="project-tag">OOUX</span>
+          <span class="project-tag">Enterprise &amp; IoT</span>
+          <span class="project-tag">WCAG 2.2</span>
+          <span class="project-tag">React</span>
+          <span class="project-tag">Angular</span>
+        </div>
+
+        <!-- Standalone Prototype Callout -->
+        <div class="prototype-banner">
+          <div class="prototype-badge">
+            <span class="badge-dot"></span> Standalone Interactive HTML Prototypes
+          </div>
+          <p class="prototype-lead">
+            <strong>Interactive System Prototypes:</strong> Explore both live coded builds of <strong>VECTRA</strong> directly below or launch them full screen. Switch across <strong>5 Lighting Palettes &times; 3 Ergonomic Density Tiers &times; 2 Contrast Modes</strong> (30 deterministic builds), test CVD &amp; glare scrims, trigger Grafana-style <code>Null</code>/<code>NaN</code> telemetry faults, hold 1.5s AAMI HE75 safety actuators, and inspect copy-ready <strong>React &amp; Angular</strong> kits.
+          </p>
+          <div class="prototype-actions">
+            <a href="/vectra-atomic-design-system.html" target="_blank" rel="noopener noreferrer" class="btn primary">Explore Atomic Design Prototype (Atoms to Pages) ↗</a>
+            <a href="/vectra-design-system.html" target="_blank" rel="noopener noreferrer" class="btn">Explore Four-Layer Unified Architecture Prototype ↗</a>
+          </div>
+        </div>
+
+        <!-- Live Embedded Interactive Device Frame with Prototype Switcher -->
+        <div class="device-frame-wrapper">
+          <div class="device-frame-header">
+            <div class="device-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <div class="device-url-bar">vectra-atomic-design-system.html — Atomic Design Prototype (Atoms → Pages)</div>
+            <a href="/vectra-atomic-design-system.html" target="_blank" rel="noopener noreferrer" class="device-open-btn" aria-label="Open VECTRA prototype in new window">↗ Full Screen</a>
+          </div>
+          <div class="prototype-switcher" role="tablist" aria-label="Switch VECTRA interactive prototype">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              class="prototype-tab is-active"
+              data-src="/vectra-atomic-design-system.html"
+              data-label="vectra-atomic-design-system.html — Atomic Design Prototype (Atoms → Pages)"
+              data-title="VECTRA Atomic Design Prototype (Atoms to Pages)"
+            >Atomic Design (Atoms → Pages)</button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="prototype-tab"
+              data-src="/vectra-design-system.html"
+              data-label="vectra-design-system.html — Four-Layer Unified OOUX Architecture"
+              data-title="VECTRA Four-Layer Unified Architecture Prototype"
+            >Four-Layer Unified Architecture</button>
+          </div>
+          <div class="device-frame-container" style="height: 780px; background: #161616;">
+            <iframe src="/vectra-atomic-design-system.html" title="VECTRA Atomic Design Prototype (Atoms to Pages)" loading="lazy"></iframe>
+          </div>
+          <p class="device-caption">Fully interactive prototype embedded above. Toggle between the Atomic Design map and the Four-Layer Unified Architecture, test lighting/density/contrast axes, and inspect copy-ready React &amp; Angular snippets — or launch full screen for the wide operational layout.</p>
+        </div>
+
+        <h2>Why I Built This Showcase</h2>
+        <p>Portfolio design systems usually look great on a quiet Figma canvas. Then they hit real operational software and start coming apart by week two.</p>
+        <p>I built <strong>VECTRA</strong> because I kept running into the same breakdown on B2B platforms and industrial IoT tools. People using these products are not casually scrolling on a couch. They are scanning 50 rows of live telemetry under turnaround pressure, or tapping a rugged tablet through nitrile gloves under harsh overhead lighting.</p>
+        <p>When a team tries to support that inside a standard flat component library, they smash separate problems into one Figma file. You mix the domain model straight into grid mechanics and live hardware states inside one variant matrix. Two quarters later, someone is stuck maintaining a monstrous component named <code>AssetCard / Compact / Night / Stale / Gloved / Warning</code>. Designers detach instances out of frustration. Engineers hardcode hex values just to make Friday's release.</p>
+        <p>I shipped two interactive prototypes for VECTRA (a <strong>Four-Layer Unified Architecture</strong> and a full <strong>Atomic Design</strong> map from Atoms to Pages) backed by copy-ready React and Angular code. The goal was straightforward: show how I untangle messy domains into code-ready systems, and how I move a real product team onto one without freezing their roadmap.</p>
+
+        <h2>How the System Is Put Together</h2>
+        <p>In Chapter 6 of <em>Communicating the User Experience</em>, Richard Caddick and Steve Cable outline Giles Colborne's priority order: first, how does it <em>feel</em> (does it match how the user actually works?); second, how does it <em>look</em>; and third, how does it <em>work</em> under the hood. That order drove every structural call here.</p>
+        <p>Following Frederick P. Brooks, Jr.'s table-first principle (<em>The Mythical Man-Month</em>) and Sophia V. Prater's OOUX method, I defined the data entities before drawing a single layout. Running candidate nouns through the SIP Test (Structure, Instances, Purpose) narrowed the domain to five real objects: <em>Analyzer Unit</em>, <em>Submodule Bay</em>, <em>Consumable Cartridge</em>, <em>Calibration Target</em>, and <em>Diagnostic Fault</em>. Each object renders across four synchronized slot views (Data-Grid Row, Field Card, Split Inspector, Detail Hub). Different objects look different, and the same object keeps its structure everywhere so shapeshifter components stop creeping across squads.</p>
+        <p>Instead of duplicating components for every screen context, Layer 1 uses a three-tier DTCG 2025.10 token schema (<code>Primitives &rarr; Semantic &rarr; Component/Object</code>) wired to separate Figma Variable Collections. Combining <code>5 Lighting Palettes &times; 3 Ergonomic Density Tiers &times; 2 Contrast Modes</code> resolves 30 deterministic builds from one component set. Spacing and touch targets scale up to 20 mm for gloved hands, while readable telemetry text stays the exact same size.</p>
+        <p>A frozen green dot on a disconnected sensor lies to the person trusting the screen. VECTRA builds a Grafana-style <code>FieldConfig</code> formatter straight into the primitives layer. When a sensor returns <code>Null</code> or <code>NaN</code>, the UI renders <code>--.-</code> paired with a <code>FAULT: NO SIGNAL</code> banner instead of printing a misleading <code>0.00 bar</code>. Live numbers run on self-hosted <code>Inter</code> with tabular numerals and slashed zeros (<code>tnum</code>, <code>zero</code>) so streaming columns sit still and <code>0</code> cannot pass for <code>O</code>. Every status badge is quad-encoded (shape, icon, IEC 60601-1-8 flash cadence, and text) so color-vision deficiency cannot flatten a critical alert. Over brushed stainless steel glare, 90%-opacity dark slate scrims (<code>rgba(15, 23, 42, 0.90)</code>) hold contrast above WCAG 2.2 AA and AAA floors.</p>
+        <p>Normal steady-state operation stays in muted neutral grays so saturated color actually means something went wrong. High-risk controls separate motor <em>slips</em> from conceptual <em>mistakes</em>. Generous gloved targets and 1.5-second AAMI HE75 hold guards block accidental taps, while <code>- / +</code> steppers sit next to sliders so nobody has to drag with gloves on. State Locks block a power cycle until volatile alarm logs are saved, and fail-closed circuit breakers contain automated rules.</p>
+
+        <blockquote>"Calm technology engages both the center and the periphery of our attention, and in fact moves back and forth between the two."<br>&mdash; Mark Weiser &amp; John Seely Brown</blockquote>
+        <blockquote>"Affordances provide strong clues to the operations of things. Plates are for pushing. Knobs are for turning. Slots are for inserting things into. Balls are for throwing or bouncing."<br>&mdash; Donald Norman, <em>The Design of Everyday Things</em></blockquote>
+
+        <h2>The Toll of Switching a Live Product</h2>
+        <p>Dropping a clean Figma library into Slack is easy. Getting a live product team to migrate onto it is where most design systems die.</p>
+        <p>Switching pulls real time and energy out of a company. Product managers still have quarterly targets, and almost nobody gets approval to freeze features for six months to rebuild buttons. Older React and Angular repos carry years of overlapping CSS and inconsistent API names that fight drop-in swaps. If the new system feels like extra bureaucracy (manual token copying or petty PR comments), engineers will route around it.</p>
+        <p>I do not pitch big-bang rewrites. A migration only works when feature delivery keeps moving while we swap the foundation out underneath it.</p>
+        <ul>
+          <li>Layer 1 stays framework-agnostic. DTCG 2025.10 JSON compiles into standard CSS custom properties and TypeScript contracts. From Layer 2 up, we write native code for your actual stack. In React (18/19+), that means strict TypeScript prop contracts and compound slot composition matching Figma Native Slots, layered over accessible headless primitives. In Angular (17&ndash;19+), that means Standalone Components, Angular Signals (<code>input()</code>, <code>computed()</code>), multi-slot <code>&lt;ng-content select="..."&gt;</code> projection, and <code>@angular/cdk</code>. No clunky cross-framework wrappers.</li>
+          <li>Wire the token CSS layer globally first, then migrate your 2 or 3 highest-traffic domain objects into production. Low-traffic settings pages can wait.</li>
+          <li>Split ownership cleanly. A small core group owns Foundations and Primitives (Layers 1 and 2) so tokens and grids stay consistent. Product squads own their Domain Objects and Workspaces (Layers 3 and 4) using approved slot shells. That keeps the core group out of their way.</li>
+          <li>Automate the boring policing. Turn on ESLint rules for hardcoded hex codes, a static DTCG resolver linter, codemods for mechanical renames, and Storybook + Playwright/axe-core checks across theme and density modes.</li>
+        </ul>
+
+        <h2>Adapting This to Your Product (Steps, Days, and Reality)</h2>
+        <p>You do not need an AR headset or lab hardware to use this architecture. Whether you run a B2B SaaS console or an IoT operations suite, adapting it follows five steps.</p>
+
+        <blockquote>"A good persona is not based on demographics or stories; it&rsquo;s based on the tasks, behaviors, and attitudes of your users."<br>&mdash; Richard Caddick &amp; Steve Cable, <em>Communicating the User Experience</em></blockquote>
+
+        <ol>
+          <li><strong>OOUX Discovery, Audit &amp; API Alignment (Weeks 1&ndash;2):</strong> Shadow real user tasks, audit existing screens for naming drift and shapeshifter defects, and run candidate nouns through the SIP Test. Map your Master ORCA Object Matrix straight onto live backend contracts (OpenAPI, AsyncAPI, Zod, or DTOs) before anyone touches a color palette.</li>
+          <li><strong>Multi-Axis Token Engine (Weeks 3&ndash;4):</strong> Translate your themes and density tiers into DTCG 2025.10 JSON and separate Figma Variable Collections. Engineering hooks up the compiler (such as Style Dictionary) to output CSS variables and TypeScript packages while we audit WCAG 2.2 contrast, CVD readability, typography, and the 8&times;8 px grid.</li>
+          <li><strong>Core Atomic Primitives &amp; Data Middleware (Weeks 5&ndash;7):</strong> Build the domain-agnostic workhorses in Figma (using Native Slots so designers stop detaching) and in React or Angular. This covers form controls, quad-encoded status badges, filter bars, formatting middleware for units and <code>Null</code>/stale states, plus your density-switchable Data Grid and Split-View Inspector.</li>
+          <li><strong>Pilot Domain Objects (Weeks 8&ndash;10):</strong> Ship your 2 or 3 highest-value objects end-to-end across all four synchronized views (Row, Card, Inspector, Detail Hub). Wire them to live API contracts, role gates, confirmation guards, and Figma Code Connect.</li>
+          <li><strong>Validation, CI Guardrails &amp; Handover (Weeks 11&ndash;12):</strong> Run a grayscale hierarchy review and a 5-user dual-pass think-aloud sprint (which typically catches around 83%&ndash;84% of core usability problems in a focused cohort under Nielsen and Landauer's model). Turn on automated linting and multi-mode axe-core CI checks, then hand over a semantic versioning and deprecation playbook.</li>
+        </ol>
+
+        <h3>Effort &amp; Timeline Breakdown</h3>
+        <p>These numbers assume a mid-sized product with 4 to 6 core domain objects, one lead UX/Product Designer paired with one or two frontend engineers, and part-time access to backend engineers and real users. Between React and Angular, total engineering effort usually lands within 10&ndash;15% of each other once a team knows its stack. Because design and frontend overlap after Phase 1, calendar time stays shorter than combined person-days.</p>
+
+        <div class="project-table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Phase</th>
+                <th>Core Deliverables</th>
+                <th>Design Effort (Est.)</th>
+                <th>Frontend Effort (Est.)</th>
+                <th>Typical Wall-Clock Span</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. OOUX Discovery &amp; Audit</strong></td>
+                <td>ORCA Object Matrix, Legacy Audit, API Contract Map, 1:1 Docs/Figma/Code Taxonomy</td>
+                <td>8&ndash;10 days</td>
+                <td>2&ndash;3 days</td>
+                <td>Weeks 1&ndash;2</td>
+              </tr>
+              <tr>
+                <td><strong>2. Multi-Axis Token Engine</strong></td>
+                <td>DTCG JSON + Resolver, Figma Variable Collections, CSS/TS Pipeline, WCAG Audit</td>
+                <td>8&ndash;10 days</td>
+                <td>4&ndash;6 days</td>
+                <td>Weeks 3&ndash;4</td>
+              </tr>
+              <tr>
+                <td><strong>3. Primitives &amp; Data Kit</strong></td>
+                <td>Atomic UI Kit (React or Angular), Data Grid, Split Inspector, Data/Telemetry Formatter</td>
+                <td>12&ndash;15 days</td>
+                <td>14&ndash;18 days</td>
+                <td>Weeks 5&ndash;7</td>
+              </tr>
+              <tr>
+                <td><strong>4. Pilot Domain Objects</strong></td>
+                <td>2&ndash;3 Core Objects &times; 4 Synchronized Views, Role/Safety Guards, Code Connect</td>
+                <td>8&ndash;10 days</td>
+                <td>10&ndash;14 days</td>
+                <td>Weeks 8&ndash;10</td>
+              </tr>
+              <tr>
+                <td><strong>5. Validation &amp; CI Handoff</strong></td>
+                <td>5-User Usability Sprint, ESLint/axe-core CI Gates, SemVer &amp; Governance Playbook</td>
+                <td>6&ndash;8 days</td>
+                <td>4&ndash;6 days</td>
+                <td>Weeks 11&ndash;12</td>
+              </tr>
+              <tr>
+                <td><strong>Full v1.0 Rollout</strong></td>
+                <td><strong>Production System + Pilot Objects Live + Automated Governance</strong></td>
+                <td><strong>42&ndash;53 days</strong></td>
+                <td><strong>34&ndash;47 days</strong></td>
+                <td><strong>~50&ndash;65 working days (~10&ndash;13 weeks)</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Where Scope Usually Shifts</h3>
+        <ul>
+          <li>Need a smaller proving ground first? A lean pilot MVP (OOUX map, token pipeline, 10&ndash;12 core primitives, and 2 live objects without full multi-mode CI) typically takes <strong>30&ndash;40 working days (6&ndash;8 weeks)</strong>: roughly 25&ndash;30 design days and 20&ndash;28 frontend engineer-days.</li>
+          <li>Older React or Angular apps with tangled global CSS usually add <strong>5&ndash;10 frontend days</strong> for scoping layers and migration wrappers.</li>
+          <li>Adding WebSocket/SSE Snapshot-plus-Delta reconciliation or Canvas/WebGL high-frequency charts generally adds <strong>6&ndash;10 frontend days</strong>.</li>
+          <li>Regulated MedTech or fintech teams needing formal summative usability testing (15 participants per user group under IEC 62366-2 / FDA guidance) should budget an extra <strong>2&ndash;4 calendar weeks</strong> after formative sprints.</li>
+          <li>Once Layer 2 shells and slot contracts are running, each new SIP-qualified domain object typically takes <strong>3&ndash;5 combined days</strong> to model and ship.</li>
+        </ul>
+      `
+    },
+  ],
 };
 
 /* ==========================================================================

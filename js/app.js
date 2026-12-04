@@ -75,9 +75,14 @@
   }
 
   /* ---- Build flat project list from config ---- */
+  const conceptsList = projectsConfig.concepts || [];
+  const useCasesList = projectsConfig.useCases || [];
+  const showcasesList = projectsConfig.showcases || [];
+
   const allProjects = [
-    ...projectsConfig.concepts,
-    ...projectsConfig.useCases,
+    ...conceptsList.map((p) => ({ ...p, sectionLabel: "Projects" })),
+    ...useCasesList.map((p) => ({ ...p, sectionLabel: "Projects" })),
+    ...showcasesList.map((p) => ({ ...p, sectionLabel: "System Design" })),
   ].map((project) => ({
     ...project,
     slug: project.slug || slugify(project.id || project.title),
@@ -138,15 +143,28 @@
   function renderProjectList() {
     const conceptsContainer = document.getElementById("concepts-list");
     const useCasesContainer = document.getElementById("usecases-list");
+    const showcasesContainer = document.getElementById("showcases-list");
 
-    const conceptCount = projectsConfig.concepts.length;
-    allProjects.slice(0, conceptCount).forEach((p, idx) => {
-      conceptsContainer.appendChild(createProjectLink(p, idx));
-    });
+    const conceptCount = conceptsList.length;
+    const useCaseCount = useCasesList.length;
 
-    allProjects.slice(conceptCount).forEach((p, idx) => {
-      useCasesContainer.appendChild(createProjectLink(p, conceptCount + idx));
-    });
+    if (conceptsContainer) {
+      allProjects.slice(0, conceptCount).forEach((p, idx) => {
+        conceptsContainer.appendChild(createProjectLink(p, idx));
+      });
+    }
+
+    if (useCasesContainer) {
+      allProjects.slice(conceptCount, conceptCount + useCaseCount).forEach((p, idx) => {
+        useCasesContainer.appendChild(createProjectLink(p, conceptCount + idx));
+      });
+    }
+
+    if (showcasesContainer) {
+      allProjects.slice(conceptCount + useCaseCount).forEach((p, idx) => {
+        showcasesContainer.appendChild(createProjectLink(p, conceptCount + useCaseCount + idx));
+      });
+    }
   }
 
   function createProjectLink(project, index) {
@@ -291,6 +309,9 @@
 
   function renderProject() {
     const project = allProjects[currentProjectIndex];
+    if (backText) {
+      backText.textContent = `${project.sectionLabel || "Projects"} /`;
+    }
     breadcrumbTitle.textContent = project.title;
     document.getElementById("project-body-content").innerHTML = project.html;
 
@@ -317,6 +338,40 @@
     }
 
     attachImageModalTriggers();
+    attachPrototypeSwitchers();
+  }
+
+  function attachPrototypeSwitchers() {
+    const switchers = document.querySelectorAll(".prototype-switcher");
+    switchers.forEach((switcher) => {
+      const wrapper = switcher.closest(".device-frame-wrapper");
+      if (!wrapper) return;
+      const iframe = wrapper.querySelector("iframe");
+      const urlBar = wrapper.querySelector(".device-url-bar");
+      const openBtn = wrapper.querySelector(".device-open-btn");
+      const tabs = switcher.querySelectorAll(".prototype-tab");
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const src = tab.getAttribute("data-src");
+          const label = tab.getAttribute("data-label");
+          const title = tab.getAttribute("data-title");
+          if (!src || !iframe) return;
+
+          tabs.forEach((t) => {
+            t.classList.remove("is-active");
+            t.setAttribute("aria-selected", "false");
+          });
+          tab.classList.add("is-active");
+          tab.setAttribute("aria-selected", "true");
+
+          iframe.setAttribute("src", src);
+          if (title) iframe.setAttribute("title", title);
+          if (urlBar && label) urlBar.textContent = label;
+          if (openBtn) openBtn.setAttribute("href", src);
+        });
+      });
+    });
   }
 
   function syncRouteFromLocation(options = {}) {

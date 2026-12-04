@@ -31,8 +31,9 @@ vm.runInNewContext(`${projectsSource}\nthis.__projectsConfig = projectsConfig;`,
 const projectsConfig = sandbox.__projectsConfig;
 
 const allProjects = [
-  ...projectsConfig.concepts,
-  ...projectsConfig.useCases,
+  ...(projectsConfig.concepts || []),
+  ...(projectsConfig.useCases || []),
+  ...(projectsConfig.showcases || []),
 ].map((project) => ({
   ...project,
   slug: project.slug || slugify(project.id || project.title),
