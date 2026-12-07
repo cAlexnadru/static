@@ -175,7 +175,7 @@
 }
 
 /* ==========================================================================
-   Inline Faceted WorkFilterBar ("Small" Chips + Custom Chip Palette)
+   Filter Chips — Shared Small Chip Component (WorkFilterBar & Command Palette)
    ========================================================================== */
 
 #work-filter-bar-mount {
@@ -190,79 +190,115 @@
   padding: 4px 2px 6px;
 }
 
-.work-filter-pill {
-  min-height: 32px;
-  padding: 4px 12px;
+.work-filter-chip,
+.work-filter-pill,
+.sp-filter-chip {
+  height: 30px;
+  min-height: 30px;
+  padding: 0 10px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  border-radius: 9999px;
+  border-radius: 8px;
   background: var(--chip-bg);
   border: 1px solid var(--chip-border);
   color: var(--chip-text);
   font-family: var(--font-ui);
-  font-size: 0.8125rem;
+  font-size: 0.78125rem;
   font-weight: 500;
-  line-height: 1.2;
-  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.work-filter-pill:hover:not(.is-active) {
+.work-filter-chip:hover:not(.is-active),
+.work-filter-pill:hover:not(.is-active),
+.sp-filter-chip:hover:not(.is-active) {
   background: var(--chip-hover-bg);
   color: var(--chip-hover-text);
   border-color: var(--chip-hover-border);
 }
 
-.work-filter-pill:focus-visible {
+.work-filter-chip:focus-visible,
+.work-filter-pill:focus-visible,
+.sp-filter-chip:focus-visible {
   outline: 2px solid var(--chip-focus-ring);
   outline-offset: 2px;
-  border-radius: 9999px;
+  border-radius: 8px;
 }
 
-.work-filter-pill .wfp-count {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 5px;
-  border-radius: 9999px;
-  background: rgba(56, 56, 74, 0.09);
-  color: inherit;
-  font-size: 0.7rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+.chip-check {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  display: none;
 }
 
-[data-theme="dark"] .work-filter-pill .wfp-count {
-  background: rgba(201, 201, 216, 0.12);
+.work-filter-chip.is-active .chip-check,
+.work-filter-pill.is-active .chip-check,
+.sp-filter-chip.is-active .chip-check {
+  display: inline-block;
 }
 
-.work-filter-pill.is-active {
+.work-filter-chip.is-active,
+.work-filter-pill.is-active,
+.sp-filter-chip.is-active {
   background: var(--chip-active-bg);
   border-color: var(--chip-active-border);
   color: var(--chip-active-text);
   font-weight: 600;
 }
 
-.work-filter-pill.is-active:hover {
+.work-filter-chip.is-active:hover,
+.work-filter-pill.is-active:hover,
+.sp-filter-chip.is-active:hover {
   background: var(--chip-active-bg);
   border-color: var(--chip-active-border);
   color: var(--chip-active-text);
   filter: brightness(0.97);
 }
 
-[data-theme="dark"] .work-filter-pill.is-active:hover {
+[data-theme="dark"] .work-filter-chip.is-active:hover,
+[data-theme="dark"] .work-filter-pill.is-active:hover,
+[data-theme="dark"] .sp-filter-chip.is-active:hover {
   filter: brightness(1.1);
 }
 
-.work-filter-pill.is-active .wfp-count {
+.work-filter-chip .wfp-count,
+.work-filter-pill .wfp-count,
+.sp-chip-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: rgba(56, 56, 74, 0.09);
+  color: inherit;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme="dark"] .work-filter-chip .wfp-count,
+[data-theme="dark"] .work-filter-pill .wfp-count,
+[data-theme="dark"] .sp-chip-count {
+  background: rgba(201, 201, 216, 0.12);
+}
+
+.work-filter-chip.is-active .wfp-count,
+.work-filter-pill.is-active .wfp-count,
+.sp-filter-chip.is-active .sp-chip-count {
   background: rgba(0, 82, 72, 0.13);
   color: var(--chip-active-text);
 }
 
-[data-theme="dark"] .work-filter-pill.is-active .wfp-count {
+[data-theme="dark"] .work-filter-chip.is-active .wfp-count,
+[data-theme="dark"] .work-filter-pill.is-active .wfp-count,
+[data-theme="dark"] .sp-filter-chip.is-active .sp-chip-count {
   background: rgba(128, 245, 229, 0.15);
   color: var(--chip-active-text);
 }
@@ -431,76 +467,11 @@ body.sp-modal-open {
   gap: 8px;
 }
 
-/* Quick-Filter Chips inside Command Palette ("Small" Chips + Custom Chip Palette) */
+/* Quick-Filter Chips Row inside Command Palette */
 .sp-chips-row {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-}
-
-.sp-filter-chip {
-  min-height: 32px;
-  padding: 4px 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border-radius: 9999px;
-  background: var(--chip-bg);
-  border: 1px solid var(--chip-border);
-  color: var(--chip-text);
-  font-family: var(--font-ui);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1.2;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.sp-filter-chip:hover:not(.is-active) {
-  background: var(--chip-hover-bg);
-  color: var(--chip-hover-text);
-  border-color: var(--chip-hover-border);
-}
-
-.sp-filter-chip:focus-visible {
-  outline: 2px solid var(--chip-focus-ring);
-  outline-offset: 2px;
-  border-radius: 9999px;
-}
-
-.sp-filter-chip.is-active {
-  background: var(--chip-active-bg);
-  border-color: var(--chip-active-border);
-  color: var(--chip-active-text);
-  font-weight: 600;
-}
-
-.sp-chip-count {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 5px;
-  border-radius: 9999px;
-  background: rgba(56, 56, 74, 0.09);
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: inherit;
-  font-variant-numeric: tabular-nums;
-}
-
-[data-theme="dark"] .sp-chip-count {
-  background: rgba(201, 201, 216, 0.12);
-}
-
-.sp-filter-chip.is-active .sp-chip-count {
-  background: rgba(0, 82, 72, 0.13);
-  color: var(--chip-active-text);
-}
-
-[data-theme="dark"] .sp-filter-chip.is-active .sp-chip-count {
-  background: rgba(128, 245, 229, 0.15);
-  color: var(--chip-active-text);
 }
 
 /* Result Rows (role="option", >=48px touch floor, 16px internal padding) */
@@ -634,15 +605,16 @@ body.sp-modal-open {
 .sp-tag {
   display: inline-flex;
   align-items: center;
-  padding: 2px 8px;
-  border-radius: 9999px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
   background: var(--chip-bg);
   border: 1px solid var(--sp-border-subtle);
   color: var(--chip-text);
   font-family: var(--font-ui);
   font-size: 0.72rem;
   font-weight: 500;
-  line-height: 1.3;
+  line-height: 1;
 }
 
 .sp-option-summary {
@@ -757,6 +729,7 @@ body.sp-modal-open {
   .sp-dialog,
   .sp-option,
   .sp-filter-chip,
+  .work-filter-chip,
   .work-filter-pill,
   .search-trigger-btn,
   .sp-icon-btn {

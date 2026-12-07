@@ -175,11 +175,13 @@
       const count = counts[tag];
       if (count === 0) return;
 
+      const isSelected = currentGridFilter === tag;
       const chip = document.createElement("button");
       chip.type = "button";
-      chip.className =
-        "sp-filter-chip" + (currentGridFilter === tag ? " is-active" : "");
+      chip.className = "sp-filter-chip" + (isSelected ? " is-active" : "");
+      chip.setAttribute("aria-pressed", isSelected ? "true" : "false");
       chip.innerHTML = `
+        <svg class="chip-check" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg>
         <span>${escapeHtml(tag)}</span>
         ${typeof count === "number" ? `<span class="sp-chip-count">${count}</span>` : ""}
       `;

@@ -50,12 +50,14 @@
       // Hide any pill with 0 matching items
       if (count === 0) return;
 
+      const isSelected = tag === activeFilter;
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "work-filter-pill" + (tag === activeFilter ? " is-active" : "");
+      btn.className = "work-filter-chip" + (isSelected ? " is-active" : "");
       btn.setAttribute("data-filter-tag", tag);
-      btn.setAttribute("aria-pressed", tag === activeFilter ? "true" : "false");
+      btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
       btn.innerHTML = `
+        <svg class="chip-check" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg>
         <span class="wfp-label">${escapeHtml(tag)}</span>
         <span class="wfp-count" aria-label="${count} projects">${count}</span>
       `;
@@ -89,13 +91,13 @@
       }
     }
 
-    // Update pill states
-    const pills = document.querySelectorAll(".work-filter-pill");
-    pills.forEach((pill) => {
-      const tag = pill.getAttribute("data-filter-tag");
+    // Update chip states
+    const chips = document.querySelectorAll(".work-filter-chip");
+    chips.forEach((chip) => {
+      const tag = chip.getAttribute("data-filter-tag");
       const isSelected = tag === activeFilter;
-      pill.classList.toggle("is-active", isSelected);
-      pill.setAttribute("aria-pressed", isSelected ? "true" : "false");
+      chip.classList.toggle("is-active", isSelected);
+      chip.setAttribute("aria-pressed", isSelected ? "true" : "false");
     });
 
     let totalVisible = 0;
@@ -168,9 +170,9 @@
         mount.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
       }
       if (options.focusActivePill) {
-        const activePill = document.querySelector(`.work-filter-pill[data-filter-tag="${CSS.escape(activeFilter)}"]`);
-        if (activePill) {
-          activePill.focus({ preventScroll: true });
+        const activeChip = document.querySelector(`.work-filter-chip[data-filter-tag="${CSS.escape(activeFilter)}"]`);
+        if (activeChip) {
+          activeChip.focus({ preventScroll: true });
         }
       }
     }

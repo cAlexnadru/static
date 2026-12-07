@@ -316,11 +316,11 @@ html.is-project-route #project-view { display: block; }
 .project-tag {
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--text-secondary);
-  background: var(--hover-bg);
-  border: 1px solid var(--border);
-  padding: 0.25rem 0.65rem;
-  border-radius: 9999px;
+  color: var(--chip-text, var(--text-secondary));
+  background: var(--chip-bg, var(--hover-bg));
+  border: 1px solid var(--chip-border, var(--border));
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
 }
 
 .prototype-switcher {
