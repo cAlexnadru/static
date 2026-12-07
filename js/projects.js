@@ -35,22 +35,30 @@ const projectsConfig = {
           <div><strong>Compliance Scope:</strong> WCAG 2.2 AA and AAA, IEC 62366 1, CLIA, ISO 15189</div>
         </div>
 
+        <!-- Viewport & Orientation Warning -->
+        <div class="viewport-warning-banner" role="note" aria-label="Viewport recommendation warning">
+          <span class="viewport-warning-icon" aria-hidden="true">(!)</span>
+          <div>
+            <strong>Warning:</strong> Due to the spatial HUD complexity, bilateral thumb rails, and multi channel telemetry controls, the embedded HTML prototypes should be viewed on <strong>desktop</strong> or in <strong>landscape orientation on phones</strong> (tap Full Screen on mobile for live camera diagnostics).
+          </div>
+        </div>
+
         <!-- Standalone Prototype Callout -->
         <div class="prototype-banner">
           <div class="prototype-badge">
-            <span class="badge-dot"></span> Interactive Spatial AR HUD &amp; Carbon Case Study Deck
+            <span class="badge-dot"></span> Two Interactive Spatial AR HTML Prototypes
           </div>
           <p class="prototype-lead">
-            <strong>Interactive Spatial Sandbox:</strong> Inspect all four hardware bays (<code>BAY 01</code> through <code>BAY 04</code>) on the open chassis CAD vector schematic or enable the optional live WebRTC camera feed. Drag live pressure, thermal load, and calibration drift sliders (or tap <code>48x48px</code> gloved steppers) inside OEM tolerance bands to watch automatic stabilization into <code>VERIFIED (OK)</code>, test <strong>Freeze Frame</strong> bench lock, trigger <strong>Tracking Lost</strong> fallback, and export a JSON calibration audit trail.
+            <strong>Interactive Spatial Sandboxes:</strong> Test both coded prototypes below: the <strong>Open Chassis CAD Telemetry HUD</strong> (<code>BAY 01</code> through <code>BAY 04</code> vector schematic) and the mobile ready <strong>Live Camera Spatial AR Diagnostic Prototype</strong> (rear and front mobile WebRTC camera feed, live luminance and hand occlusion detection, draggable spatial pins, 5.0 second stabilization verification, and photographic Freeze Frame capture).
           </p>
           <div class="prototype-actions">
-            <a href="/spectracal-ar.html" target="_blank" rel="noopener noreferrer" class="btn primary">Launch Interactive AR Prototype (Full Screen ↗)</a>
-            <a href="/prototypes/spectracal-ar/case-study.html" target="_blank" rel="noopener noreferrer" class="btn">Open Carbon Monochrome Case Study Deck ↗</a>
+            <a href="/spectracal-ar-camera.html" target="_blank" rel="noopener noreferrer" class="btn primary">Launch Live Camera AR Prototype (Mobile &amp; Desktop ↗)</a>
+            <a href="/spectracal-ar.html" target="_blank" rel="noopener noreferrer" class="btn">Launch Open Chassis CAD HUD (Full Screen ↗)</a>
             <a href="/prototypes/spectracal-ar/SPECTRACAL_AR_ANTIGRAVITY_HANDOFF.md" target="_blank" rel="noopener noreferrer" class="btn">Master Handoff Spec (.md) ↗</a>
           </div>
         </div>
 
-        <!-- Live Embedded Interactive Spatial Prototype -->
+        <!-- Live Embedded Interactive Spatial Prototype 1: CAD Schematic HUD -->
         <div class="device-frame-wrapper">
           <div class="device-frame-header">
             <div class="device-dots">
@@ -58,13 +66,13 @@ const projectsConfig = {
               <span class="dot yellow"></span>
               <span class="dot green"></span>
             </div>
-            <div class="device-url-bar">spectracal_ar_prototype.html : Spatial Lab Diagnostics HUD (CAD Schematic + Optional Live Camera)</div>
-            <a href="/spectracal-ar.html" target="_blank" rel="noopener noreferrer" class="device-open-btn" aria-label="Open SpectraCal AR prototype in new window">↗ Full Screen</a>
+            <div class="device-url-bar">spectracal-ar.html : Open Chassis CAD Telemetry HUD</div>
+            <a href="/spectracal-ar.html" target="_blank" rel="noopener noreferrer" class="device-open-btn" aria-label="Open SpectraCal AR CAD HUD prototype in new window">↗ Full Screen</a>
           </div>
           <div class="device-frame-container" style="height: 820px; background: #161616;">
-            <iframe src="/spectracal-ar.html" allow="camera" title="SpectraCal AR Interactive Diagnostics Prototype" loading="lazy"></iframe>
+            <iframe src="/spectracal-ar.html" allow="camera; fullscreen" title="SpectraCal AR Open Chassis CAD Diagnostics Prototype" loading="lazy"></iframe>
           </div>
-          <p class="device-caption">Interactive spatial HUD running live above. Select any bay in non linear order, test scenario presets (Intake Occlusion, Optical Drift, Rotor Thermal), toggle Freeze Frame or Tracking Lost, and export the JSON calibration log.</p>
+          <p class="device-caption">Prototype 1 (Open Chassis CAD Schematic HUD) running live above. Select any bay in non linear order, test scenario presets (Intake Occlusion, Optical Drift, Rotor Thermal), toggle Freeze Frame or Tracking Lost, and export the JSON calibration log.</p>
         </div>
 
         <blockquote>
@@ -268,10 +276,10 @@ const projectsConfig = {
           <li><strong>Calibrated Validation Benchmarks:</strong> Targets a <strong>78.6%</strong> gaze shift reduction benchmark cited in peer reviewed clinical AR research (PMC12708687) and a <strong>14.9%</strong> faster complex maintenance completion benchmark cited in industrial AR studies (MDPI 2024), paired with verified <strong>11.1:1</strong> WCAG 2.2 AAA dark mode primary CTA contrast.</li>
         </ul>
 
-        <h2>7. Standalone IBM Carbon Monochrome Case Study Deck</h2>
-        <p>Alongside the interactive spatial diagnostic HUD above, the complete eight stage presentation deck was built as a self contained IBM Carbon Monochrome HTML publication featuring interactive Dark and Light monochrome theme switching, token swatches, state transition cards, and embedded sandbox testing:</p>
+        <h2>7. Live Camera Spatial AR Diagnostic Prototype (Mobile and Desktop WebRTC)</h2>
+        <p>To test real optical lighting, gloved touch ergonomics, and spatial anchoring beyond static CAD vectors, this dedicated live camera prototype connects directly to mobile rear and front cameras (or desktop webcams) completely locally in browser memory. Point your phone in landscape mode at any desk object, tap <code>ANCHOR PINS</code> to drag hardware bays onto real surfaces, cover your lens with your hand to trigger automatic live occlusion detection (<code>Edge State E1: Tracking Lost</code>), hold the guarded actuation button for <code>1.5 s</code>, and capture a photographic 2D <strong>Freeze Frame</strong> snapshot:</p>
 
-        <!-- Embedded Standalone Carbon Monochrome Case Study HTML -->
+        <!-- Embedded Mobile Friendly Live Camera Spatial AR Prototype -->
         <div class="device-frame-wrapper">
           <div class="device-frame-header">
             <div class="device-dots">
@@ -279,13 +287,13 @@ const projectsConfig = {
               <span class="dot yellow"></span>
               <span class="dot green"></span>
             </div>
-            <div class="device-url-bar">case_study.html : Standalone Eight Stage IBM Carbon Monochrome Deck</div>
-            <a href="/prototypes/spectracal-ar/case-study.html" target="_blank" rel="noopener noreferrer" class="device-open-btn" aria-label="Open standalone Carbon Monochrome case study deck in new window">↗ Full Screen Deck</a>
+            <div class="device-url-bar">spectracal-ar-camera.html : Live Mobile &amp; Desktop Camera Spatial AR Prototype</div>
+            <a href="/spectracal-ar-camera.html" target="_blank" rel="noopener noreferrer" class="device-open-btn" aria-label="Open live camera AR prototype in new window">↗ Full Screen Camera</a>
           </div>
-          <div class="device-frame-container" style="height: 700px; background: #161616;">
-            <iframe src="/prototypes/spectracal-ar/case-study.html" allow="camera" title="SpectraCal AR Standalone IBM Carbon Monochrome Case Study Deck" loading="lazy"></iframe>
+          <div class="device-frame-container" style="height: 780px; background: #10141c;">
+            <iframe src="/spectracal-ar-camera.html" allow="camera; fullscreen" title="SpectraCal AR Live Camera Spatial Diagnostics Prototype" loading="lazy"></iframe>
           </div>
-          <p class="device-caption">Standalone IBM Carbon Monochrome case study HTML embedded above. Toggle Dark and Light Monochrome modes inside the top right navigation bar or open full screen.</p>
+          <p class="device-caption">Prototype 2 (Live Camera Spatial AR Diagnostics) embedded above. Adapted for mobile rear and front cameras in landscape and portrait viewports, or tap Full Screen Camera to test directly on your phone.</p>
         </div>
       `
     },
