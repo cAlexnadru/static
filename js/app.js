@@ -190,6 +190,9 @@
   }
 
   renderProjectList();
+  if (window.WorkFilterBar && typeof window.WorkFilterBar.init === "function") {
+    window.WorkFilterBar.init();
+  }
 
   /* ---- Project Detail View & History Routing ---- */
   let currentProjectIndex = -1;
@@ -614,6 +617,53 @@
       resetZoom();
     }
   });
+
+  /* ---- Expose Clean Router API for Command Palette & Faceted Filter Bar ---- */
+  window.PortfolioRouter = {
+    openProjectBySlug(slug, options) {
+      const normalized = String(slug || "").toLowerCase();
+      const idx = allProjects.findIndex((p) => p.slug === normalized);
+      if (idx !== -1) {
+        openProject(idx, options || { pushHistory: true, focusTitle: true });
+        return true;
+      }
+      return false;
+    },
+    openProjectById(projectId, options) {
+      const idx = allProjects.findIndex((p) => p.id === projectId);
+      if (idx !== -1) {
+        openProject(idx, options || { pushHistory: true, focusTitle: true });
+        return true;
+      }
+      return false;
+    },
+    ensureHomeView() {
+      const isOnProject =
+        document.documentElement.classList.contains("is-project-route") ||
+        currentProjectIndex !== -1;
+      if (isOnProject) {
+        showHome({ pushHistory: true, restoreFocus: false, preserveScroll: true });
+      }
+    },
+    goToHomeSection(sectionId) {
+      this.ensureHomeView();
+      const section = document.getElementById(sectionId);
+      if (!section) return;
+      const headerBtn = section.querySelector(".section-header[aria-expanded]");
+      if (headerBtn && headerBtn.getAttribute("aria-expanded") === "false") {
+        window.toggleSection(headerBtn);
+      }
+      section.classList.add("visible");
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      section.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      if (headerBtn) {
+        headerBtn.focus({ preventScroll: true });
+      }
+    },
+    isImageModalOpen() {
+      return Boolean(modal && modal.classList.contains("is-open"));
+    },
+  };
 
   /* ---- Initial Route Sync ---- */
   syncRouteFromLocation({ isInitial: true });

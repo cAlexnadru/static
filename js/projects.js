@@ -54,7 +54,6 @@ const projectsConfig = {
           <div class="prototype-actions">
             <a href="/spectracal-ar-camera.html" target="_blank" rel="noopener noreferrer" class="btn primary">Launch Live Camera AR Prototype (Mobile &amp; Desktop ↗)</a>
             <a href="/spectracal-ar.html" target="_blank" rel="noopener noreferrer" class="btn">Launch Open Chassis CAD HUD (Full Screen ↗)</a>
-            <a href="/prototypes/spectracal-ar/SPECTRACAL_AR_ANTIGRAVITY_HANDOFF.md" target="_blank" rel="noopener noreferrer" class="btn">Master Handoff Spec (.md) ↗</a>
           </div>
         </div>
 
