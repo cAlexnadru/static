@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpectraCal AR Case Study | Alex Chiujdea | UX/UI and Visual Designer</title>
+  <meta name="description" content="SpectraCal AR spatial clinical diagnostics and calibration assistant built on IBM Carbon Monochrome, OOUX hardware contracts, counterfactual XAI, and a working HTML, CSS, and JS prototype." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --space-4: 32px;
+      --space-6: 48px;
+      --space-8: 64px;
+      --radius: 0px;
+
+      --font-display: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      /* Dark Monochrome Default */
+      --bg-canvas: #161616;
+      --bg-layer-01: #262626;
+      --bg-layer-02: #393939;
+      --border-subtle: #393939;
+      --border-strong: #525252;
+      --text-primary: #F4F4F4;
+      --text-secondary: #C6C6C6;
+      --cta-bg: #3DDBD9;
+      --cta-hover: #08BDBA;
+      --cta-ink: #161616;
+      --alert-critical: #FA4D56;
+      --alert-warning: #F1C21B;
+      --alert-verified: #42BE65;
+    }
+
+    [data-theme="light"] {
+      --bg-canvas: #F4F4F4;
+      --bg-layer-01: #FFFFFF;
+      --bg-layer-02: #E0E0E0;
+      --border-subtle: #E0E0E0;
+      --border-strong: #C6C6C6;
+      --text-primary: #161616;
+      --text-secondary: #393939;
+      --cta-bg: #7833F0;
+      --cta-hover: #6222D4;
+      --cta-ink: #FFFFFF;
+      --alert-critical: #DA1E28;
+      --alert-warning: #B28600;
+      --alert-verified: #198038;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: var(--radius);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { font-family: var(--font-display); }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums slashed-zero;
+      font-feature-settings: "tnum" 1, "zero" 1;
+    }
+
+    a { color: var(--text-primary); }
+
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--text-primary);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 4px var(--cta-bg);
+    }
+
+    /* Sticky Header */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-canvas);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px var(--space-3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .brand-badge {
+      padding: 2px 6px;
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 8px 4px;
+    }
+
+    .nav-link:hover { color: var(--text-primary); }
+
+    .btn-primary, .btn-secondary {
+      min-height: 48px;
+      padding: 0 18px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+      border: 1px solid var(--cta-bg);
+    }
+
+    .btn-primary:hover { background: var(--cta-hover); border-color: var(--cta-hover); }
+
+    .btn-secondary {
+      background: var(--bg-layer-01);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover { background: var(--bg-layer-02); }
+
+    /* Layout Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 var(--space-3);
+    }
+
+    section.band {
+      padding: var(--space-8) 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-1);
+    }
+
+    h1 {
+      margin: 0 0 var(--space-2);
+      font-size: clamp(32px, 4.4vw, 50px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      max-width: 960px;
+    }
+
+    h2 {
+      margin: 0 0 var(--space-2);
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.2;
+    }
+
+    h3 {
+      margin: 0 0 var(--space-1);
+      font-size: 18px;
+    }
+
+    .lead {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 820px;
+      margin: 0 0 var(--space-3);
+    }
+
+    /* Grids & Cards */
+    .meta-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-layer-01);
+      margin-top: var(--space-3);
+    }
+
+    .meta-cell {
+      padding: var(--space-2);
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .meta-cell:last-child { border-right: none; }
+
+    .meta-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .meta-val { font-weight: 600; font-size: 14px; }
+
+    .notice-bar {
+      margin-top: var(--space-2);
+      padding: 12px var(--space-2);
+      background: var(--bg-layer-01);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--cta-bg);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
+
+    .card {
+      background: var(--bg-layer-01);
+      border: 1px solid var(--border-subtle);
+      padding: var(--space-3);
+    }
+
+    .card.t-accent { border-top: 3px solid var(--cta-bg); }
+    .card.t-crit { border-top: 3px solid var(--alert-critical); }
+    .card.t-warn { border-top: 3px solid var(--alert-warning); }
+    .card.t-ok { border-top: 3px solid var(--alert-verified); }
+
+    .tag-chip {
+      display: inline-block;
+      padding: 2px 6px;
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-layer-01);
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      background: var(--bg-layer-02);
+    }
+
+    /* Token Swatch Strip */
+    .swatch-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-1);
+      margin-top: var(--space-2);
+    }
+
+    .swatch {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-layer-01);
+    }
+
+    .swatch-color { height: 52px; width: 100%; }
+
+    .swatch-info {
+      padding: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    /* State Transition Strip */
+    .state-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-1);
+      margin-top: var(--space-3);
+    }
+
+    .state-card {
+      background: var(--bg-layer-01);
+      border: 1px solid var(--border-subtle);
+      padding: var(--space-2);
+    }
+
+    /* Embedded Interactive Prototype */
+    .proto-shell {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-layer-01);
+    }
+
+    .proto-bar {
+      padding: 12px var(--space-2);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-1);
+    }
+
+    .proto-frame {
+      width: 100%;
+      height: 900px;
+      border: 0;
+      display: block;
+      background: #161616;
+    }
+
+    /* Hardware Schematic Box */
+    .schematic-card {
+      background: #161616;
+      border: 1px solid var(--border-strong);
+      padding: var(--space-3);
+      margin-top: var(--space-3);
+    }
+
+    .schematic-card svg { width: 100%; height: auto; display: block; }
+
+    .stat-big {
+      font-family: var(--font-mono);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    footer {
+      padding: var(--space-6) 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 960px) {
+      .meta-bar, .grid-2, .grid-3, .grid-4, .state-strip, .swatch-row {
+        grid-template-columns: 1fr;
+      }
+      .meta-cell { border-right: none; border-bottom: 1px solid var(--border-subtle); }
+      .proto-frame { height: 1080px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="nav-wrap">
+      <a href="#top" class="brand">
+        <svg width="32" height="32" viewBox="0 0 112 112" aria-hidden="true">
+          <path d="M 8 34 V 8 H 34 M 78 8 H 104 V 34 M 104 78 V 104 H 78 M 34 104 H 8 V 78" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="square" />
+          <polygon points="56,22 90,56 56,90 22,56" fill="none" stroke="currentColor" stroke-width="6" />
+          <rect x="46" y="46" width="20" height="20" fill="var(--cta-bg)" />
+        </svg>
+        <span class="brand-name">SpectraCal</span>
+        <span class="brand-badge">AR</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Case Study Navigation">
+        <a class="nav-link" href="#research">01 Research</a>
+        <a class="nav-link" href="#ergonomics">02 Ergonomics</a>
+        <a class="nav-link" href="#prototype">03 Prototype</a>
+        <a class="nav-link" href="#ooux">04 OOUX</a>
+        <a class="nav-link" href="#xai">05 XAI</a>
+        <a class="nav-link" href="#strategy">06 Strategy</a>
+        <button type="button" class="btn-secondary" id="themeBtn" aria-pressed="false">LIGHT MODE</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="band">
+      <div class="container">
+        <div class="kicker">SPATIAL LAB DIAGNOSTICS AND CALIBRATION | EIGHT STAGE SYSTEMS CASE STUDY</div>
+        <h1>Anchoring Live Clinical Telemetry and Hands Free Calibration Directly onto Laboratory Analyzers</h1>
+        <p class="lead">SpectraCal AR replaces fragmented PDF service manuals with an IBM Carbon Monochrome spatial HUD built around five hardware objects, gloved ergonomics, counterfactual XAI root cause guidance, and Freeze Frame bench calibration.</p>
+
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="#prototype" class="btn-primary">LAUNCH INTERACTIVE PROTOTYPE</a>
+          <a href="spectracal_ar_prototype.html" target="_blank" rel="noopener" class="btn-secondary">OPEN FULL SCREEN DEMO</a>
+        </div>
+
+        <div class="meta-bar">
+          <div class="meta-cell">
+            <div class="meta-label">Author and Role</div>
+            <div class="meta-val">Alex Chiujdea, UX/UI and Visual Designer</div>
+          </div>
+          <div class="meta-cell">
+            <div class="meta-label">Design System</div>
+            <div class="meta-val">IBM Carbon Monochrome (0px Sharp Grid)</div>
+          </div>
+          <div class="meta-cell">
+            <div class="meta-label">Typography</div>
+            <div class="meta-val">Geist, Inter, and IBM Plex Mono</div>
+          </div>
+          <div class="meta-cell">
+            <div class="meta-label">Compliance Scope</div>
+            <div class="meta-val">WCAG 2.2 AA/AAA, IEC 62366 1, CLIA</div>
+          </div>
+        </div>
+
+        <div class="notice-bar">
+          <strong>PORTFOLIO CODENAME AND EVIDENCE NOTE:</strong> SpectraCal is an active registered trademark of Portrait Displays, Inc. Retained here strictly as an educational portfolio concept codename (commercial alternatives: OptiTrace AR or MetroLens AR). All clinical benchmarks cited below distinguish published domain research from prototype validation targets.
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 1: UX RESEARCH -->
+    <section class="band" id="research">
+      <div class="container">
+        <div class="kicker">STAGE 1: UX RESEARCH SYNTHESIS</div>
+        <h2>Technician Persona and Current State Split Attention Pain Map</h2>
+        <p class="lead">Field diagnostics on blood chemistry and immunoassay analyzers fail when technicians wearing wet nitrile gloves must toggle attention between open fluidic bays and 400 page linear PDF chapters.</p>
+
+        <div class="grid-2" style="margin-bottom:24px;">
+          <article class="card t-accent">
+            <span class="tag-chip">PRIMARY PERSONA</span>
+            <h3>Clinical Lab Technician and In House BMET</h3>
+            <p style="color:var(--text-secondary);">Maintains automated chemistry and immunoassay analyzers under acute emergency room turnaround pressure. Wears nitrile gloves continuously, wipes exteriors with 10 percent bleach or 70 percent IPA, listens to pump startup acoustics, and suffers wrist torque when holding heavy tablets one handed.</p>
+            <p class="mono" style="font-size:12px; margin:0;">CORE GOAL: Confirm healthy bays first, verify live pressure and thermal deltas in place, and set the tablet down to calibrate with both hands.</p>
+          </article>
+          <article class="card t-crit">
+            <span class="tag-chip">CURRENT STATE PAIN AUDIT</span>
+            <h3>43 Gaze Shifts Across a Single Multi Fault Repair</h3>
+            <p style="color:var(--text-secondary);">Tracing an illustrative manual repair (alarm triage, PDF chapter search, fluidics inspection, optical discrimination, rear panel check, and CMMS logging) exposed roughly 44 minutes of total delay driven by chapter cross referencing, glove removal, and sequential checks on healthy subsystems.</p>
+            <p class="mono" style="font-size:12px; margin:0;">PEAK FRICTION: 11 eye shifts inside cramped fluidics bays under 1,000 lux overhead glare.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2 & 3: ERGONOMICS, CONTRAST & NON LINEAR FLOW -->
+    <section class="band" id="ergonomics">
+      <div class="container">
+        <div class="kicker">STAGE 2 AND STAGE 3: ERGONOMIC GUARDRAILS AND SPATIAL ARCHITECTURE</div>
+        <h2>Gloved Tablet Reach, Carbon Monochrome Scrims, and Non Linear Triage</h2>
+        <p class="lead">Because brushed stainless steel and white polycarbonate enclosures wash out translucent overlays, every spatial card composites over opaque Carbon monochrome scrims while keeping the central 10 degree visual cone clear.</p>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="tag-chip">GLOVED TOUCH SPEC</span>
+            <h3>48x48px Floor with 8px Gaps</h3>
+            <p style="color:var(--text-secondary);">All spatial pins and steppers enforce a minimum 48x48px hit box scaling to 64px corner controls (`Object Drawer` and `Freeze Frame`) along bilateral 10 inch tablet thumb rails.</p>
+          </article>
+          <article class="card">
+            <span class="tag-chip">NON LINEAR RECOVERY</span>
+            <h3>Direct Jump Over Linear Wizards</h3>
+            <p style="color:var(--text-secondary);">Technicians scan the bezel fiducial and tap any flagged submodule (`BAY 01` through `BAY 04`) in any sequence, pruning nominal modules immediately without clicking through healthy assemblies.</p>
+          </article>
+          <article class="card">
+            <span class="tag-chip">GRACEFUL DEGRADATION</span>
+            <h3>Freeze Frame and Tracking Fallback</h3>
+            <p style="color:var(--text-secondary);">Locking Freeze Frame fixes pins in 2D so operators set the tablet down. If glare or occlusion drops optical tracking, world pins suspend immediately and the cached Object Drawer opens.</p>
+          </article>
+        </div>
+
+        <div class="swatch-row" aria-label="IBM Carbon Monochrome Design Tokens">
+          <div class="swatch">
+            <div class="swatch-color" style="background:#161616;"></div>
+            <div class="swatch-info"><strong>Gray 100</strong><span>#161616 | 92% Scrim</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#262626;"></div>
+            <div class="swatch-info"><strong>Gray 90</strong><span>#262626 | Layer 01</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#3DDBD9;"></div>
+            <div class="swatch-info"><strong>Neutral Cyan</strong><span>#3DDBD9 | Dark CTA</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#7833F0;"></div>
+            <div class="swatch-info"><strong>Electric Purple</strong><span>#7833F0 | Light CTA</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#FA4D56;"></div>
+            <div class="swatch-info"><strong>Critical (!)</strong><span>#FA4D56 / #DA1E28</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#42BE65;"></div>
+            <div class="swatch-info"><strong>Verified (OK)</strong><span>#42BE65 / #198038</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: LIVE INTERACTIVE PROTOTYPE -->
+    <section class="band" id="prototype">
+      <div class="container">
+        <div class="kicker">STAGE 4: INTERACTIVE HTML, CSS, AND JAVASCRIPT PROTOTYPE</div>
+        <h2>Test Live Telemetry Sliders, Freeze Frame, Tracking Loss, and Optional Browser Camera</h2>
+        <p class="lead">Select any hardware pin on the open chassis CAD schematic (or toggle Live Camera on HTTPS / localhost), adjust live pressure, thermal load, and calibration drift sliders, watch thresholds auto verify, and export a structured JSON calibration log.</p>
+
+        <div class="proto-shell">
+          <div class="proto-bar">
+            <span class="mono" style="font-size:12px; color:var(--text-secondary);">EMBEDDED SANDBOX: spectracal_ar_prototype.html | ZERO EXTERNAL FRAMEWORKS</span>
+            <a href="spectracal_ar_prototype.html" target="_blank" rel="noopener" class="btn-secondary" style="min-height:40px; padding:0 12px;">OPEN STANDALONE &rarr;</a>
+          </div>
+          <iframe class="proto-frame" src="spectracal_ar_prototype.html" allow="camera" title="SpectraCal AR Interactive Diagnostics Prototype"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 5: OOUX ARCHITECTURE -->
+    <section class="band" id="ooux">
+      <div class="container">
+        <div class="kicker">STAGE 5: OBJECT ORIENTED UX (OOUX) SYSTEM ARCHITECTURE</div>
+        <h2>Five Unified Hardware Objects and Automatic Threshold State Transitions</h2>
+        <p class="lead">Defining core hardware nouns before drawing task screens eliminates shapeshifter cards and binds every spatial pin, inspection readout, and calibration trigger directly to physical assemblies.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Object</th>
+                <th>Core Attributes</th>
+                <th>Relationships</th>
+                <th>Primary Actions (CTAs)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Analyzer Unit</strong></td>
+                <td>Model ID, serial number, operating state, ambient temp (°C), active fault count</td>
+                <td>Contains multiple Submodule Bays; logs Diagnostic Faults</td>
+                <td>Anchor Spatial Mesh, Toggle Service Mode, Export Calibration Log</td>
+              </tr>
+              <tr>
+                <td><strong>Submodule Bay</strong></td>
+                <td>Bay name (Fluidics Manifold, Optical Reader, Reagent Rotor, Centrifuge Drive), latch state, pressure (bar), thermal load (°C), drift (%)</td>
+                <td>Belongs to Analyzer Unit; houses Consumable Cartridges and Calibration Targets</td>
+                <td>Unlock Service Latch, Prime Fluid Line, Isolate Module</td>
+              </tr>
+              <tr>
+                <td><strong>Consumable Cartridge</strong></td>
+                <td>Reagent name, lot number, expiration countdown, remaining volume (mL)</td>
+                <td>Installed inside Submodule Bay; triggers low stock or expiry alerts</td>
+                <td>Scan and Verify Lot, Prime Reagent Line, Eject Cartridge</td>
+              </tr>
+              <tr>
+                <td><strong>Calibration Target</strong></td>
+                <td>Sensor ID, physical offset coordinates, live reading, acceptable tolerance band</td>
+                <td>Anchored to Submodule Bay; resolves Diagnostic Faults</td>
+                <td>Zero Optical Sensor, Capture Baseline, Confirm Alignment</td>
+              </tr>
+              <tr>
+                <td><strong>Diagnostic Fault</strong></td>
+                <td>Error code, severity tier, root cause confidence (%), sensor evidence, affected downstream bays</td>
+                <td>Linked to Submodule Bay and Calibration Target</td>
+                <td>Inspect XAI Evidence, Launch Non Linear Recovery, Override and Log</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="state-strip" role="region" aria-label="Object State Transition Map">
+          <div class="state-card t-crit">
+            <span class="mono" style="font-size:11px; color:var(--alert-critical);">01 CRITICAL FAULT (!)</span>
+            <h4>Out of Safety Bound</h4>
+            <p style="margin:0; font-size:13px; color:var(--text-secondary);">Pins bay in slot 1 of Zone 3 dock and triggers XAI sensor correlation.</p>
+          </div>
+          <div class="state-card t-warn">
+            <span class="mono" style="font-size:11px;">02 DRIFT WARNING (~)</span>
+            <h4>Approaching Tolerance</h4>
+            <p style="margin:0; font-size:13px; color:var(--text-secondary);">Surfaces exact tolerance delta and recommended physical calibration step.</p>
+          </div>
+          <div class="state-card t-accent">
+            <span class="mono" style="font-size:11px;">03 STABILIZING</span>
+            <h4>Threshold Hold Check</h4>
+            <p style="margin:0; font-size:13px; color:var(--text-secondary);">Confirms live stream holds steady inside OEM spec without oscillating.</p>
+          </div>
+          <div class="state-card t-ok">
+            <span class="mono" style="font-size:11px; color:var(--alert-verified);">04 VERIFIED (OK)</span>
+            <h4>Automatic Clear</h4>
+            <p style="margin:0; font-size:13px; color:var(--text-secondary);">Transitions to Verified green automatically with zero gloved screen taps.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 6: AI DESIGN -->
+    <section class="band" id="xai">
+      <div class="container">
+        <div class="kicker">STAGE 6: EXPLAINABLE AI AND HUMAN OVERSIGHT</div>
+        <h2>Counterfactual Fault Evidence Paired with Strict Human Actuation Boundaries</h2>
+        <p class="lead">AI accelerates multivariate correlation across pressure, heat, and drift channels while leaving every physical latch unlock, calibration adjustment, and clinical release strictly in human hands.</p>
+
+        <div class="grid-2">
+          <article class="card" style="border:2px dotted var(--border-strong); border-left:4px solid var(--cta-bg);">
+            <span class="tag-chip">COUNTERFACTUAL XAI FAULT CARD</span>
+            <h3>Fluidics Manifold (ERR 2015 | 91% Confidence)</h3>
+            <p style="color:var(--text-secondary);">"Manifold pressure dropped 0.38 bar below baseline while pump housing temperature rose 3.6 °C above nominal threshold."</p>
+            <p style="margin:0; font-size:14px;"><strong>Physical Action Required:</strong> Lock Freeze Frame, release the intake latch, clear the mesh filter, and prime fluid line to restore 0.50 to 0.65 bar. Technicians can log an alternate root cause at any time via <strong>Override and Log</strong>.</p>
+          </article>
+
+          <article class="card">
+            <span class="tag-chip">AI DELEGATION MATRIX</span>
+            <h3>Automated Perception vs. Human Only Control</h3>
+            <ul style="margin:8px 0 0; padding-left:18px; color:var(--text-secondary); display:flex; flex-direction:column; gap:8px;">
+              <li><strong style="color:var(--text-primary);">AI Automated:</strong> Multivariate anomaly detection, spatial pin highlighting, Zone 3 priority sorting, and calibration log drafting.</li>
+              <li><strong style="color:var(--text-primary);">Human Confirmed:</strong> Fluid line priming, sensor zeroing, and counterfactual cause overrides.</li>
+              <li><strong style="color:var(--text-primary);">Strictly Human Only:</strong> Service latch unlocking, physical hardware swaps, safety overrides, and final clinical QC sign off.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 7 & 8: STRATEGY, HARDWARE SCHEMATICS & OUTCOMES -->
+    <section class="band" id="strategy">
+      <div class="container">
+        <div class="kicker">STAGE 7 AND STAGE 8: POSITIONING, HARDWARE SCHEMATICS, AND LAUNCH ASSETS</div>
+        <h2>Competitive Positioning, Stakeholder Value, and Calibrated Validation Metrics</h2>
+
+        <div class="table-wrap" style="margin-bottom:24px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>PDF Service Manuals</th>
+                <th>Basic AR Viewers</th>
+                <th>SpectraCal AR (Spatial OOUX)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Repair Speed</strong></td>
+                <td>Slow chapter search across 400 page manuals</td>
+                <td>Rigid linear floating checklists</td>
+                <td>Non linear bay jumping with live coupled sensor evidence</td>
+              </tr>
+              <tr>
+                <td><strong>Error Prevention</strong></td>
+                <td>Passive text prone to misdiagnosis</td>
+                <td>Unbound arrows with no live telemetry</td>
+                <td>Live OEM tolerance envelopes, XAI evidence, and auto verification</td>
+              </tr>
+              <tr>
+                <td><strong>Gloved Usability</strong></td>
+                <td>Requires removing gloves or touching keyboards</td>
+                <td>Small targets and one handed tablet fatigue</td>
+                <td>48x48px minimum hit floors, steppers, and hands free Freeze Frame</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:32px;">
+          <article class="card t-ok">
+            <span class="tag-chip">LAB DIRECTORS</span>
+            <h3>Uptime and Audit Readiness</h3>
+            <p style="margin:0; color:var(--text-secondary);">Protects STAT turnaround times and produces timestamped JSON calibration trails aligned to CLIA and ISO 15189 accreditation.</p>
+          </article>
+          <article class="card t-accent">
+            <span class="tag-chip">SERVICE ENGINEERS</span>
+            <h3>Speed and Gloved Clarity</h3>
+            <p style="margin:0; color:var(--text-secondary);">Surfaces exact tolerance deltas on physical bays and locks overlays in Freeze Frame so both gloved hands stay on the tools.</p>
+          </article>
+          <article class="card">
+            <span class="tag-chip">DESIGN HIRING MANAGERS</span>
+            <h3>Systems Architectural Depth</h3>
+            <p style="margin:0; color:var(--text-secondary);">Demonstrates end to end execution from OOUX contracts and optical contrast math through a zero dependency coded prototype.</p>
+          </article>
+        </div>
+
+        <div class="grid-4">
+          <div class="card t-accent">
+            <span class="tag-chip">PEER REVIEWED CLINICAL AR</span>
+            <div class="stat-big">78.6%</div>
+            <p style="margin:0; font-size:13px; color:var(--text-secondary);">Target gaze shift reduction benchmark (PMC12708687); primary pilot eye tracking metric.</p>
+          </div>
+          <div class="card t-accent">
+            <span class="tag-chip">PEER REVIEWED INDUSTRIAL AR</span>
+            <div class="stat-big">14.9%</div>
+            <p style="margin:0; font-size:13px; color:var(--text-secondary);">Faster complex maintenance benchmark (MDPI 2024); timed fault isolation target.</p>
+          </div>
+          <div class="card t-ok">
+            <span class="tag-chip">VALIDATED DARK CTA</span>
+            <div class="stat-big">11.1:1</div>
+            <p style="margin:0; font-size:13px; color:var(--text-secondary);">Neutral Cyan (#3DDBD9) with #161616 ink clearing WCAG 2.2 AAA under clinical glare.</p>
+          </div>
+          <div class="card t-warn">
+            <span class="tag-chip">LINKEDIN LAUNCH PACK</span>
+            <div class="stat-big">5 Slides</div>
+            <p style="margin:0; font-size:13px; color:var(--text-secondary);">Portrait 1080x1350 carousel covering Split Attention, Glare Math, 5 Object OOUX, XAI, and Prototype Demo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+      <div><strong>Alex Chiujdea</strong> | UX/UI and Visual Designer | <a href="https://alexandruchiujdea.eu">alexandruchiujdea.eu</a></div>
+      <div class="mono" style="font-size:12px;">IBM CARBON MONOCHROME | GEIST + INTER + IBM PLEX MONO | WCAG 2.2</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("themeBtn");
+      btn.addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        btn.setAttribute("aria-pressed", String(next === "light"));
+        btn.textContent = next === "dark" ? "LIGHT MODE" : "DARK MODE";
+      });
+    })();
+  </script>
+</body>
+</html>

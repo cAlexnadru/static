@@ -1,0 +1,2412 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SpectraCal AR: Spatial Lab Diagnostics and Calibration Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       SpectraCal AR: IBM Carbon Monochrome Design System
+       8px mini unit grid | 2px micro increments | 24px section padding | 0px radius
+       Geist headers | Inter body | IBM Plex Mono tabular telemetry
+       ========================================================================= */
+    :root {
+      --space-micro: 2px;
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --space-4: 32px;
+      --space-6: 48px;
+      --space-7: 56px;
+      --space-8: 64px;
+
+      --radius: 0px;
+
+      --font-display: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      /* Dark Mode Surfaces (Default) */
+      --bg-canvas: #161616;
+      --bg-layer-01: #262626;
+      --bg-layer-02: #393939;
+      --bg-layer-hover: #474747;
+      --bg-scrim: rgba(22, 22, 22, 0.92);
+
+      --border-subtle: #393939;
+      --border-strong: #525252;
+      --border-interactive: #8D8D8D;
+
+      --text-primary: #F4F4F4;
+      --text-secondary: #C6C6C6;
+
+      /* Dark Mode Primary Accent: Neutral Cyan (#3DDBD9 / #08BDBA / #161616 ink) */
+      --cta-bg: #3DDBD9;
+      --cta-hover: #08BDBA;
+      --cta-ink: #161616;
+
+      --btn-sec-bg: #393939;
+      --btn-sec-hover: #4C4C4C;
+      --btn-sec-ink: #F4F4F4;
+
+      /* Semantic Alert Tokens (Strictly Functional, Dual Encoded) */
+      --alert-critical: #FA4D56;
+      --alert-critical-bg: rgba(250, 77, 86, 0.16);
+      --alert-warning: #F1C21B;
+      --alert-warning-text: #F1C21B;
+      --alert-warning-ink: #161616;
+      --alert-warning-bg: rgba(241, 194, 27, 0.16);
+      --alert-verified: #42BE65;
+      --alert-verified-bg: rgba(66, 190, 101, 0.16);
+
+      --focus-ring: #3DDBD9;
+      --hatch: repeating-linear-gradient(
+        -45deg,
+        #262626,
+        #262626 8px,
+        #393939 8px,
+        #393939 16px
+      );
+    }
+
+    [data-theme="light"] {
+      --bg-canvas: #F4F4F4;
+      --bg-layer-01: #FFFFFF;
+      --bg-layer-02: #E0E0E0;
+      --bg-layer-hover: #D1D1D1;
+      --bg-scrim: rgba(255, 255, 255, 0.94);
+
+      --border-subtle: #E0E0E0;
+      --border-strong: #C6C6C6;
+      --border-interactive: #6F6F6F;
+
+      --text-primary: #161616;
+      --text-secondary: #393939;
+
+      /* Light Mode Primary Accent: Electric Purple (#7833F0 / #6222D4 / #FFFFFF ink) */
+      --cta-bg: #7833F0;
+      --cta-hover: #6222D4;
+      --cta-ink: #FFFFFF;
+
+      --btn-sec-bg: #E0E0E0;
+      --btn-sec-hover: #C6C6C6;
+      --btn-sec-ink: #161616;
+
+      --alert-critical: #DA1E28;
+      --alert-critical-bg: rgba(218, 30, 40, 0.10);
+      --alert-warning: #B28600;
+      --alert-warning-text: #7A5C00;
+      --alert-warning-ink: #161616;
+      --alert-warning-bg: rgba(241, 194, 27, 0.24);
+      --alert-verified: #198038;
+      --alert-verified-bg: rgba(25, 128, 56, 0.12);
+
+      --focus-ring: #7833F0;
+      --hatch: repeating-linear-gradient(
+        -45deg,
+        #FFFFFF,
+        #FFFFFF 8px,
+        #E0E0E0 8px,
+        #E0E0E0 16px
+      );
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: var(--radius);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .display {
+      font-family: var(--font-display);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums slashed-zero;
+      font-feature-settings: "tnum" 1, "zero" 1;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--text-primary);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 4px var(--focus-ring);
+    }
+
+    /* =========================================================================
+       TOP SCENARIO & MODE SIMULATOR BAR
+       ========================================================================= */
+    .shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .sim-strip {
+      background: var(--bg-canvas);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: var(--space-1) var(--space-3);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-pill {
+      padding: 2px 6px;
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-1);
+    }
+
+    .sim-group-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+
+    .ctrl-btn {
+      min-height: 48px;
+      min-width: 48px;
+      padding: 0 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-layer-01);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 120ms ease, border-color 120ms ease;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--bg-layer-02);
+      border-color: var(--border-interactive);
+    }
+
+    .ctrl-btn[aria-pressed="true"] {
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+      border-color: var(--cta-bg);
+    }
+
+    .ctrl-btn.is-danger[aria-pressed="true"] {
+      background: var(--alert-critical);
+      color: #FFFFFF;
+      border-color: var(--alert-critical);
+    }
+
+    /* =========================================================================
+       THREE ZONE SPATIAL AR VIEWPORT
+       ========================================================================= */
+    .ar-viewport {
+      position: relative;
+      flex: 1;
+      min-height: 740px;
+      display: grid;
+      grid-template-rows: 56px 1fr 80px;
+      grid-template-columns: 72px 1fr 400px;
+      grid-template-areas:
+        "topbar topbar topbar"
+        "rail stage inspector"
+        "dock dock dock";
+      overflow: hidden;
+      background: #1B2028;
+    }
+
+    /* Backdrop Layer: Open Chassis CAD Vector Schematic + Optional Live Camera */
+    .media-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: linear-gradient(135deg, #CFD6DF 0%, #E4E9F0 35%, #BCC5D0 65%, #D9E0E8 100%);
+    }
+
+    [data-theme="dark"] .media-layer.mode-cad {
+      background: radial-gradient(circle at 38% 48%, #242A33 0%, #161A20 60%, #0E1115 100%);
+    }
+
+    .camera-rig {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+      transition: transform 180ms ease;
+      animation: subtleSway 10s ease-in-out infinite;
+    }
+
+    .ar-viewport.is-frozen .camera-rig {
+      animation: none;
+    }
+
+    @keyframes subtleSway {
+      0%, 100% { transform: translate(0px, 0px); }
+      25% { transform: translate(2px, -2px); }
+      50% { transform: translate(-2px, 2px); }
+      75% { transform: translate(2px, 1px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .camera-rig { animation: none !important; }
+      .pulse-crit, .pulse-warn { animation: none !important; }
+    }
+
+    #cameraVideo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    #cameraVideo.is-live {
+      display: block;
+    }
+
+    #freezeCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+      z-index: 2;
+    }
+
+    .ar-viewport.is-frozen.has-camera-snap #freezeCanvas {
+      display: block;
+    }
+
+    .cad-schematic {
+      width: 88%;
+      max-width: 820px;
+      height: auto;
+      margin-right: 260px;
+      pointer-events: none;
+    }
+
+    .cad-schematic.is-hidden {
+      display: none;
+    }
+
+    /* Orthogonal SVG Tether Layer */
+    .tether-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .ar-viewport.is-tracking-lost .tether-layer,
+    .ar-viewport.is-tracking-lost .ar-pin {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Central 10 Degree Clear Sightline Guide */
+    .sightline-guide {
+      position: absolute;
+      left: 36%;
+      top: 50%;
+      width: 168px;
+      height: 168px;
+      transform: translate(-50%, -50%);
+      border: 1px dashed rgba(244, 244, 244, 0.35);
+      box-shadow: inset 0 0 0 1px rgba(22, 22, 22, 0.45);
+      pointer-events: none;
+      z-index: 3;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 6px;
+    }
+
+    .sightline-guide span {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 6px;
+      background: var(--bg-scrim);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* =========================================================================
+       TOP TELEMETRY BAR
+       ========================================================================= */
+    .hud-topbar {
+      grid-area: topbar;
+      z-index: 12;
+      background: var(--bg-scrim);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 0 var(--space-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      overflow-x: auto;
+    }
+
+    .hud-topbar.mode-frozen {
+      background: var(--hatch);
+      border-bottom: 2px solid var(--cta-bg);
+    }
+
+    .hud-topbar.mode-lost {
+      background: var(--hatch);
+      border-bottom: 2px solid var(--alert-critical);
+    }
+
+    .top-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+      flex-shrink: 0;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      background: var(--bg-layer-01);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .status-chip.is-critical {
+      border-color: var(--alert-critical);
+      background: var(--alert-critical-bg);
+      color: var(--alert-critical);
+    }
+
+    .status-chip.is-verified {
+      border-color: var(--alert-verified);
+      background: var(--alert-verified-bg);
+      color: var(--alert-verified);
+    }
+
+    .status-chip.is-accent {
+      border-color: var(--cta-bg);
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--alert-verified);
+      display: inline-block;
+    }
+
+    /* =========================================================================
+       LEFT VERTICAL RAIL (Gloved 56x56px Targets, 8px Gaps)
+       ========================================================================= */
+    .left-rail {
+      grid-area: rail;
+      z-index: 11;
+      background: var(--bg-scrim);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-right: 1px solid var(--border-strong);
+      padding: var(--space-2) var(--space-1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-1);
+    }
+
+    .rail-btn {
+      width: 56px;
+      height: 56px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-layer-01);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .rail-btn:hover {
+      background: var(--bg-layer-02);
+      border-color: var(--border-interactive);
+    }
+
+    .rail-btn[aria-pressed="true"] {
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+      border-color: var(--cta-bg);
+    }
+
+    .rail-sep {
+      width: 40px;
+      height: 1px;
+      background: var(--border-subtle);
+      margin: 4px 0;
+    }
+
+    .zoom-group {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .ar-viewport.is-frozen .zoom-group {
+      display: flex;
+    }
+
+    /* =========================================================================
+       ZONE 1: WORLD ANCHORED HARDWARE PINS (Minimum 48x48px, 8px Clearance)
+       ========================================================================= */
+    .spatial-stage {
+      grid-area: stage;
+      position: relative;
+      z-index: 6;
+      touch-action: none;
+    }
+
+    .ar-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      min-width: 172px;
+      min-height: 52px;
+      padding: 8px 12px;
+      background: var(--bg-scrim);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 2px solid var(--border-interactive);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 0 0 2px #161616, 0 8px 20px rgba(0, 0, 0, 0.4);
+      z-index: 7;
+    }
+
+    .ar-viewport.is-dragging-pins .ar-pin {
+      cursor: grab;
+      border-style: dashed;
+    }
+
+    .ar-pin.is-selected {
+      border-color: var(--cta-bg);
+      box-shadow: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--cta-bg), 0 12px 24px rgba(0, 0, 0, 0.5);
+      z-index: 9;
+    }
+
+    .ar-pin.state-critical { border-color: var(--alert-critical); }
+    .ar-pin.state-warning { border-color: var(--alert-warning); }
+    .ar-pin.state-stabilizing { border-color: var(--cta-bg); }
+    .ar-pin.state-verified { border-color: var(--alert-verified); }
+
+    .glyph-badge {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .glyph-critical {
+      background: var(--alert-critical);
+      color: #FFFFFF;
+      clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+    }
+
+    .glyph-warning {
+      background: #F1C21B;
+      color: #161616;
+      clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+      padding-top: 6px;
+    }
+
+    .glyph-stabilizing {
+      border: 2px solid var(--cta-bg);
+      color: var(--cta-bg);
+    }
+
+    .glyph-verified {
+      background: var(--alert-verified);
+      color: #161616;
+    }
+
+    [data-theme="light"] .glyph-verified {
+      color: #FFFFFF;
+    }
+
+    .pulse-crit { animation: flashCrit 0.6s steps(2, start) infinite; }
+    .pulse-warn { animation: flashWarn 1.5s steps(2, start) infinite; }
+
+    @keyframes flashCrit {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    @keyframes flashWarn {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .pin-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pin-bay {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .pin-val {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .ar-pin.state-critical .pin-val { color: var(--alert-critical); }
+    .ar-pin.state-verified .pin-val { color: var(--alert-verified); }
+
+    /* Stage Floating Notices */
+    .stage-notice {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      max-width: 360px;
+      background: var(--bg-scrim);
+      border: 1px solid var(--cta-bg);
+      border-left: 4px solid var(--cta-bg);
+      padding: 12px 16px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 10;
+    }
+
+    .ar-viewport.is-frozen .bench-notice { display: flex; }
+    .ar-viewport.is-dragging-pins .drag-notice { display: flex; top: 16px; bottom: auto; }
+
+    .cam-error-banner {
+      position: absolute;
+      left: 16px;
+      top: 16px;
+      max-width: 420px;
+      background: var(--bg-layer-01);
+      border: 2px solid var(--alert-critical);
+      padding: 12px 16px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 16;
+    }
+
+    .cam-error-banner.is-visible { display: flex; }
+
+    /* Tracking Lost Recovery Card */
+    .tracking-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 380px;
+      max-width: 92%;
+      background: var(--bg-layer-01);
+      border: 2px solid var(--alert-critical);
+      padding: var(--space-3);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-2);
+      z-index: 18;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
+    }
+
+    .ar-viewport.is-tracking-lost .tracking-card { display: flex; }
+
+    /* =========================================================================
+       ZONE 2: CONTEXTUAL INSPECTION CARD (Right Docked 400px, 24px Padding)
+       ========================================================================= */
+    .inspector {
+      grid-area: inspector;
+      z-index: 10;
+      background: var(--bg-scrim);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-left: 1px solid var(--border-strong);
+      padding: var(--space-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      overflow-y: auto;
+    }
+
+    .insp-head {
+      padding-bottom: var(--space-2);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .insp-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .insp-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-1);
+    }
+
+    .insp-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .state-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    .state-tag.state-critical { background: var(--alert-critical); color: #FFFFFF; }
+    .state-tag.state-warning { background: #F1C21B; color: #161616; }
+    .state-tag.state-stabilizing { background: var(--cta-bg); color: var(--cta-ink); }
+    .state-tag.state-verified { background: var(--alert-verified); color: #161616; }
+    [data-theme="light"] .state-tag.state-verified { color: #FFFFFF; }
+
+    /* Live Telemetry Panel */
+    .panel-box {
+      background: var(--bg-layer-01);
+      border: 1px solid var(--border-subtle);
+      padding: var(--space-2);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .metric-cell {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .metric-val.is-crit { color: var(--alert-critical); }
+    .metric-val.is-warn { color: var(--alert-warning-text); }
+    .metric-val.is-ok { color: var(--alert-verified); }
+
+    /* Tolerance Bar */
+    .tol-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tol-track {
+      position: relative;
+      height: 10px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+    }
+
+    .tol-safe {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: var(--alert-verified-bg);
+      border-left: 2px solid var(--alert-verified);
+      border-right: 2px solid var(--alert-verified);
+    }
+
+    .tol-needle {
+      position: absolute;
+      top: -2px;
+      bottom: -2px;
+      width: 4px;
+      background: var(--text-primary);
+      transform: translateX(-50%);
+    }
+
+    /* Stabilization Debounce Progress */
+    .stab-box {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--cta-bg);
+    }
+
+    .stab-box.is-active { display: flex; }
+
+    .stab-track {
+      height: 6px;
+      background: var(--border-subtle);
+    }
+
+    .stab-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--alert-verified);
+      transition: width 120ms linear;
+    }
+
+    /* Live Calibration Sliders + 48x48px Gloved Steppers */
+    .slider-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .slider-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: 48px 1fr 48px;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-btn {
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--border-strong);
+      background: var(--btn-sec-bg);
+      color: var(--btn-sec-ink);
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .step-btn:hover { background: var(--btn-sec-hover); }
+
+    .range-input {
+      width: 100%;
+      height: 28px;
+      accent-color: var(--cta-bg);
+      cursor: pointer;
+    }
+
+    /* Counterfactual XAI Card */
+    .xai-panel {
+      background: var(--bg-layer-01);
+      border: 2px dotted var(--border-interactive);
+      border-left: 4px solid var(--cta-bg);
+      padding: var(--space-2);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .xai-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .xai-conf {
+      padding: 2px 6px;
+      background: var(--bg-layer-02);
+      border: 1px solid var(--border-strong);
+      font-size: 11px;
+    }
+
+    .xai-text {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .xai-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding-top: 6px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .override-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .override-drawer.is-open { display: flex; }
+
+    .mono-select {
+      min-height: 48px;
+      padding: 8px;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-body);
+      font-size: 13px;
+    }
+
+    /* Buttons inside Inspector */
+    .btn-primary {
+      width: 100%;
+      min-height: 56px;
+      padding: 12px 16px;
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+      border: 1px solid var(--cta-bg);
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover { background: var(--cta-hover); border-color: var(--cta-hover); }
+
+    .btn-secondary {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      background: var(--btn-sec-bg);
+      color: var(--btn-sec-ink);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-secondary:hover { background: var(--btn-sec-hover); }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* =========================================================================
+       ZONE 3: SCREEN ANCHORED UTILITY DOCK (80px High, 64px Corner Targets)
+       ========================================================================= */
+    .utility-dock {
+      grid-area: dock;
+      z-index: 14;
+      background: var(--bg-scrim);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-strong);
+      padding: 8px var(--space-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .dock-btn {
+      height: 64px;
+      min-width: 148px;
+      padding: 0 16px;
+      border: 1px solid var(--border-interactive);
+      background: var(--bg-layer-01);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .dock-btn:hover { background: var(--bg-layer-02); }
+
+    .dock-btn.freeze-cta {
+      min-width: 172px;
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+      border-color: var(--cta-bg);
+    }
+
+    .dock-btn.freeze-cta:hover { background: var(--cta-hover); }
+
+    .dock-btn.freeze-cta[aria-pressed="true"] {
+      background: #F1C21B;
+      color: #161616;
+      border-color: #F1C21B;
+    }
+
+    .dock-center {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0;
+    }
+
+    .jump-pill {
+      min-height: 48px;
+      padding: 0 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-layer-01);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .jump-pill.state-critical { border-left: 4px solid var(--alert-critical); }
+    .jump-pill.state-warning { border-left: 4px solid var(--alert-warning); }
+    .jump-pill.state-stabilizing { border-left: 4px solid var(--cta-bg); }
+    .jump-pill.state-verified { border-left: 4px solid var(--alert-verified); }
+    .jump-pill.is-active {
+      outline: 2px solid var(--cta-bg);
+      outline-offset: -2px;
+      background: var(--bg-layer-02);
+    }
+
+    /* =========================================================================
+       GRACEFUL DEGRADATION FALLBACK OBJECT DRAWER (5 OOUX OBJECTS)
+       ========================================================================= */
+    .object-drawer {
+      position: absolute;
+      left: 72px;
+      right: 400px;
+      bottom: 80px;
+      max-height: 400px;
+      background: var(--bg-layer-01);
+      border-top: 2px solid var(--cta-bg);
+      border-right: 1px solid var(--border-strong);
+      padding: var(--space-3);
+      z-index: 17;
+      display: none;
+      flex-direction: column;
+      gap: var(--space-2);
+      overflow-y: auto;
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .object-drawer.is-open { display: flex; }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-2);
+    }
+
+    .obj-tile {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      padding: 12px;
+      text-align: left;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .obj-tile.clickable { cursor: pointer; }
+    .obj-tile.clickable:hover { border-color: var(--cta-bg); }
+
+    .log-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .log-list li {
+      padding: 8px 10px;
+      background: var(--bg-canvas);
+      border-left: 3px solid var(--cta-bg);
+    }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS (1024px Tablet & 640px Mobile)
+       ========================================================================= */
+    @media (max-width: 1080px) {
+      .ar-viewport {
+        grid-template-rows: 56px 460px auto auto;
+        grid-template-columns: 72px 1fr;
+        grid-template-areas:
+          "topbar topbar"
+          "rail stage"
+          "inspector inspector"
+          "dock dock";
+      }
+      .cad-schematic { margin-right: 0; width: 95%; }
+      .inspector { border-left: none; border-top: 1px solid var(--border-strong); }
+      .object-drawer { left: 0; right: 0; bottom: 80px; }
+    }
+
+    @media (max-width: 640px) {
+      .ar-viewport {
+        grid-template-columns: 60px 1fr;
+      }
+      .rail-btn { width: 48px; height: 48px; font-size: 9px; }
+      .utility-dock {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .dock-center {
+        order: -1;
+        width: 100%;
+      }
+      .dock-btn {
+        flex: 1 1 46%;
+        min-width: 0;
+        height: 56px;
+      }
+      .drawer-grid, .metric-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- Top Scenario Presets, Camera Mode & System Strip -->
+    <section class="sim-strip" aria-label="Prototype Scenario and Mode Controls">
+      <div class="brand-block">
+        <svg width="28" height="28" viewBox="0 0 112 112" aria-hidden="true">
+          <path d="M 8 34 V 8 H 34 M 78 8 H 104 V 34 M 104 78 V 104 H 78 M 34 104 H 8 V 78" fill="none" stroke="var(--text-primary)" stroke-width="8" stroke-linecap="square" />
+          <polygon points="56,22 90,56 56,90 22,56" fill="none" stroke="var(--text-primary)" stroke-width="6" />
+          <rect x="46" y="46" width="20" height="20" fill="var(--cta-bg)" />
+        </svg>
+        <span class="brand-title">SpectraCal</span>
+        <span class="brand-pill">AR</span>
+      </div>
+
+      <div class="sim-controls" role="group" aria-label="Fault Scenario Presets">
+        <span class="sim-group-label">Presets:</span>
+        <button type="button" class="ctrl-btn" data-preset="intake" aria-pressed="true">Intake Occlusion</button>
+        <button type="button" class="ctrl-btn" data-preset="optical" aria-pressed="false">Optical Drift</button>
+        <button type="button" class="ctrl-btn" data-preset="thermal" aria-pressed="false">Rotor Heat</button>
+        <button type="button" class="ctrl-btn" data-preset="nominal" aria-pressed="false">All Nominal</button>
+      </div>
+
+      <div class="sim-controls" role="group" aria-label="Camera, Tracking, and Theme">
+        <button type="button" class="ctrl-btn" id="btnToggleCamera" aria-pressed="false">LIVE CAMERA</button>
+        <button type="button" class="ctrl-btn is-danger" id="btnTrackingLost" aria-pressed="false">TRACKING LOST</button>
+        <button type="button" class="ctrl-btn" id="btnThemeSwitch" aria-pressed="false">LIGHT MODE</button>
+      </div>
+    </section>
+
+    <!-- Main Three Zone Spatial AR Viewport -->
+    <main class="ar-viewport" id="arViewport" aria-label="SpectraCal AR Spatial Diagnostics Viewport">
+      <!-- Backdrop Layer: Open Chassis CAD Vector Schematic + Optional Live Camera -->
+      <div class="media-layer mode-cad" id="mediaLayer" aria-hidden="true">
+        <div class="camera-rig" id="cameraRig">
+          <video id="cameraVideo" autoplay playsinline muted></video>
+          <canvas id="freezeCanvas"></canvas>
+
+          <!-- Open Chassis CAD Vector Schematic (BAY 01 through BAY 04) -->
+          <svg class="cad-schematic" id="cadSchematic" viewBox="0 0 840 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="32" y="28" width="776" height="464" stroke="#8D8D8D" stroke-width="2" fill="rgba(22,22,22,0.18)" />
+            <rect x="48" y="44" width="744" height="432" stroke="#525252" stroke-width="1" stroke-dasharray="4 4" />
+
+            <!-- Spatial Fiducial Bezel Tag -->
+            <g transform="translate(60, 56)">
+              <rect width="36" height="36" fill="#F4F4F4" />
+              <rect x="6" y="6" width="9" height="9" fill="#161616" />
+              <rect x="21" y="6" width="9" height="9" fill="#161616" />
+              <rect x="6" y="21" width="9" height="9" fill="#161616" />
+              <text x="44" y="15" font-family="IBM Plex Mono" font-size="10" fill="#C6C6C6">FIDUCIAL MESH ANCHOR</text>
+              <text x="44" y="29" font-family="IBM Plex Mono" font-size="10" fill="#8D8D8D">AU480 CHEM 02 | SN 480 9921</text>
+            </g>
+
+            <!-- BAY 01: FLUIDICS MANIFOLD (Upper Left) -->
+            <rect x="64" y="112" width="340" height="164" stroke="#6F6F6F" stroke-width="1.5" fill="rgba(38,38,38,0.45)" />
+            <text x="76" y="132" font-family="IBM Plex Mono" font-size="11" fill="#C6C6C6">BAY 01: FLUIDICS MANIFOLD</text>
+            <rect x="88" y="150" width="24" height="104" stroke="#C6C6C6" stroke-width="1.5" />
+            <rect x="124" y="150" width="24" height="104" stroke="#C6C6C6" stroke-width="1.5" />
+            <rect x="160" y="150" width="24" height="104" stroke="#C6C6C6" stroke-width="1.5" />
+            <path d="M184 188 H248 V220 H304" stroke="#C6C6C6" stroke-width="2.5" />
+            <rect x="304" y="186" width="72" height="68" stroke="#F4F4F4" stroke-width="1.5" />
+            <circle id="svgLatch-bay01" cx="340" cy="220" r="22" stroke="#FA4D56" stroke-width="2.5" />
+            <text x="304" y="268" font-family="IBM Plex Mono" font-size="10" fill="#C6C6C6">INTAKE LATCH</text>
+
+            <!-- BAY 02: OPTICAL READER (Upper Right) -->
+            <rect x="428" y="112" width="348" height="164" stroke="#6F6F6F" stroke-width="1.5" fill="rgba(38,38,38,0.45)" />
+            <text x="440" y="132" font-family="IBM Plex Mono" font-size="11" fill="#C6C6C6">BAY 02: OPTICAL READER</text>
+            <circle cx="602" cy="200" r="52" stroke="#C6C6C6" stroke-width="1.5" />
+            <circle cx="602" cy="200" r="26" stroke="#8D8D8D" stroke-width="1" stroke-dasharray="3 3" />
+            <line x1="510" y1="200" x2="694" y2="200" stroke="#3DDBD9" stroke-width="1.5" />
+            <circle id="svgLatch-bay02" cx="602" cy="200" r="10" stroke="#F1C21B" stroke-width="2.5" />
+
+            <!-- BAY 03: REAGENT ROTOR (Lower Left) -->
+            <rect x="64" y="296" width="340" height="164" stroke="#6F6F6F" stroke-width="1.5" fill="rgba(38,38,38,0.45)" />
+            <text x="76" y="316" font-family="IBM Plex Mono" font-size="11" fill="#C6C6C6">BAY 03: REAGENT ROTOR</text>
+            <circle cx="176" cy="388" r="52" stroke="#C6C6C6" stroke-width="1.5" />
+            <circle id="svgLatch-bay03" cx="176" cy="388" r="34" stroke="#42BE65" stroke-width="2" stroke-dasharray="6 3" />
+            <g stroke="#8D8D8D" stroke-width="1.5">
+              <line x1="258" y1="344" x2="380" y2="344" />
+              <line x1="258" y1="364" x2="380" y2="364" />
+              <line x1="258" y1="384" x2="380" y2="384" />
+              <line x1="258" y1="404" x2="380" y2="404" />
+              <line x1="258" y1="424" x2="380" y2="424" />
+            </g>
+            <text x="258" y="446" font-family="IBM Plex Mono" font-size="10" fill="#C6C6C6">THERMAL COOLING DECK</text>
+
+            <!-- BAY 04: CENTRIFUGE DRIVE (Lower Right) -->
+            <rect x="428" y="296" width="348" height="164" stroke="#6F6F6F" stroke-width="1.5" fill="rgba(38,38,38,0.45)" />
+            <text x="440" y="316" font-family="IBM Plex Mono" font-size="11" fill="#C6C6C6">BAY 04: CENTRIFUGE DRIVE</text>
+            <rect x="460" y="340" width="284" height="96" stroke="#8D8D8D" stroke-width="1.5" stroke-dasharray="5 3" />
+            <circle id="svgLatch-bay04" cx="602" cy="388" r="34" stroke="#42BE65" stroke-width="2" />
+            <line x1="568" y1="388" x2="636" y2="388" stroke="#C6C6C6" stroke-width="1.5" />
+            <line x1="602" y1="354" x2="602" y2="422" stroke="#C6C6C6" stroke-width="1.5" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Central 10 Degree Clear Sightline Guide -->
+      <div class="sightline-guide" aria-hidden="true">
+        <span>CENTRAL 10 DEG CLEAR</span>
+      </div>
+
+      <!-- Orthogonal Tether Connecting Active Pin to Zone 2 Inspector -->
+      <svg class="tether-layer" id="tetherSvg" aria-hidden="true">
+        <polyline id="tetherOuter" points="" fill="none" stroke="#161616" stroke-width="4" />
+        <polyline id="tetherInner" points="" fill="none" stroke="#3DDBD9" stroke-width="2" />
+        <circle id="tetherDot" cx="-20" cy="-20" r="5" fill="#3DDBD9" stroke="#161616" stroke-width="2" />
+      </svg>
+
+      <!-- TOP PASSIVE TELEMETRY BAR -->
+      <header class="hud-topbar" id="hudTopbar" role="banner">
+        <div class="top-group">
+          <span class="status-chip">AU480 CHEM 02</span>
+          <span class="status-chip" id="topServiceMode">MODE: SERVICE</span>
+          <span class="status-chip" id="topSlamChip">MESH: LOCKED 96%</span>
+          <span class="status-chip is-accent" id="topFreezeChip" hidden>FREEZE LOCKED: 00:00</span>
+        </div>
+        <div class="top-group">
+          <span class="status-chip" id="topAmbientChip">AMBIENT: 22.4 °C</span>
+          <span class="status-chip is-critical" id="topVerifiedChip">VERIFIED: 2 / 4 BAYS</span>
+          <span class="status-chip"><span class="live-dot" id="liveDot"></span> LIVE 2 Hz</span>
+        </div>
+      </header>
+
+      <!-- LEFT VERTICAL RAIL -->
+      <nav class="left-rail" aria-label="Spatial Utility Controls">
+        <button type="button" class="rail-btn" id="btnAnchorMesh" aria-pressed="false" aria-label="Anchor Spatial Mesh or Reposition Pins">
+          <span>ANCHOR</span>
+          <span>MESH</span>
+        </button>
+
+        <button type="button" class="rail-btn" id="btnServiceMode" aria-pressed="true" aria-label="Toggle Analyzer Service Mode">
+          <span>SERVICE</span>
+          <span id="serviceLbl">ON</span>
+        </button>
+
+        <button type="button" class="rail-btn" id="btnExportLog" aria-label="Export Calibration Log JSON">
+          <span>EXPORT</span>
+          <span>LOG</span>
+        </button>
+
+        <div class="rail-sep"></div>
+
+        <div class="zoom-group" aria-label="Freeze Frame Single Tap Zoom">
+          <button type="button" class="rail-btn" id="btnZoomIn" aria-label="Zoom In">
+            <span style="font-size:18px; line-height:1;">+</span>
+            <span>ZOOM</span>
+          </button>
+          <button type="button" class="rail-btn" id="btnZoomOut" aria-label="Zoom Out">
+            <span style="font-size:18px; line-height:1;">&minus;</span>
+            <span>OUT</span>
+          </button>
+          <button type="button" class="rail-btn" id="btnZoomReset" aria-label="Reset Zoom">
+            <span>1:1</span>
+            <span>RST</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- ZONE 1: WORLD ANCHORED HARDWARE PINS -->
+      <section class="spatial-stage" id="spatialStage" aria-label="Zone 1 World Anchored Hardware Pins">
+        <button type="button" class="ar-pin" id="pin-bay01" data-bay="bay01" style="left: 28%; top: 34%;">
+          <span class="glyph-badge" id="glyph-bay01">!</span>
+          <span class="pin-meta">
+            <span class="pin-bay">BAY 01: FLUIDICS</span>
+            <span class="pin-val" id="pinval-bay01">0.22 bar</span>
+          </span>
+        </button>
+
+        <button type="button" class="ar-pin" id="pin-bay02" data-bay="bay02" style="left: 72%; top: 34%;">
+          <span class="glyph-badge" id="glyph-bay02">~</span>
+          <span class="pin-meta">
+            <span class="pin-bay">BAY 02: OPTICS</span>
+            <span class="pin-val" id="pinval-bay02">1.8% DRIFT</span>
+          </span>
+        </button>
+
+        <button type="button" class="ar-pin" id="pin-bay03" data-bay="bay03" style="left: 28%; top: 72%;">
+          <span class="glyph-badge" id="glyph-bay03">OK</span>
+          <span class="pin-meta">
+            <span class="pin-bay">BAY 03: REAGENT</span>
+            <span class="pin-val" id="pinval-bay03">37.0 °C</span>
+          </span>
+        </button>
+
+        <button type="button" class="ar-pin" id="pin-bay04" data-bay="bay04" style="left: 72%; top: 72%;">
+          <span class="glyph-badge" id="glyph-bay04">OK</span>
+          <span class="pin-meta">
+            <span class="pin-bay">BAY 04: CENTRIFUGE</span>
+            <span class="pin-val" id="pinval-bay04">0.2% DRIFT</span>
+          </span>
+        </button>
+
+        <!-- Drag Pins Calibration Notice -->
+        <div class="stage-notice drag-notice" role="status">
+          <strong class="mono" style="font-size:12px;">SPATIAL MESH ANCHOR ACTIVE</strong>
+          <span style="font-size:12px; color:var(--text-secondary);">Drag any pin onto your physical hardware component, then tap ANCHOR MESH again to lock coordinates.</span>
+        </div>
+
+        <!-- Freeze Frame Bench Notice -->
+        <div class="stage-notice bench-notice" role="status">
+          <strong class="mono" style="font-size:12px;">BENCH SAFE MODE: SET TABLET DOWN</strong>
+          <span style="font-size:12px; color:var(--text-secondary);">Spatial overlay locked in 2D. Calibrate with both gloved hands while telemetry updates live.</span>
+        </div>
+
+        <!-- Camera Notice -->
+        <div class="cam-error-banner" id="camErrorBanner" role="alert">
+          <strong class="mono" style="font-size:12px; color:var(--alert-critical);">CAMERA FEED UNAVAILABLE</strong>
+          <span id="camErrorText" style="font-size:12px;">Browsers require HTTPS or localhost for live camera access. Continuing on the CAD Vector Schematic.</span>
+          <button type="button" class="ctrl-btn" id="btnCloseCamErr" style="min-height:40px; align-self:flex-start;">DISMISS</button>
+        </div>
+
+        <!-- Edge State: Tracking Lost Graceful Degradation Card -->
+        <div class="tracking-card" role="alert">
+          <strong class="mono" style="color:var(--alert-critical); font-size:13px;">OPTICAL TRACKING LOST: PINS SUSPENDED</strong>
+          <p style="margin:0; font-size:13px;">Specular reflection or gloved hand occlusion dropped spatial confidence. World pins are hidden to prevent misidentification. Select submodules directly from the cached Fallback Object Drawer below.</p>
+          <div class="action-row">
+            <button type="button" class="btn-primary" id="btnRecoverFreeze" style="min-height:48px;">LOCK FREEZE FRAME</button>
+            <button type="button" class="btn-secondary" id="btnRestoreTracking" style="justify-content:center;">RESTORE MESH</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ZONE 2: CONTEXTUAL INSPECTION CARD -->
+      <aside class="inspector" id="inspectorPanel" aria-label="Zone 2 Contextual Inspection Card">
+        <div class="insp-head">
+          <div class="insp-kicker" id="inspKicker">BAY 01 | SENSOR P SENS 01 | LATCH LOCKED</div>
+          <div class="insp-title-row">
+            <h2 class="insp-title" id="inspTitle">Fluidics Manifold</h2>
+            <span class="mono" id="inspErrCode" style="font-size:12px; color:var(--alert-critical); font-weight:700;">ERR 2015</span>
+          </div>
+          <div class="state-tag" id="inspStateTag">CRITICAL FAULT (!)</div>
+        </div>
+
+        <!-- Live Telemetry Grid (Pressure, Thermal Load, Drift) -->
+        <div class="panel-box">
+          <div class="metric-grid">
+            <div class="metric-cell">
+              <span class="metric-label">PRESSURE</span>
+              <span class="metric-val" id="valPressure">0.22 bar</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">THERMAL</span>
+              <span class="metric-val" id="valThermal">41.4 °C</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">DRIFT</span>
+              <span class="metric-val" id="valDrift">2.4%</span>
+            </div>
+          </div>
+
+          <div class="tol-wrap">
+            <div class="slider-head">
+              <span id="tolSpecLabel">TARGET BAND: 0.50 TO 0.65 bar | 36.5 TO 38.5 °C | &le; 1.0%</span>
+              <span id="tolCoordLabel">XYZ: +14, 08, 02 mm</span>
+            </div>
+            <div class="tol-track" aria-hidden="true">
+              <div class="tol-safe" id="tolSafe"></div>
+              <div class="tol-needle" id="tolNeedle"></div>
+            </div>
+          </div>
+
+          <!-- Automatic Threshold Stabilization Bar -->
+          <div class="stab-box" id="stabBox" role="status" aria-live="polite">
+            <div class="slider-head">
+              <strong style="color:var(--text-primary);">AUTO VERIFYING THRESHOLD HOLD</strong>
+              <span id="stabTimer">3.0 s</span>
+            </div>
+            <div class="stab-track"><div class="stab-fill" id="stabFill"></div></div>
+          </div>
+
+          <!-- Interactive Live Telemetry Sliders + 48x48px Steppers -->
+          <div class="slider-block">
+            <div class="slider-item">
+              <div class="slider-head">
+                <label for="slPressure">PRESSURE (bar)</label>
+                <span id="slPressureSpec">Nominal 0.50 to 0.65 bar</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" data-step="pressure" data-dir="-1" aria-label="Decrease Pressure">&minus;</button>
+                <input type="range" class="range-input" id="slPressure" min="0.10" max="0.80" step="0.01" />
+                <button type="button" class="step-btn" data-step="pressure" data-dir="1" aria-label="Increase Pressure">+</button>
+              </div>
+            </div>
+
+            <div class="slider-item">
+              <div class="slider-head">
+                <label for="slThermal">THERMAL LOAD (°C)</label>
+                <span id="slThermalSpec">Nominal 36.5 to 38.5 °C</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" data-step="thermal" data-dir="-1" aria-label="Decrease Temperature">&minus;</button>
+                <input type="range" class="range-input" id="slThermal" min="34.0" max="44.0" step="0.1" />
+                <button type="button" class="step-btn" data-step="thermal" data-dir="1" aria-label="Increase Temperature">+</button>
+              </div>
+            </div>
+
+            <div class="slider-item">
+              <div class="slider-head">
+                <label for="slDrift">CALIBRATION DRIFT (%)</label>
+                <span id="slDriftSpec">Nominal &le; 1.0%</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" data-step="drift" data-dir="-1" aria-label="Decrease Calibration Drift">&minus;</button>
+                <input type="range" class="range-input" id="slDrift" min="0.0" max="4.0" step="0.1" />
+                <button type="button" class="step-btn" data-step="drift" data-dir="1" aria-label="Increase Calibration Drift">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Counterfactual Explainable AI (XAI) Fault Recovery Card -->
+        <div class="xai-panel">
+          <div class="xai-head">
+            <span>COUNTERFACTUAL XAI EVIDENCE</span>
+            <span class="xai-conf" id="xaiConf">91% CONFIDENCE</span>
+          </div>
+          <p class="xai-text" id="xaiEvidence"></p>
+          <p class="xai-sub" id="xaiRecovery"></p>
+
+          <button type="button" class="btn-secondary" id="btnToggleOverride">
+            <span>OVERRIDE AND LOG ALTERNATE CAUSE</span>
+            <span>+</span>
+          </button>
+
+          <div class="override-drawer" id="overrideDrawer">
+            <select class="mono-select" id="overrideSelect" aria-label="Override Rationale">
+              <option value="Physical intake screen inspected clean">Physical intake screen inspected clean</option>
+              <option value="Reseated loose transducer wiring harness">Reseated loose transducer wiring harness</option>
+              <option value="Replaced worn cartridge seal ring">Replaced worn cartridge seal ring</option>
+              <option value="Escalated module to OEM Field Service Engineer">Escalated module to OEM Field Service Engineer</option>
+            </select>
+            <button type="button" class="btn-primary" id="btnCommitOverride" style="min-height:48px;">LOG OVERRIDE TO AUDIT TRAIL</button>
+          </div>
+        </div>
+
+        <!-- Object Specific Actions (Submodule Bay + Calibration Target) -->
+        <div class="action-row">
+          <button type="button" class="btn-secondary" id="btnToggleLatch" style="justify-content:center;">UNLOCK LATCH</button>
+          <button type="button" class="btn-secondary" id="btnCaptureBase" style="justify-content:center;">CAPTURE BASELINE</button>
+        </div>
+
+        <button type="button" class="btn-primary" id="btnPrimaryCta">PRIME FLUID LINE AND ZERO TARGET</button>
+      </aside>
+
+      <!-- FALLBACK OBJECT INVENTORY & AUDIT DRAWER (All 5 OOUX Objects) -->
+      <section class="object-drawer" id="objectDrawer" aria-label="Cached Object Inventory and Audit Drawer">
+        <div class="drawer-head">
+          <div class="sim-controls" role="tablist">
+            <button type="button" class="ctrl-btn" id="tabBays" role="tab" aria-pressed="true">BAYS (4)</button>
+            <button type="button" class="ctrl-btn" id="tabCartridges" role="tab" aria-pressed="false">CARTRIDGES (3)</button>
+            <button type="button" class="ctrl-btn" id="tabTargets" role="tab" aria-pressed="false">TARGETS (4)</button>
+            <button type="button" class="ctrl-btn" id="tabLog" role="tab" aria-pressed="false">CALIBRATION LOG</button>
+          </div>
+          <button type="button" class="ctrl-btn" id="btnCloseDrawer">CLOSE</button>
+        </div>
+
+        <div id="paneBays" class="drawer-grid"></div>
+        <div id="paneCartridges" class="drawer-grid" hidden></div>
+        <div id="paneTargets" class="drawer-grid" hidden></div>
+        <div id="paneLog" hidden>
+          <ul class="log-list" id="logList"></ul>
+        </div>
+      </section>
+
+      <!-- ZONE 3: SCREEN ANCHORED UTILITY DOCK -->
+      <footer class="utility-dock" role="contentinfo" aria-label="Zone 3 Screen Anchored Utility Dock">
+        <button type="button" class="dock-btn" id="btnObjectDrawer" aria-expanded="false">
+          <span>OBJECT DRAWER</span>
+        </button>
+
+        <div class="dock-center" id="jumpStrip" role="group" aria-label="Non Linear Submodule Fault Jump Strip"></div>
+
+        <button type="button" class="dock-btn freeze-cta" id="btnFreezeFrame" aria-pressed="false">
+          <span id="freezeLbl">FREEZE FRAME</span>
+        </button>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      /* =======================================================================
+         Canonical Five Object OOUX State Store
+         ======================================================================= */
+      const STAB_HOLD_MS = 2800;
+
+      const state = {
+        theme: "dark",
+        serviceMode: true,
+        cameraLive: false,
+        cameraStream: null,
+        hasCameraSnap: false,
+        anchorEditMode: false,
+        frozen: false,
+        freezeSeconds: 0,
+        zoom: 1,
+        trackingLost: false,
+        drawerOpen: false,
+        drawerTab: "bays",
+        overrideOpen: false,
+        selectedBay: "bay01",
+        sessionSeconds: 0,
+        log: [
+          "00:00 | ANALYZER LOCK: AU480 CHEM 02 (SN 480 9921) anchored in Service Mode.",
+          "00:01 | XAI CORRELATION: Flagged BAY 01 Fluidics Manifold (ERR 2015) and BAY 02 Optical Reader (ERR 3042)."
+        ],
+        cartridges: [
+          { id: "c1", bay: "BAY 01: Fluidics Manifold", name: "CELLPACK DCL Diluent", lot: "LOT 842A", volumeMl: 310, maxMl: 500, expiryDays: 19, primed: false },
+          { id: "c2", bay: "BAY 02: Optical Reader", name: "NIST SRM 2034 Blank Cell", lot: "LOT 2034Q", volumeMl: 120, maxMl: 120, expiryDays: 64, primed: true },
+          { id: "c3", bay: "BAY 03: Reagent Rotor", name: "Fluorocell WDF Pack", lot: "LOT 199K", volumeMl: 85, maxMl: 500, expiryDays: 4, primed: true }
+        ],
+        bays: {
+          bay01: {
+            id: "bay01",
+            code: "BAY 01",
+            name: "Fluidics Manifold",
+            shortName: "FLUIDICS",
+            sensorId: "P SENS 01",
+            coords: "XYZ: +14, 08, 02 mm",
+            errCode: "ERR 2015",
+            latchOpen: false,
+            pressure: 0.22,
+            thermal: 41.4,
+            drift: 2.4,
+            spec: { pMin: 0.50, pMax: 0.65, tMin: 36.5, tMax: 38.5, dMax: 1.0 },
+            target: { pressure: 0.60, thermal: 37.8, drift: 0.2 },
+            primaryCta: "PRIME FLUID LINE AND ZERO TARGET",
+            stabStart: null,
+            verifiedLock: false,
+            downstream: "BAY 02 Optical Reader"
+          },
+          bay02: {
+            id: "bay02",
+            code: "BAY 02",
+            name: "Optical Reader",
+            shortName: "OPTICS",
+            sensorId: "OPT WAV 02",
+            coords: "XYZ: +48, 12, 05 mm",
+            errCode: "ERR 3042",
+            latchOpen: false,
+            pressure: 0.56,
+            thermal: 37.4,
+            drift: 1.8,
+            spec: { pMin: 0.50, pMax: 0.65, tMin: 36.5, tMax: 38.5, dMax: 1.0 },
+            target: { pressure: 0.58, thermal: 37.2, drift: 0.1 },
+            primaryCta: "ZERO OPTICAL SENSOR",
+            stabStart: null,
+            verifiedLock: false,
+            downstream: "Assay Absorbance Output"
+          },
+          bay03: {
+            id: "bay03",
+            code: "BAY 03",
+            name: "Reagent Rotor",
+            shortName: "REAGENT",
+            sensorId: "TH ROT 03",
+            coords: "XYZ: +18, 42, 09 mm",
+            errCode: "ERR 4091",
+            latchOpen: false,
+            pressure: 0.58,
+            thermal: 37.0,
+            drift: 0.3,
+            spec: { pMin: 0.50, pMax: 0.65, tMin: 36.5, tMax: 38.5, dMax: 1.0 },
+            target: { pressure: 0.58, thermal: 37.0, drift: 0.2 },
+            primaryCta: "PRIME REAGENT LINE",
+            stabStart: null,
+            verifiedLock: true,
+            downstream: "BAY 01 Fluidics Manifold"
+          },
+          bay04: {
+            id: "bay04",
+            code: "BAY 04",
+            name: "Centrifuge Drive",
+            shortName: "CENTRIFUGE",
+            sensorId: "RPM DRV 04",
+            coords: "XYZ: +52, 46, 11 mm",
+            errCode: "ERR 5110",
+            latchOpen: false,
+            pressure: 0.60,
+            thermal: 37.2,
+            drift: 0.2,
+            spec: { pMin: 0.50, pMax: 0.65, tMin: 36.5, tMax: 38.5, dMax: 1.0 },
+            target: { pressure: 0.60, thermal: 37.2, drift: 0.1 },
+            primaryCta: "CONFIRM ALIGNMENT AND ZERO",
+            stabStart: null,
+            verifiedLock: true,
+            downstream: "Specimen Separation Queue"
+          }
+        }
+      };
+
+      const els = {
+        root: document.documentElement,
+        viewport: document.getElementById("arViewport"),
+        mediaLayer: document.getElementById("mediaLayer"),
+        cameraRig: document.getElementById("cameraRig"),
+        video: document.getElementById("cameraVideo"),
+        freezeCanvas: document.getElementById("freezeCanvas"),
+        cadSchematic: document.getElementById("cadSchematic"),
+        camErrorBanner: document.getElementById("camErrorBanner"),
+        camErrorText: document.getElementById("camErrorText"),
+        topbar: document.getElementById("hudTopbar"),
+        topServiceMode: document.getElementById("topServiceMode"),
+        topSlamChip: document.getElementById("topSlamChip"),
+        topFreezeChip: document.getElementById("topFreezeChip"),
+        topVerifiedChip: document.getElementById("topVerifiedChip"),
+        inspKicker: document.getElementById("inspKicker"),
+        inspTitle: document.getElementById("inspTitle"),
+        inspErrCode: document.getElementById("inspErrCode"),
+        inspStateTag: document.getElementById("inspStateTag"),
+        valPressure: document.getElementById("valPressure"),
+        valThermal: document.getElementById("valThermal"),
+        valDrift: document.getElementById("valDrift"),
+        tolCoordLabel: document.getElementById("tolCoordLabel"),
+        tolSafe: document.getElementById("tolSafe"),
+        tolNeedle: document.getElementById("tolNeedle"),
+        stabBox: document.getElementById("stabBox"),
+        stabTimer: document.getElementById("stabTimer"),
+        stabFill: document.getElementById("stabFill"),
+        slPressure: document.getElementById("slPressure"),
+        slThermal: document.getElementById("slThermal"),
+        slDrift: document.getElementById("slDrift"),
+        xaiConf: document.getElementById("xaiConf"),
+        xaiEvidence: document.getElementById("xaiEvidence"),
+        xaiRecovery: document.getElementById("xaiRecovery"),
+        overrideDrawer: document.getElementById("overrideDrawer"),
+        overrideSelect: document.getElementById("overrideSelect"),
+        btnToggleLatch: document.getElementById("btnToggleLatch"),
+        btnPrimaryCta: document.getElementById("btnPrimaryCta"),
+        jumpStrip: document.getElementById("jumpStrip"),
+        btnFreezeFrame: document.getElementById("btnFreezeFrame"),
+        freezeLbl: document.getElementById("freezeLbl"),
+        btnObjectDrawer: document.getElementById("btnObjectDrawer"),
+        objectDrawer: document.getElementById("objectDrawer"),
+        paneBays: document.getElementById("paneBays"),
+        paneCartridges: document.getElementById("paneCartridges"),
+        paneTargets: document.getElementById("paneTargets"),
+        paneLog: document.getElementById("paneLog"),
+        logList: document.getElementById("logList"),
+        tetherOuter: document.getElementById("tetherOuter"),
+        tetherInner: document.getElementById("tetherInner"),
+        tetherDot: document.getElementById("tetherDot")
+      };
+
+      function fmtClock(sec) {
+        return String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0");
+      }
+
+      function addLog(entry) {
+        state.log.unshift(fmtClock(state.sessionSeconds) + " | " + entry);
+      }
+
+      /* =======================================================================
+         Threshold State Evaluator (Automatic Critical -> Warning -> Verified)
+         ======================================================================= */
+      function computeRawSeverity(bay) {
+        const pCrit = bay.pressure < 0.36 || bay.pressure > 0.74;
+        const tCrit = bay.thermal > 40.2 || bay.thermal < 35.0;
+        const dCrit = bay.drift > 2.2;
+        if (pCrit || tCrit || dCrit) return "critical";
+
+        const pWarn = bay.pressure < bay.spec.pMin || bay.pressure > bay.spec.pMax;
+        const tWarn = bay.thermal < bay.spec.tMin || bay.thermal > bay.spec.tMax;
+        const dWarn = bay.drift > bay.spec.dMax;
+        if (pWarn || tWarn || dWarn) return "warning";
+
+        return "nominal";
+      }
+
+      function touchBayThresholds(bay) {
+        const raw = computeRawSeverity(bay);
+        if (raw === "nominal") {
+          if (!bay.verifiedLock && !bay.stabStart) {
+            bay.stabStart = Date.now();
+          }
+        } else {
+          bay.stabStart = null;
+          bay.verifiedLock = false;
+        }
+      }
+
+      function evaluateBay(bay) {
+        const raw = computeRawSeverity(bay);
+        let status = raw === "nominal" ? "verified" : raw;
+        let stabPct = 0;
+        let stabRem = 0;
+
+        if (raw === "nominal" && !bay.verifiedLock) {
+          if (!bay.stabStart) bay.stabStart = Date.now();
+          const elapsed = Date.now() - bay.stabStart;
+          if (elapsed >= STAB_HOLD_MS) {
+            bay.verifiedLock = true;
+            bay.stabStart = null;
+            status = "verified";
+            addLog("AUTO VERIFIED: " + bay.code + " " + bay.name + " stabilized inside OEM tolerance.");
+          } else {
+            status = "stabilizing";
+            stabPct = (elapsed / STAB_HOLD_MS) * 100;
+            stabRem = Math.max(0, (STAB_HOLD_MS - elapsed) / 1000);
+          }
+        }
+
+        const pDelta = (0.60 - bay.pressure).toFixed(2);
+        const tDelta = (bay.thermal - 37.8).toFixed(1);
+        let evidence = "";
+        let recovery = "";
+        let confidence = "NOMINAL";
+
+        if (status === "verified" || status === "stabilizing") {
+          confidence = status === "stabilizing" ? "HOLDING SPEC" : "VERIFIED";
+          evidence = "All live sensor channels sit inside OEM tolerance bands (" + bay.pressure.toFixed(2) + " bar, " + bay.thermal.toFixed(1) + " °C, " + bay.drift.toFixed(1) + "% drift).";
+          recovery = "Affected downstream check: " + bay.downstream + " operating normally. Ready for baseline capture.";
+        } else if (bay.id === "bay01") {
+          confidence = status === "critical" ? "91% CONFIDENCE" : "84% CONFIDENCE";
+          evidence = "Manifold pressure dropped " + Math.abs(parseFloat(pDelta)).toFixed(2) + " bar below baseline while pump housing temperature rose " + Math.max(0.1, parseFloat(tDelta)).toFixed(1) + " °C above nominal threshold.";
+          recovery = "Physical recovery: engage Freeze Frame, unlock the intake latch, clear the mesh filter, and prime fluid line to restore 0.50 to 0.65 bar.";
+        } else if (bay.id === "bay02") {
+          confidence = "88% CONFIDENCE";
+          evidence = "Optical calibration drift measured at " + bay.drift.toFixed(1) + "% above the 1.0% threshold with normal manifold pressure (" + bay.pressure.toFixed(2) + " bar).";
+          recovery = "Physical recovery: verify quartz cuvette face alignment, inspect optronic window for micro bubbles, and run Zero Optical Sensor.";
+        } else if (bay.id === "bay03") {
+          confidence = "87% CONFIDENCE";
+          evidence = "Reagent Rotor thermal load reached " + bay.thermal.toFixed(1) + " °C (above 38.5 °C limit) with " + bay.drift.toFixed(1) + "% drift.";
+          recovery = "Physical recovery: verify rear cooling deck clearance, inspect Fluorocell WDF seating, and run thermal flush.";
+        } else {
+          confidence = "85% CONFIDENCE";
+          evidence = "Centrifuge Drive balance drift (" + bay.drift.toFixed(1) + "%) paired with housing heat (" + bay.thermal.toFixed(1) + " °C) indicates spindle misalignment.";
+          recovery = "Physical recovery: verify Service Mode lockout, confirm rotor bucket symmetry, and run alignment zero.";
+        }
+
+        const pinVal = bay.id === "bay01"
+          ? bay.pressure.toFixed(2) + " bar"
+          : bay.id === "bay03"
+            ? bay.thermal.toFixed(1) + " °C"
+            : bay.drift.toFixed(1) + "% DRIFT";
+
+        return { status, stabPct, stabRem, evidence, recovery, confidence, pinVal };
+      }
+
+      /* =======================================================================
+         Orthogonal Tether Renderer
+         ======================================================================= */
+      function drawTether() {
+        const pin = document.getElementById("pin-" + state.selectedBay);
+        if (!pin || state.trackingLost || window.innerWidth <= 1080) {
+          els.tetherOuter.setAttribute("points", "");
+          els.tetherInner.setAttribute("points", "");
+          els.tetherDot.setAttribute("cx", "-20");
+          return;
+        }
+        const vpRect = els.viewport.getBoundingClientRect();
+        const pRect = pin.getBoundingClientRect();
+        const iRect = document.getElementById("inspectorPanel").getBoundingClientRect();
+        const sx = pRect.right - vpRect.left;
+        const sy = pRect.top + pRect.height / 2 - vpRect.top;
+        const ex = iRect.left - vpRect.left;
+        const ey = 128;
+        const mx = sx + Math.max(20, (ex - sx) * 0.55);
+        const pts = sx + "," + sy + " " + mx + "," + sy + " " + mx + "," + ey + " " + ex + "," + ey;
+        const accent = getComputedStyle(document.documentElement).getPropertyValue("--cta-bg").trim();
+        els.tetherOuter.setAttribute("points", pts);
+        els.tetherInner.setAttribute("points", pts);
+        els.tetherInner.setAttribute("stroke", accent);
+        els.tetherDot.setAttribute("cx", ex);
+        els.tetherDot.setAttribute("cy", ey);
+        els.tetherDot.setAttribute("fill", accent);
+      }
+
+      /* =======================================================================
+         Live WebRTC Camera & Photographic Freeze Capture
+         ======================================================================= */
+      async function toggleLiveCamera() {
+        els.camErrorBanner.classList.remove("is-visible");
+        if (state.cameraLive) {
+          if (state.cameraStream) state.cameraStream.getTracks().forEach((t) => t.stop());
+          state.cameraStream = null;
+          state.cameraLive = false;
+          state.hasCameraSnap = false;
+          els.video.srcObject = null;
+          els.video.classList.remove("is-live");
+          els.cadSchematic.classList.remove("is-hidden");
+          document.getElementById("btnToggleCamera").setAttribute("aria-pressed", "false");
+          addLog("BACKDROP MODE: Returned to Open Chassis CAD Vector Schematic.");
+          render();
+          return;
+        }
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          els.camErrorText.textContent = "Live browser camera requires HTTPS (GitHub Pages) or localhost. Continuing on the CAD Vector Schematic.";
+          els.camErrorBanner.classList.add("is-visible");
+          return;
+        }
+
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+            audio: false
+          });
+          state.cameraStream = stream;
+          state.cameraLive = true;
+          els.video.srcObject = stream;
+          await els.video.play();
+          els.video.classList.add("is-live");
+          els.cadSchematic.classList.add("is-hidden");
+          document.getElementById("btnToggleCamera").setAttribute("aria-pressed", "true");
+          addLog("CAMERA ACTIVE: Live optical feed enabled. Tap ANCHOR MESH to drag pins onto real objects.");
+          render();
+        } catch (err) {
+          els.camErrorText.textContent = "Camera permission declined or unavailable (" + err.name + "). Continuing on the CAD Vector Schematic.";
+          els.camErrorBanner.classList.add("is-visible");
+        }
+      }
+
+      function captureCameraFrame() {
+        if (!state.cameraLive || els.video.readyState < 2) {
+          state.hasCameraSnap = false;
+          return;
+        }
+        const rect = els.viewport.getBoundingClientRect();
+        els.freezeCanvas.width = Math.max(640, Math.round(rect.width));
+        els.freezeCanvas.height = Math.max(480, Math.round(rect.height));
+        const ctx = els.freezeCanvas.getContext("2d");
+        const vw = els.video.videoWidth || els.freezeCanvas.width;
+        const vh = els.video.videoHeight || els.freezeCanvas.height;
+        const scale = Math.max(els.freezeCanvas.width / vw, els.freezeCanvas.height / vh);
+        const sw = els.freezeCanvas.width / scale;
+        const sh = els.freezeCanvas.height / scale;
+        ctx.drawImage(els.video, (vw - sw) / 2, (vh - sh) / 2, sw, sh, 0, 0, els.freezeCanvas.width, els.freezeCanvas.height);
+        state.hasCameraSnap = true;
+      }
+
+      /* =======================================================================
+         Master Render Engine
+         ======================================================================= */
+      function render() {
+        els.root.setAttribute("data-theme", state.theme);
+        els.viewport.classList.toggle("is-frozen", state.frozen);
+        els.viewport.classList.toggle("has-camera-snap", state.hasCameraSnap);
+        els.viewport.classList.toggle("is-tracking-lost", state.trackingLost);
+        els.viewport.classList.toggle("is-dragging-pins", state.anchorEditMode);
+        els.cameraRig.style.transform = state.frozen ? "scale(" + state.zoom.toFixed(2) + ")" : "";
+
+        const evals = {};
+        let verifiedCount = 0;
+
+        Object.values(state.bays).forEach((bay) => {
+          const ev = evaluateBay(bay);
+          evals[bay.id] = ev;
+          if (ev.status === "verified") verifiedCount++;
+
+          const pin = document.getElementById("pin-" + bay.id);
+          const glyph = document.getElementById("glyph-" + bay.id);
+          const pval = document.getElementById("pinval-" + bay.id);
+          const latchRing = document.getElementById("svgLatch-" + bay.id);
+
+          pin.className = "ar-pin state-" + ev.status + (bay.id === state.selectedBay ? " is-selected" : "");
+          glyph.className = "glyph-badge glyph-" + ev.status + (ev.status === "critical" ? " pulse-crit" : ev.status === "warning" ? " pulse-warn" : "");
+          glyph.textContent = ev.status === "critical" ? "!" : ev.status === "warning" ? "~" : ev.status === "stabilizing" ? ".." : "OK";
+          pval.textContent = ev.pinVal;
+
+          if (latchRing) {
+            latchRing.style.stroke = ev.status === "critical" ? "var(--alert-critical)" : ev.status === "warning" ? "var(--alert-warning)" : "var(--alert-verified)";
+          }
+        });
+
+        // Top Bar Status
+        els.topbar.classList.toggle("mode-frozen", state.frozen && !state.trackingLost);
+        els.topbar.classList.toggle("mode-lost", state.trackingLost);
+        els.topFreezeChip.hidden = !state.frozen;
+        els.topFreezeChip.textContent = "FREEZE LOCKED: " + fmtClock(state.freezeSeconds);
+        els.topServiceMode.textContent = state.serviceMode ? "MODE: SERVICE" : "MODE: STANDBY";
+        els.topSlamChip.textContent = state.trackingLost ? "MESH: LOST" : state.frozen ? "MESH: 2D LOCKED" : state.cameraLive ? "MESH: LIVE CAM" : "MESH: LOCKED 96%";
+        els.topSlamChip.className = "status-chip " + (state.trackingLost ? "is-critical" : "");
+        els.topVerifiedChip.textContent = "VERIFIED: " + verifiedCount + " / 4 BAYS";
+        els.topVerifiedChip.className = "status-chip " + (verifiedCount === 4 ? "is-verified" : "is-critical");
+
+        // Zone 2 Inspector
+        const activeBay = state.bays[state.selectedBay];
+        const activeEv = evals[state.selectedBay];
+
+        els.inspKicker.textContent = activeBay.code + " | " + activeBay.sensorId + " | LATCH " + (activeBay.latchOpen ? "OPEN" : "LOCKED");
+        els.inspTitle.textContent = activeBay.name;
+        els.inspErrCode.textContent = activeEv.status === "verified" ? "NO FAULT" : activeBay.errCode;
+        els.inspErrCode.style.color = activeEv.status === "verified" ? "var(--alert-verified)" : activeEv.status === "warning" ? "var(--alert-warning-text)" : "var(--alert-critical)";
+
+        els.inspStateTag.className = "state-tag state-" + activeEv.status;
+        els.inspStateTag.textContent = activeEv.status === "critical" ? "CRITICAL FAULT (!)" : activeEv.status === "warning" ? "CALIBRATION DRIFT (~)" : activeEv.status === "stabilizing" ? "STABILIZING" : "VERIFIED TOLERANCE (OK)";
+
+        // Metrics
+        const pOk = activeBay.pressure >= activeBay.spec.pMin && activeBay.pressure <= activeBay.spec.pMax;
+        const tOk = activeBay.thermal >= activeBay.spec.tMin && activeBay.thermal <= activeBay.spec.tMax;
+        const dOk = activeBay.drift <= activeBay.spec.dMax;
+
+        els.valPressure.textContent = activeBay.pressure.toFixed(2) + " bar";
+        els.valPressure.className = "metric-val " + (pOk ? "is-ok" : activeBay.pressure < 0.36 ? "is-crit" : "is-warn");
+        els.valThermal.textContent = activeBay.thermal.toFixed(1) + " °C";
+        els.valThermal.className = "metric-val " + (tOk ? "is-ok" : activeBay.thermal > 40.2 ? "is-crit" : "is-warn");
+        els.valDrift.textContent = activeBay.drift.toFixed(1) + "%";
+        els.valDrift.className = "metric-val " + (dOk ? "is-ok" : activeBay.drift > 2.2 ? "is-crit" : "is-warn");
+        els.tolCoordLabel.textContent = activeBay.coords;
+
+        // Primary Tolerance Bar (tracks pressure on bay01, drift on bay02/bay04, thermal on bay03)
+        let leftPct = 50;
+        let safeStart = 0;
+        let safeWidth = 30;
+        if (activeBay.id === "bay01") {
+          safeStart = ((0.50 - 0.10) / 0.70) * 100;
+          safeWidth = ((0.65 - 0.50) / 0.70) * 100;
+          leftPct = ((activeBay.pressure - 0.10) / 0.70) * 100;
+        } else if (activeBay.id === "bay03") {
+          safeStart = ((36.5 - 34.0) / 10.0) * 100;
+          safeWidth = ((38.5 - 36.5) / 10.0) * 100;
+          leftPct = ((activeBay.thermal - 34.0) / 10.0) * 100;
+        } else {
+          safeStart = 0;
+          safeWidth = (1.0 / 4.0) * 100;
+          leftPct = (activeBay.drift / 4.0) * 100;
+        }
+        els.tolSafe.style.left = safeStart + "%";
+        els.tolSafe.style.width = safeWidth + "%";
+        els.tolNeedle.style.left = Math.min(99, Math.max(1, leftPct)) + "%";
+
+        // Stabilization Bar
+        els.stabBox.classList.toggle("is-active", activeEv.status === "stabilizing");
+        if (activeEv.status === "stabilizing") {
+          els.stabTimer.textContent = activeEv.stabRem.toFixed(1) + " s";
+          els.stabFill.style.width = Math.min(100, activeEv.stabPct) + "%";
+        }
+
+        // Sliders
+        els.slPressure.value = activeBay.pressure;
+        els.slThermal.value = activeBay.thermal;
+        els.slDrift.value = activeBay.drift;
+
+        // XAI Evidence
+        els.xaiConf.textContent = activeEv.confidence;
+        els.xaiEvidence.textContent = activeEv.evidence;
+        els.xaiRecovery.textContent = activeEv.recovery;
+        els.overrideDrawer.classList.toggle("is-open", state.overrideOpen);
+
+        // Inspector Buttons
+        els.btnToggleLatch.textContent = activeBay.latchOpen ? "LOCK SERVICE LATCH" : "UNLOCK SERVICE LATCH";
+        els.btnPrimaryCta.textContent = activeEv.status === "verified" ? "BAY VERIFIED: LOG SNAPSHOT" : activeBay.primaryCta;
+
+        // Zone 3 Jump Strip (Flagged First)
+        els.jumpStrip.innerHTML = "";
+        const rank = { critical: 0, warning: 1, stabilizing: 2, verified: 3 };
+        const sortedBays = Object.values(state.bays).sort((a, b) => rank[evals[a.id].status] - rank[evals[b.id].status]);
+
+        sortedBays.forEach((b) => {
+          const ev = evals[b.id];
+          const pill = document.createElement("button");
+          pill.type = "button";
+          pill.className = "jump-pill state-" + ev.status + (b.id === state.selectedBay ? " is-active" : "");
+          const tag = ev.status === "critical" ? "!" : ev.status === "warning" ? "~" : ev.status === "stabilizing" ? ".." : "OK";
+          pill.innerHTML = "<span>[" + tag + "]</span><span>" + b.code + " " + b.shortName + ": " + ev.pinVal + "</span>";
+          pill.addEventListener("click", () => {
+            state.selectedBay = b.id;
+            state.overrideOpen = false;
+            render();
+          });
+          els.jumpStrip.appendChild(pill);
+        });
+
+        // Buttons & Drawer Sync
+        els.btnFreezeFrame.setAttribute("aria-pressed", String(state.frozen));
+        els.freezeLbl.textContent = state.frozen ? "RESUME LIVE" : "FREEZE FRAME";
+        els.btnObjectDrawer.setAttribute("aria-expanded", String(state.drawerOpen));
+        els.objectDrawer.classList.toggle("is-open", state.drawerOpen);
+        document.getElementById("btnAnchorMesh").setAttribute("aria-pressed", String(state.anchorEditMode));
+        document.getElementById("btnServiceMode").setAttribute("aria-pressed", String(state.serviceMode));
+        document.getElementById("serviceLbl").textContent = state.serviceMode ? "ON" : "OFF";
+        document.getElementById("btnThemeSwitch").setAttribute("aria-pressed", String(state.theme === "light"));
+        document.getElementById("btnThemeSwitch").textContent = state.theme === "dark" ? "LIGHT MODE" : "DARK MODE";
+
+        // Drawer Tabs
+        ["Bays", "Cartridges", "Targets", "Log"].forEach((t) => {
+          const key = t.toLowerCase();
+          document.getElementById("pane" + t).hidden = state.drawerTab !== key;
+          document.getElementById("tab" + t).setAttribute("aria-pressed", String(state.drawerTab === key));
+        });
+
+        // Render Drawer Panes
+        els.paneBays.innerHTML = "";
+        sortedBays.forEach((b) => {
+          const ev = evals[b.id];
+          const tile = document.createElement("button");
+          tile.type = "button";
+          tile.className = "obj-tile clickable";
+          tile.innerHTML =
+            '<div style="display:flex; justify-content:space-between; width:100%;"><strong>' + b.code + ": " + b.name + '</strong><span class="mono">' + ev.pinVal + '</span></div>' +
+            '<span class="mono" style="font-size:11px; color:var(--text-secondary);">LATCH: ' + (b.latchOpen ? "OPEN" : "LOCKED") + " | STATE: " + ev.status.toUpperCase() + '</span>';
+          tile.addEventListener("click", () => {
+            state.selectedBay = b.id;
+            state.drawerOpen = false;
+            render();
+          });
+          els.paneBays.appendChild(tile);
+        });
+
+        els.paneCartridges.innerHTML = "";
+        state.cartridges.forEach((c) => {
+          const tile = document.createElement("div");
+          tile.className = "obj-tile";
+          tile.innerHTML =
+            '<div style="display:flex; justify-content:space-between;"><strong>' + c.name + '</strong><span class="mono">' + c.lot + '</span></div>' +
+            '<span class="mono" style="font-size:11px; color:var(--text-secondary);">' + c.bay + " | " + c.volumeMl + " mL | EXP " + c.expiryDays + ' d</span>' +
+            '<div style="display:flex; gap:8px; margin-top:4px;">' +
+            '<button type="button" class="ctrl-btn" data-scan="' + c.id + '" style="min-height:40px;">SCAN LOT</button>' +
+            '<button type="button" class="ctrl-btn" data-prime="' + c.id + '" style="min-height:40px;">' + (c.primed ? "PRIMED OK" : "PRIME LINE") + '</button>' +
+            '</div>';
+          els.paneCartridges.appendChild(tile);
+        });
+
+        els.paneCartridges.querySelectorAll("[data-scan]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const c = state.cartridges.find((x) => x.id === btn.getAttribute("data-scan"));
+            c.lot = "LOT 904X";
+            c.volumeMl = c.maxMl;
+            c.expiryDays = 90;
+            c.primed = false;
+            addLog("CARTRIDGE VERIFIED: Scanned fresh " + c.name + " (" + c.lot + ", " + c.volumeMl + " mL).");
+            render();
+          });
+        });
+
+        els.paneCartridges.querySelectorAll("[data-prime]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const c = state.cartridges.find((x) => x.id === btn.getAttribute("data-prime"));
+            c.primed = true;
+            addLog("REAGENT PRIMED: " + c.name + " line flushed and verified.");
+            render();
+          });
+        });
+
+        els.paneTargets.innerHTML = "";
+        Object.values(state.bays).forEach((b) => {
+          const tile = document.createElement("div");
+          tile.className = "obj-tile";
+          tile.innerHTML =
+            '<div style="display:flex; justify-content:space-between;"><strong>' + b.sensorId + '</strong><span class="mono">' + b.code + '</span></div>' +
+            '<span class="mono" style="font-size:11px; color:var(--text-secondary);">' + b.coords + " | DRIFT " + b.drift.toFixed(1) + '%</span>';
+          els.paneTargets.appendChild(tile);
+        });
+
+        els.logList.innerHTML = state.log.map((item) => "<li>" + item + "</li>").join("");
+
+        requestAnimationFrame(drawTether);
+      }
+
+      /* =======================================================================
+         Pin Selection & Drag to Anchor Calibration
+         ======================================================================= */
+      let activeDrag = null;
+      document.querySelectorAll(".ar-pin").forEach((pin) => {
+        pin.addEventListener("pointerdown", (e) => {
+          if (!state.anchorEditMode) return;
+          activeDrag = pin;
+          pin.setPointerCapture(e.pointerId);
+        });
+        pin.addEventListener("pointermove", (e) => {
+          if (activeDrag !== pin) return;
+          const rect = document.getElementById("spatialStage").getBoundingClientRect();
+          const x = Math.min(92, Math.max(8, ((e.clientX - rect.left) / rect.width) * 100));
+          const y = Math.min(88, Math.max(12, ((e.clientY - rect.top) / rect.height) * 100));
+          pin.style.left = x.toFixed(1) + "%";
+          pin.style.top = y.toFixed(1) + "%";
+          drawTether();
+        });
+        pin.addEventListener("pointerup", (e) => {
+          if (activeDrag === pin) {
+            pin.releasePointerCapture(e.pointerId);
+            activeDrag = null;
+            addLog("MESH ANCHOR UPDATED: Repositioned " + pin.getAttribute("data-bay").toUpperCase() + " spatial coordinates.");
+          }
+        });
+        pin.addEventListener("click", () => {
+          if (state.anchorEditMode) return;
+          state.selectedBay = pin.getAttribute("data-bay");
+          state.overrideOpen = false;
+          render();
+        });
+      });
+
+      /* =======================================================================
+         Sliders, Steppers, Presets, Freeze Frame, Tracking Fallback, Log Export
+         ======================================================================= */
+      function bindSlider(el, prop) {
+        el.addEventListener("input", () => {
+          const b = state.bays[state.selectedBay];
+          b[prop] = parseFloat(el.value);
+          touchBayThresholds(b);
+          render();
+        });
+      }
+      bindSlider(els.slPressure, "pressure");
+      bindSlider(els.slThermal, "thermal");
+      bindSlider(els.slDrift, "drift");
+
+      document.querySelectorAll(".step-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const prop = btn.getAttribute("data-step");
+          const dir = parseInt(btn.getAttribute("data-dir"), 10);
+          const b = state.bays[state.selectedBay];
+          const delta = prop === "pressure" ? 0.03 * dir : 0.2 * dir;
+          const bounds = prop === "pressure" ? [0.10, 0.80] : prop === "thermal" ? [34.0, 44.0] : [0.0, 4.0];
+          b[prop] = Math.min(bounds[1], Math.max(bounds[0], +(b[prop] + delta).toFixed(2)));
+          touchBayThresholds(b);
+          render();
+        });
+      });
+
+      // Scenario Presets
+      document.querySelectorAll("[data-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const preset = btn.getAttribute("data-preset");
+          document.querySelectorAll("[data-preset]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          // Reset all to clean baseline first
+          Object.values(state.bays).forEach((b) => {
+            b.pressure = b.target.pressure;
+            b.thermal = b.target.thermal;
+            b.drift = b.target.drift;
+            b.stabStart = null;
+            b.verifiedLock = true;
+          });
+          if (preset === "intake") {
+            state.bays.bay01.pressure = 0.22;
+            state.bays.bay01.thermal = 41.4;
+            state.bays.bay01.drift = 2.4;
+            state.bays.bay01.verifiedLock = false;
+            state.bays.bay02.drift = 1.8;
+            state.bays.bay02.verifiedLock = false;
+            state.selectedBay = "bay01";
+          } else if (preset === "optical") {
+            state.bays.bay02.drift = 2.9;
+            state.bays.bay02.thermal = 39.1;
+            state.bays.bay02.verifiedLock = false;
+            state.selectedBay = "bay02";
+          } else if (preset === "thermal") {
+            state.bays.bay03.thermal = 41.8;
+            state.bays.bay03.drift = 1.9;
+            state.bays.bay03.verifiedLock = false;
+            state.selectedBay = "bay03";
+          } else {
+            state.selectedBay = "bay01";
+          }
+          addLog("SCENARIO LOADED: " + btn.textContent + ".");
+          render();
+        });
+      });
+
+      // Inspector Actions
+      els.btnToggleLatch.addEventListener("click", () => {
+        const b = state.bays[state.selectedBay];
+        b.latchOpen = !b.latchOpen;
+        addLog("SERVICE LATCH: " + b.code + " " + b.name + " latch " + (b.latchOpen ? "unlocked" : "locked") + ".");
+        render();
+      });
+
+      document.getElementById("btnCaptureBase").addEventListener("click", () => {
+        const b = state.bays[state.selectedBay];
+        addLog("BASELINE CAPTURED: " + b.sensorId + " logged at " + b.pressure.toFixed(2) + " bar, " + b.thermal.toFixed(1) + " °C, " + b.drift.toFixed(1) + "% drift.");
+        render();
+      });
+
+      els.btnPrimaryCta.addEventListener("click", () => {
+        const b = state.bays[state.selectedBay];
+        b.pressure = b.target.pressure;
+        b.thermal = b.target.thermal;
+        b.drift = b.target.drift;
+        b.stabStart = Date.now();
+        b.verifiedLock = false;
+        addLog("CALIBRATION TRIGGERED: " + b.code + " executing targeted recovery and entering threshold hold.");
+        render();
+      });
+
+      document.getElementById("btnToggleOverride").addEventListener("click", () => {
+        state.overrideOpen = !state.overrideOpen;
+        render();
+      });
+
+      document.getElementById("btnCommitOverride").addEventListener("click", () => {
+        const b = state.bays[state.selectedBay];
+        addLog("XAI OVERRIDE (" + b.code + "): " + els.overrideSelect.value + ".");
+        state.overrideOpen = false;
+        state.drawerOpen = true;
+        state.drawerTab = "log";
+        render();
+      });
+
+      // Freeze Frame, Zoom, Tracking Lost, Camera, Theme, Export
+      function setFreeze(next) {
+        if (next) captureCameraFrame();
+        state.frozen = next;
+        state.freezeSeconds = 0;
+        if (!next) {
+          state.zoom = 1;
+          state.hasCameraSnap = false;
+        }
+        if (next && state.trackingLost) {
+          state.trackingLost = false;
+          document.getElementById("btnTrackingLost").setAttribute("aria-pressed", "false");
+        }
+        addLog(next ? "FREEZE FRAME LOCKED: 2D spatial overlay fixed for hands free bench calibration." : "LIVE AR RESUMED: Spatial mesh tracking active.");
+        render();
+      }
+
+      els.btnFreezeFrame.addEventListener("click", () => setFreeze(!state.frozen));
+      document.getElementById("btnRecoverFreeze").addEventListener("click", () => setFreeze(true));
+      document.getElementById("btnZoomIn").addEventListener("click", () => { state.zoom = Math.min(2.0, +(state.zoom + 0.2).toFixed(2)); render(); });
+      document.getElementById("btnZoomOut").addEventListener("click", () => { state.zoom = Math.max(1.0, +(state.zoom - 0.2).toFixed(2)); render(); });
+      document.getElementById("btnZoomReset").addEventListener("click", () => { state.zoom = 1; render(); });
+
+      function setTrackingLost(next) {
+        state.trackingLost = next;
+        document.getElementById("btnTrackingLost").setAttribute("aria-pressed", String(next));
+        if (next) {
+          state.frozen = false;
+          state.drawerOpen = true;
+          state.drawerTab = "bays";
+          addLog("TRACKING LOST: World pins suspended; cached Fallback Object Drawer opened.");
+        } else {
+          addLog("TRACKING RESTORED: Spatial mesh locked onto AU480 CHEM 02 fiducial.");
+        }
+        render();
+      }
+
+      document.getElementById("btnTrackingLost").addEventListener("click", () => setTrackingLost(!state.trackingLost));
+      document.getElementById("btnRestoreTracking").addEventListener("click", () => setTrackingLost(false));
+      document.getElementById("btnToggleCamera").addEventListener("click", toggleLiveCamera);
+      document.getElementById("btnCloseCamErr").addEventListener("click", () => els.camErrorBanner.classList.remove("is-visible"));
+
+      document.getElementById("btnThemeSwitch").addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        render();
+      });
+
+      document.getElementById("btnAnchorMesh").addEventListener("click", () => {
+        state.anchorEditMode = !state.anchorEditMode;
+        render();
+      });
+
+      document.getElementById("btnServiceMode").addEventListener("click", () => {
+        state.serviceMode = !state.serviceMode;
+        addLog("ANALYZER MODE: Switched to " + (state.serviceMode ? "Service Mode" : "Standby") + ".");
+        render();
+      });
+
+      document.getElementById("btnExportLog").addEventListener("click", () => {
+        const payload = {
+          analyzer: "AU480 CHEM 02",
+          serial: "SN 480 9921",
+          exportedAt: new Date().toISOString(),
+          bays: state.bays,
+          cartridges: state.cartridges,
+          auditTrail: state.log
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "spectracal_ar_calibration_log.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        addLog("EXPORT COMPLETE: Downloaded spectracal_ar_calibration_log.json.");
+        render();
+      });
+
+      // Drawer Tabs
+      els.btnObjectDrawer.addEventListener("click", () => { state.drawerOpen = !state.drawerOpen; render(); });
+      document.getElementById("btnCloseDrawer").addEventListener("click", () => { state.drawerOpen = false; render(); });
+      ["Bays", "Cartridges", "Targets", "Log"].forEach((t) => {
+        document.getElementById("tab" + t).addEventListener("click", () => {
+          state.drawerTab = t.toLowerCase();
+          render();
+        });
+      });
+
+      // Timers
+      setInterval(() => {
+        state.sessionSeconds++;
+        if (state.frozen) {
+          state.freezeSeconds++;
+          els.topFreezeChip.textContent = "FREEZE LOCKED: " + fmtClock(state.freezeSeconds);
+        }
+      }, 1000);
+
+      setInterval(() => {
+        const dot = document.getElementById("liveDot");
+        if (dot) dot.style.opacity = dot.style.opacity === "0.35" ? "1" : "0.35";
+        if (Object.values(state.bays).some((b) => b.stabStart !== null)) render();
+      }, 250);
+
+      window.addEventListener("resize", drawTether);
+      render();
+    })();
+  </script>
+</body>
+</html>

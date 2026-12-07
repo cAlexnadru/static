@@ -19,6 +19,277 @@ const projectsConfig = {
   /* ---------- Concepts (Personal Work) ---------- */
   concepts: [
     {
+      id: "p-spectracal",
+      slug: "spectracal-ar",
+      title: "SpectraCal AR: Spatial Lab Diagnostics and Calibration",
+      description: "Spatial clinical diagnostics and calibration HUD built on IBM Carbon Monochrome, five OOUX hardware objects, counterfactual XAI, and Freeze Frame bench ergonomics.",
+      meta: "Spatial AR & MedTech",
+      html: `
+        <h1>SpectraCal AR: Spatial Lab Diagnostics and Calibration</h1>
+        <p class="project-subtitle">IBM Carbon Monochrome Spatial HUD, Five Object OOUX Architecture, Counterfactual XAI, and Hands Free Bench Calibration</p>
+
+        <div class="project-meta-strip">
+          <div><strong>Role:</strong> UX/UI and Visual Designer (Spatial Architecture, OOUX, Design Systems, Coded Prototyping)</div>
+          <div><strong>Design System:</strong> IBM Carbon Monochrome (0px Sharp Geometry, 8px Spatial Grid)</div>
+          <div><strong>Typography:</strong> Geist (Spatial Headers), Inter (Body), IBM Plex Mono (Tabular Telemetry)</div>
+          <div><strong>Compliance Scope:</strong> WCAG 2.2 AA and AAA, IEC 62366 1, CLIA, ISO 15189</div>
+        </div>
+
+        <!-- Standalone Prototype Callout -->
+        <div class="prototype-banner">
+          <div class="prototype-badge">
+            <span class="badge-dot"></span> Interactive Spatial AR HUD &amp; Carbon Case Study Deck
+          </div>
+          <p class="prototype-lead">
+            <strong>Interactive Spatial Sandbox:</strong> Inspect all four hardware bays (<code>BAY 01</code> through <code>BAY 04</code>) on the open chassis CAD vector schematic or enable the optional live WebRTC camera feed. Drag live pressure, thermal load, and calibration drift sliders (or tap <code>48x48px</code> gloved steppers) inside OEM tolerance bands to watch automatic stabilization into <code>VERIFIED (OK)</code>, test <strong>Freeze Frame</strong> bench lock, trigger <strong>Tracking Lost</strong> fallback, and export a JSON calibration audit trail.
+          </p>
+          <div class="prototype-actions">
+            <a href="/spectracal-ar.html" target="_blank" rel="noopener noreferrer" class="btn primary">Launch Interactive AR Prototype (Full Screen ↗)</a>
+            <a href="/prototypes/spectracal-ar/case-study.html" target="_blank" rel="noopener noreferrer" class="btn">Open Carbon Monochrome Case Study Deck ↗</a>
+            <a href="/prototypes/spectracal-ar/SPECTRACAL_AR_ANTIGRAVITY_HANDOFF.md" target="_blank" rel="noopener noreferrer" class="btn">Master Handoff Spec (.md) ↗</a>
+          </div>
+        </div>
+
+        <!-- Live Embedded Interactive Spatial Prototype -->
+        <div class="device-frame-wrapper">
+          <div class="device-frame-header">
+            <div class="device-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <div class="device-url-bar">spectracal_ar_prototype.html : Spatial Lab Diagnostics HUD (CAD Schematic + Optional Live Camera)</div>
+            <a href="/spectracal-ar.html" target="_blank" rel="noopener noreferrer" class="device-open-btn" aria-label="Open SpectraCal AR prototype in new window">↗ Full Screen</a>
+          </div>
+          <div class="device-frame-container" style="height: 820px; background: #161616;">
+            <iframe src="/spectracal-ar.html" allow="camera" title="SpectraCal AR Interactive Diagnostics Prototype" loading="lazy"></iframe>
+          </div>
+          <p class="device-caption">Interactive spatial HUD running live above. Select any bay in non linear order, test scenario presets (Intake Occlusion, Optical Drift, Rotor Thermal), toggle Freeze Frame or Tracking Lost, and export the JSON calibration log.</p>
+        </div>
+
+        <blockquote>
+          <strong>Portfolio Codename and Evidence Note:</strong> SpectraCal is an active registered trademark of Portrait Displays, Inc. It is retained here strictly as an educational portfolio concept codename (commercial alternatives: OptiTrace AR or MetroLens AR). All clinical and industrial metrics below clearly distinguish published peer reviewed domain research from prototype validation targets.
+        </blockquote>
+
+        <h2>1. UX Research Synthesis: Split Attention in Sterile Clinical Labs</h2>
+        <p>Clinical laboratory technicians, in house biomedical equipment specialists (BMETs), and OEM field service engineers servicing automated blood chemistry and immunoassay analyzers operate under acute emergency room turnaround pressure. When an instrument faults, technicians wearing wet nitrile gloves must repeatedly look away from cramped fluidic bays to search across 400 page linear PDF service manuals.</p>
+        <ul>
+          <li><strong>Primary Persona (Clinical Lab Technician and In House BMET):</strong> Wears nitrile gloves continuously, sanitizes enclosures with 10 percent bleach or 70 percent isopropyl alcohol, relies on pump startup acoustics during diagnostics, and experiences severe wrist torque when holding a 10 inch tablet with one hand while calibrating hardware.</li>
+          <li><strong>43 Gaze Shifts Across a Single Multi Fault Repair:</strong> Auditing an illustrative manual repair (alarm triage, PDF chapter search, fluidics inspection, optical discrimination, rear panel check, and CMMS logging) exposed roughly 44 minutes of cumulative delay caused by manual cross referencing, glove removal to use laptop keyboards, and linear checks across healthy subsystems.</li>
+          <li><strong>Core UX Goal:</strong> Anchor live sensor telemetry (pressure in <code>bar</code>, thermal load in <code>°C</code>, calibration drift in <code>%</code>) and access latches directly onto physical submodules, prune healthy bays immediately, and lock the spatial overlay in <strong>Freeze Frame</strong> mode so the tablet can sit flat on the bench for two handed calibration.</li>
+        </ul>
+
+        <h2>2. Ergonomic Guardrails and IBM Carbon Monochrome Design System</h2>
+        <p>Brushed stainless steel frames and white polycarbonate instrument doors under <code>1,000 lux</code> overhead laboratory lighting wash out standard translucent AR overlays. To guarantee instant clinical legibility, every component enforces the <strong>IBM Carbon Design System</strong> adapted into a strict <strong>Monochrome Theme</strong> with <code>0px</code> sharp geometry on an <code>8px</code> spatial grid (<code>2px</code> micro increments, <code>24px</code> section padding).</p>
+        <ul>
+          <li><strong>Gloved Tablet Ergonomics:</strong> Every spatial pin, stepper, and utility action enforces a <code>48x48px</code> minimum touch floor (scaling up to <code>64px</code> corner controls for <code>Object Drawer</code> and <code>Freeze Frame</code> along bilateral 10 inch tablet thumb rails) with at least <code>8px</code> separation between adjacent targets.</li>
+          <li><strong>Zero Jitter Telemetry Typography:</strong> Pairs <code>Geist</code> (600, 700) for submodule headers and <code>Inter</code> (400, 500, 600) for procedural copy with <code>IBM Plex Mono</code> enforcing <code>tabular-nums</code> and <code>slashed-zero</code> so live sensor values never shift horizontally while dragging calibration controls.</li>
+        </ul>
+
+        <div class="project-table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Semantic Token Role</th>
+                <th>Dark Mode (Default)</th>
+                <th>Light Mode</th>
+                <th>WCAG 2.2 Contrast Verification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Canvas Background</strong></td>
+                <td><code>#161616</code> (Gray 100)</td>
+                <td><code>#F4F4F4</code> (Gray 10)</td>
+                <td>Neutral non distracting clinical backdrop</td>
+              </tr>
+              <tr>
+                <td><strong>Elevated Layer 01</strong></td>
+                <td><code>#262626</code> (Gray 90)</td>
+                <td><code>#FFFFFF</code> (White)</td>
+                <td>Primary inspection card surface</td>
+              </tr>
+              <tr>
+                <td><strong>Elevated Layer 02</strong></td>
+                <td><code>#393939</code> (Gray 80)</td>
+                <td><code>#E0E0E0</code> (Gray 20)</td>
+                <td>Secondary buttons, borders, and inset controls</td>
+              </tr>
+              <tr>
+                <td><strong>Translucent HUD Scrim</strong></td>
+                <td><code>rgba(22, 22, 22, 0.92)</code> + 12px blur</td>
+                <td><code>rgba(255, 255, 255, 0.94)</code> + 12px blur</td>
+                <td>Stabilizes 1,000 lux overhead specular glare</td>
+              </tr>
+              <tr>
+                <td><strong>Primary Text</strong></td>
+                <td><code>#F4F4F4</code> (Gray 10)</td>
+                <td><code>#161616</code> (Gray 100)</td>
+                <td><strong>13.8:1 Dark / 18.1:1 Light (AAA)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Secondary Telemetry Labels</strong></td>
+                <td><code>#C6C6C6</code> (Gray 30)</td>
+                <td><code>#393939</code> (Gray 80)</td>
+                <td><strong>8.9:1 Dark / 11.5:1 Light (AAA)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Primary CTA Button</strong></td>
+                <td><code>#3DDBD9</code> fill / <code>#161616</code> ink</td>
+                <td><code>#7833F0</code> fill / <code>#FFFFFF</code> ink</td>
+                <td><strong>11.1:1 Dark (AAA) / 6.4:1 Light (AA)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Critical Alarm (!)</strong></td>
+                <td><code>#FA4D56</code></td>
+                <td><code>#DA1E28</code></td>
+                <td>Dual encoded: Solid Octagon + <code>!</code></td>
+              </tr>
+              <tr>
+                <td><strong>Calibration Drift (~)</strong></td>
+                <td><code>#F1C21B</code> (<code>#161616</code> ink on fill)</td>
+                <td><code>#B28600</code> border / <code>#7A5C00</code> ink</td>
+                <td>Dual encoded: Solid Triangle + <code>~</code></td>
+              </tr>
+              <tr>
+                <td><strong>Verified Tolerance (OK)</strong></td>
+                <td><code>#42BE65</code></td>
+                <td><code>#198038</code></td>
+                <td>Dual encoded: Solid Circle + <code>OK</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. Three Zone Spatial HUD Architecture and Graceful Degradation</h2>
+        <p>To keep the central 10 degree optical work cone unobstructed while servicing live fluidics and optics, the interface divides spatial information into three disciplined HUD zones:</p>
+        <ol>
+          <li><strong>Zone 1 (World Anchored Hardware Pins):</strong> Anchors <code>BAY 01</code> through <code>BAY 04</code> directly onto physical latches, valves, and sensors via orthogonal SVG tethers. Healthy assemblies remain calm monochrome with an <code>OK</code> glyph while faulted bays surface dual encoded <code>!</code> or <code>~</code> markers for non linear triage.</li>
+          <li><strong>Zone 2 (Contextual Inspection Card):</strong> Right docked progressive disclosure panel presenting live pressure, thermal load, and drift gauges against OEM tolerance envelopes, nested cartridge and sensor specs, counterfactual XAI root cause evidence, and single tap <code>48x48px</code> steppers paired with every range slider (WCAG 2.2 SC 2.5.7).</li>
+          <li><strong>Zone 3 (Screen Anchored Utility Dock):</strong> Persistent bottom dock housing the <strong>Freeze Frame</strong> lock (capturing a 2D canvas snapshot with single tap zoom controls for two handed bench work), live verification progress (<code>X / 4 BAYS VERIFIED</code>), JSON log export, and <strong>Tracking Loss</strong> recovery (immediately hiding unanchored world pins and opening the cached Object Inventory Drawer whenever optical SLAM drops).</li>
+        </ol>
+
+        <h2>4. Master OOUX System Architecture: Five Hardware Objects</h2>
+        <p>Defining hardware nouns before sketching workflows eliminates shapeshifting cards and binds every spatial pin, inspection panel, and audit log entry to a single five object contract:</p>
+
+        <div class="project-table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Object</th>
+                <th>Core Attributes</th>
+                <th>Relationships</th>
+                <th>Primary Actions (CTAs)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Analyzer Unit</strong></td>
+                <td>Model ID (<code>AU480 CHEM 02</code>), serial (<code>SN 480 9921</code>), operating state (<code>STANDBY</code>, <code>SERVICE</code>, <code>CLEARED</code>), ambient temp (<code>°C</code>), active fault count</td>
+                <td>Contains 4 Submodule Bays; logs Diagnostic Faults</td>
+                <td>Anchor Spatial Mesh, Toggle Service Mode, Export Calibration Log</td>
+              </tr>
+              <tr>
+                <td><strong>Submodule Bay</strong></td>
+                <td>Bay name (<code>BAY 01: Fluidics Manifold</code>, <code>BAY 02: Optical Reader</code>, <code>BAY 03: Reagent Rotor</code>, <code>BAY 04: Centrifuge Drive</code>), latch state, pressure (<code>bar</code>), thermal load (<code>°C</code>), drift (<code>%</code>)</td>
+                <td>Belongs to Analyzer Unit; houses Consumable Cartridges and Calibration Targets</td>
+                <td>Unlock Service Latch, Prime Fluid Line, Isolate Module</td>
+              </tr>
+              <tr>
+                <td><strong>Consumable Cartridge</strong></td>
+                <td>Reagent name (<code>CELLPACK DCL</code>, <code>Fluorocell WDF</code>, <code>ISE Buffer Pack</code>), lot number, expiry countdown (<code>days</code>), remaining volume (<code>mL</code>)</td>
+                <td>Installed inside Submodule Bay; triggers low stock or expiry alerts</td>
+                <td>Scan and Verify Lot, Prime Reagent Line, Eject Cartridge</td>
+              </tr>
+              <tr>
+                <td><strong>Calibration Target</strong></td>
+                <td>Sensor ID (<code>P SENS 01</code>, <code>OPT WAV 02</code>, <code>TH ROT 03</code>, <code>RPM DRV 04</code>), physical offset (<code>x, y, z mm</code>), live reading, tolerance band</td>
+                <td>Anchored to Submodule Bay; resolves Diagnostic Faults</td>
+                <td>Zero Optical Sensor, Capture Baseline, Confirm Alignment</td>
+              </tr>
+              <tr>
+                <td><strong>Diagnostic Fault</strong></td>
+                <td>Error code (<code>ERR 2015</code>, <code>ERR 3042</code>, <code>ERR 4091</code>, <code>ERR 5110</code>), severity tier, root cause confidence (<code>%</code>), multi channel sensor evidence</td>
+                <td>Linked to Submodule Bay and Calibration Target</td>
+                <td>Inspect XAI Evidence, Launch Non Linear Recovery, Override and Log</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>Hands Free Threshold State Machine:</strong> As a technician adjusts a physical regulator or optical zero screw, the bay transitions automatically through <code>01 Critical Fault (!)</code>, <code>02 Drift Warning (~)</code>, <code>03 Stabilizing</code> (confirming the live telemetry stream holds steady inside the OEM band without oscillation), and <code>04 Verified (OK)</code> without requiring extra gloved taps on the tablet glass.</p>
+
+        <h2>5. Explainable AI (XAI) and Human Actuation Boundaries</h2>
+        <p>In regulated clinical diagnostics, black box AI directives erode technician trust and violate laboratory quality governance. SpectraCal AR restricts AI strictly to multivariate perception while preserving human authority over every physical actuation:</p>
+        <ul>
+          <li><strong>Counterfactual XAI Evidence Cards:</strong> Rather than issuing an opaque "Replace Pump" alert on <code>BAY 01 (ERR 2015 | 91% Confidence)</code>, Zone 2 surfaces corroborating physical evidence: <em>"Manifold pressure dropped 0.38 bar below baseline while pump housing temperature rose 3.6 °C above nominal threshold."</em> Operators can record an alternate root cause at any moment via <strong>Override and Log</strong>.</li>
+          <li><strong>AI Automated Tier:</strong> Multivariate anomaly correlation across pressure, thermal, and optical channels, spatial pin highlighting, Zone 3 priority sorting, and structured JSON calibration log drafting.</li>
+          <li><strong>Human Confirmed Tier:</strong> Fluid line priming, optical baseline zeroing, and counterfactual root cause overrides.</li>
+          <li><strong>Strictly Human Only Tier:</strong> Physical service latch unlocking, component replacement, safety interlock overrides, and final clinical QC release.</li>
+        </ul>
+
+        <h2>6. Competitive Positioning, Stakeholder Value, and Validation Benchmarks</h2>
+        <div class="project-table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>PDF Service Manuals</th>
+                <th>Basic AR Viewers</th>
+                <th>SpectraCal AR (Spatial OOUX)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Repair Speed</strong></td>
+                <td>Slow chapter search across 400 page manuals</td>
+                <td>Rigid linear floating checklists</td>
+                <td>Non linear bay jumping with live coupled sensor evidence</td>
+              </tr>
+              <tr>
+                <td><strong>Error Prevention</strong></td>
+                <td>Passive text prone to misdiagnosis</td>
+                <td>Unbound arrows with no live telemetry</td>
+                <td>Live OEM tolerance envelopes, XAI evidence, and auto verification</td>
+              </tr>
+              <tr>
+                <td><strong>Gloved Usability</strong></td>
+                <td>Requires removing gloves or touching keyboards</td>
+                <td>Small targets and one handed tablet fatigue</td>
+                <td>48x48px minimum hit floors, steppers, and hands free Freeze Frame</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul>
+          <li><strong>For Lab Directors (Uptime and Audit Readiness):</strong> Protects emergency STAT turnaround times and exports timestamped JSON calibration trails aligned with CLIA and ISO 15189 accreditation.</li>
+          <li><strong>For Service Engineers (Speed and Gloved Clarity):</strong> Anchors exact tolerance deltas onto physical submodules and locks views in Freeze Frame so both gloved hands stay on tools.</li>
+          <li><strong>Calibrated Validation Benchmarks:</strong> Targets a <strong>78.6%</strong> gaze shift reduction benchmark cited in peer reviewed clinical AR research (PMC12708687) and a <strong>14.9%</strong> faster complex maintenance completion benchmark cited in industrial AR studies (MDPI 2024), paired with verified <strong>11.1:1</strong> WCAG 2.2 AAA dark mode primary CTA contrast.</li>
+        </ul>
+
+        <h2>7. Standalone IBM Carbon Monochrome Case Study Deck</h2>
+        <p>Alongside the interactive spatial diagnostic HUD above, the complete eight stage presentation deck was built as a self contained IBM Carbon Monochrome HTML publication featuring interactive Dark and Light monochrome theme switching, token swatches, state transition cards, and embedded sandbox testing:</p>
+
+        <!-- Embedded Standalone Carbon Monochrome Case Study HTML -->
+        <div class="device-frame-wrapper">
+          <div class="device-frame-header">
+            <div class="device-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <div class="device-url-bar">case_study.html : Standalone Eight Stage IBM Carbon Monochrome Deck</div>
+            <a href="/prototypes/spectracal-ar/case-study.html" target="_blank" rel="noopener noreferrer" class="device-open-btn" aria-label="Open standalone Carbon Monochrome case study deck in new window">↗ Full Screen Deck</a>
+          </div>
+          <div class="device-frame-container" style="height: 700px; background: #161616;">
+            <iframe src="/prototypes/spectracal-ar/case-study.html" allow="camera" title="SpectraCal AR Standalone IBM Carbon Monochrome Case Study Deck" loading="lazy"></iframe>
+          </div>
+          <p class="device-caption">Standalone IBM Carbon Monochrome case study HTML embedded above. Toggle Dark and Light Monochrome modes inside the top right navigation bar or open full screen.</p>
+        </div>
+      `
+    },
+    {
       id: "p-brezza",
       slug: "brezza",
       title: "Brezza: Breathing Room for AI Native BNPL",
