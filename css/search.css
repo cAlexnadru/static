@@ -8,25 +8,25 @@
   --font-heading: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-  /* Light Theme WCAG 2.2 Tokens (>=4.5:1 text, >=3:1 interactive borders) */
+  /* Light Theme Modal Tokens */
   --sp-surface: #ffffff;
-  --sp-elevated: #f5f5f5;
-  --sp-backdrop: rgba(15, 15, 18, 0.56);
-  --sp-text: #171717;
-  --sp-muted: #525252;          /* 7.76:1 on #fff, 7.10:1 on #f5f5f5 */
-  --sp-border-subtle: #d4d4d4;
-  --sp-border-control: #737373; /* 4.74:1 on #fff (>=3:1 WCAG 2.2 SC 1.4.11) */
-  --sp-accent-bg: #6F00C5;      /* 9.4:1 with white text */
-  --sp-accent-ink: #ffffff;
-  --sp-active-row-bg: #f3ebff;
-  --sp-active-row-border: #6F00C5;
+  --sp-elevated: #f4f4f7;
+  --sp-backdrop: rgba(15, 15, 20, 0.54);
+  --sp-text: #17171f;
+  --sp-muted: #525263;
+  --sp-border-subtle: #e2e2ea;
+  --sp-border-control: #76768c;
+  --sp-row-active-bg: #F5F0FF;
+  --sp-row-active-border: #7600FF;
+  --sp-input-ring: #7600FF;
   --sp-mark-bg: #fde047;
-  --sp-mark-ink: #171717;       /* 15.4:1 contrast */
-  --sp-copied-bg: #15803d;      /* 5.0:1 with white text */
+  --sp-mark-ink: #171717;
+  --sp-copied-bg: #15803d;
   --sp-copied-ink: #ffffff;
-  --sp-shadow: 0 24px 64px rgba(0, 0, 0, 0.22);
+  --sp-shadow: 0 24px 64px rgba(14, 14, 24, 0.22);
+  --sp-scrollbar-thumb: rgba(118, 118, 140, 0.38);
 
-  /* Search & Filter Chips — Light Theme (Default) */
+  /* Tertiary Filter Chips — Light Theme (Default) */
   --chip-bg: #F3F2F8;
   --chip-text: #38384A;
   --chip-border: #76768C;
@@ -44,25 +44,25 @@
 }
 
 [data-theme="dark"] {
-  /* Dark Theme WCAG 2.2 Tokens (>=4.5:1 text, >=3:1 interactive borders) */
-  --sp-surface: #121212;
-  --sp-elevated: #1c1c1c;
+  /* Dark Theme Modal Tokens */
+  --sp-surface: #121217;
+  --sp-elevated: #1b1b24;
   --sp-backdrop: rgba(0, 0, 0, 0.75);
-  --sp-text: #f5f5f5;
-  --sp-muted: #bdbdbd;          /* 9.6:1 on #121212, 8.5:1 on #1c1c1c */
-  --sp-border-subtle: #2a2a2a;
-  --sp-border-control: #858585; /* 4.98:1 on #121212, 4.42:1 on #1c1c1c (>=3:1) */
-  --sp-accent-bg: #00E5FF;      /* 13.3:1 with #0a0a0a text */
-  --sp-accent-ink: #0a0a0a;
-  --sp-active-row-bg: #14272d;
-  --sp-active-row-border: #00E5FF;
+  --sp-text: #f3f3f8;
+  --sp-muted: #b4b4c7;
+  --sp-border-subtle: #272734;
+  --sp-border-control: #64647d;
+  --sp-row-active-bg: #1E192E;
+  --sp-row-active-border: #7600FF;
+  --sp-input-ring: #7600FF;
   --sp-mark-bg: #fde047;
-  --sp-mark-ink: #0a0a0a;       /* 15.8:1 contrast */
-  --sp-copied-bg: #4ade80;      /* 11.2:1 with #0a0a0a text */
+  --sp-mark-ink: #0a0a0a;
+  --sp-copied-bg: #4ade80;
   --sp-copied-ink: #0a0a0a;
-  --sp-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+  --sp-shadow: 0 24px 64px rgba(0, 0, 0, 0.74);
+  --sp-scrollbar-thumb: rgba(126, 126, 154, 0.42);
 
-  /* Search & Filter Chips — Dark Theme */
+  /* Tertiary Filter Chips — Dark Theme */
   --chip-bg: #1A1A24;
   --chip-text: #C9C9D8;
   --chip-border: #64647D;
@@ -154,7 +154,7 @@
   padding: 4px 8px;
   border-radius: 6px;
   background: var(--sp-elevated);
-  border: 1px solid var(--sp-border-control);
+  border: 1px solid var(--sp-border-subtle);
   color: var(--sp-muted);
   font-family: var(--font-ui);
   font-size: 0.75rem;
@@ -175,7 +175,7 @@
 }
 
 /* ==========================================================================
-   Filter Chips — Shared Small Chip Component (WorkFilterBar & Command Palette)
+   Filter Chips — Shared Small Tertiary Chip Component
    ========================================================================== */
 
 #work-filter-bar-mount {
@@ -193,9 +193,9 @@
 .work-filter-chip,
 .work-filter-pill,
 .sp-filter-chip {
-  height: 30px;
-  min-height: 30px;
-  padding: 0 10px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0 11px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -210,7 +210,7 @@
   line-height: 1;
   white-space: nowrap;
   user-select: none;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
 
 .work-filter-chip:hover:not(.is-active),
@@ -230,8 +230,8 @@
 }
 
 .chip-check {
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
   flex-shrink: 0;
   display: none;
 }
@@ -246,7 +246,7 @@
 .work-filter-pill.is-active,
 .sp-filter-chip.is-active {
   background: var(--chip-active-bg);
-  border-color: var(--chip-active-border);
+  border: 1.5px solid var(--chip-active-border);
   color: var(--chip-active-text);
   font-weight: 600;
 }
@@ -304,7 +304,7 @@
 }
 
 /* ==========================================================================
-   Command Palette Modal Overlay & Responsive Shell
+   Command Palette Modal Overlay & Shell
    ========================================================================== */
 
 body.sp-modal-open {
@@ -349,7 +349,7 @@ body.sp-modal-open {
   flex-direction: column;
   background: var(--sp-surface);
   color: var(--sp-text);
-  border: 1px solid var(--sp-border-control);
+  border: 1px solid var(--sp-border-subtle);
   border-radius: 16px;
   box-shadow: var(--sp-shadow);
   overflow: hidden;
@@ -361,7 +361,10 @@ body.sp-modal-open {
   transform: translateY(0) scale(1);
 }
 
-/* Sticky Search Input Header */
+/* ==========================================================================
+   Search Input Header (Uniform 16px Padding, Unified :focus-within Ring)
+   ========================================================================== */
+
 .sp-header {
   position: sticky;
   top: 0;
@@ -369,15 +372,37 @@ body.sp-modal-open {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 16px;
+  padding: 16px;
   background: var(--sp-surface);
   border-bottom: 1px solid var(--sp-border-subtle);
   flex-shrink: 0;
 }
 
+.sp-input-wrap {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 10px;
+  background: var(--sp-elevated);
+  border: 2px solid transparent;
+  box-shadow: inset 0 0 0 1px var(--sp-border-subtle);
+  transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.sp-input-wrap:focus-within {
+  background: var(--sp-surface);
+  border-color: var(--sp-input-ring);
+  box-shadow: none;
+}
+
 .sp-search-icon {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   color: var(--sp-muted);
   flex-shrink: 0;
 }
@@ -385,14 +410,22 @@ body.sp-modal-open {
 .sp-input {
   flex: 1;
   min-width: 0;
-  min-height: 48px;
+  height: 100%;
   border: none;
+  outline: none !important;
   background: transparent;
   color: var(--sp-text);
   font-family: var(--font-ui);
-  font-size: 1rem;
-  line-height: 1.5;
-  padding: 8px 4px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.4;
+  padding: 0;
+}
+
+.sp-input:focus,
+.sp-input:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 .sp-input::placeholder {
@@ -400,110 +433,158 @@ body.sp-modal-open {
   opacity: 1;
 }
 
-.sp-input:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-  border-radius: 6px;
-}
-
-.sp-icon-btn {
-  width: 48px;
-  height: 48px;
-  min-width: 48px;
-  min-height: 48px;
+.sp-clear-btn {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
-  border: 1px solid var(--sp-border-control);
-  background: var(--sp-surface);
-  color: var(--sp-text);
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--sp-muted);
   flex-shrink: 0;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.14s ease, color 0.14s ease;
 }
 
-.sp-icon-btn[hidden] {
+.sp-clear-btn[hidden] {
   display: none !important;
 }
 
-.sp-icon-btn:hover {
-  background: var(--sp-elevated);
+.sp-clear-btn:hover {
+  background: var(--sp-border-subtle);
+  color: var(--sp-text);
 }
 
-/* Independently Scrollable Results List (8x8px Grid: 16px padding, 24px group spacing) */
+.sp-clear-btn:focus-visible {
+  outline: 2px solid var(--sp-input-ring);
+  outline-offset: 1px;
+}
+
+/* Close × Button (44x44px hit target, subtle ghost hover, no static border) */
+.sp-close-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--sp-muted);
+  flex-shrink: 0;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.sp-close-btn:hover {
+  background: var(--sp-elevated);
+  color: var(--sp-text);
+}
+
+.sp-close-btn:focus-visible {
+  outline: 2px solid var(--sp-input-ring);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Scrollable Body (Uniform 16px Padding, Thin Stable Scrollbar, 24px / 8px Grid)
+   ========================================================================== */
+
 .sp-body {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   padding: 16px;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--sp-scrollbar-thumb) transparent;
+}
+
+.sp-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sp-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sp-body::-webkit-scrollbar-thumb {
+  background-color: var(--sp-scrollbar-thumb);
+  border-radius: 9999px;
 }
 
 .sp-listbox {
   display: flex;
   flex-direction: column;
-  gap: 24px; /* 24px spacing between object groups */
+  gap: 24px; /* 24px spacing between distinct sections */
 }
 
 .sp-section {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 8px; /* 8px between section heading and items */
 }
 
 .sp-group-heading {
   font-family: var(--font-heading);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--sp-muted);
-  padding: 0 8px;
+  padding: 0;
+  margin: 0;
 }
 
 .sp-group-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 8px; /* 8px between stacked result rows */
 }
 
-/* Quick-Filter Chips Row inside Command Palette */
 .sp-chips-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 8px; /* 8px between chips */
 }
 
-/* Result Rows (role="option", >=48px touch floor, 16px internal padding) */
+/* ==========================================================================
+   Result Rows (Borderless at Rest, 12px 16px Padding, Tinted + 2px #7600FF Active)
+   ========================================================================== */
+
 .sp-option {
-  min-height: 56px;
-  padding: 16px;
+  padding: 12px 16px;
   display: flex;
-  align-items: flex-start;
-  gap: 16px;
+  align-items: center;
+  gap: 14px;
   border-radius: 12px;
-  border: 1px solid var(--sp-border-subtle);
-  background: var(--sp-surface);
+  border: 2px solid transparent;
+  background: transparent;
   cursor: pointer;
   transition: background-color 0.12s ease, border-color 0.12s ease;
 }
 
+.sp-option:hover,
 .sp-option.is-active,
 .sp-option[aria-selected="true"] {
-  background: var(--sp-active-row-bg);
-  border-color: var(--sp-active-row-border);
-  box-shadow: inset 3px 0 0 0 var(--sp-active-row-border);
+  background: var(--sp-row-active-bg);
+  border-color: var(--sp-row-active-border);
 }
 
 .sp-option-media {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
 }
 
 .sp-thumb {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   border-radius: 8px;
   object-fit: cover;
   border: 1px solid var(--sp-border-subtle);
@@ -512,8 +593,8 @@ body.sp-modal-open {
 }
 
 .sp-icon-tile {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   border-radius: 8px;
   background: var(--sp-elevated);
   border: 1px solid var(--sp-border-subtle);
@@ -528,22 +609,25 @@ body.sp-modal-open {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 2px;
 }
 
 .sp-option-top {
   display: flex;
-  align-items: flex-start;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: 12px;
 }
 
 .sp-option-title {
   font-family: var(--font-heading);
   font-size: 0.95rem;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.3;
   color: var(--sp-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .sp-mark {
@@ -561,80 +645,55 @@ body.sp-modal-open {
   flex-shrink: 0;
 }
 
-.sp-period {
+.sp-type-label {
   font-family: var(--font-ui);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 500;
   color: var(--sp-muted);
-  white-space: nowrap;
-}
-
-.sp-type-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: var(--sp-elevated);
-  border: 1px solid var(--sp-border-control);
-  color: var(--sp-text);
-  font-family: var(--font-ui);
-  font-size: 0.72rem;
-  font-weight: 600;
   white-space: nowrap;
 }
 
 .sp-copied-badge {
   display: inline-flex;
   align-items: center;
-  padding: 2px 10px;
+  padding: 2px 8px;
   border-radius: 6px;
   background: var(--sp-copied-bg);
   color: var(--sp-copied-ink);
   font-family: var(--font-ui);
-  font-size: 0.75rem;
+  font-size: 0.73rem;
   font-weight: 700;
   white-space: nowrap;
 }
 
-.sp-option-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.sp-tag {
-  display: inline-flex;
-  align-items: center;
-  height: 22px;
-  padding: 0 8px;
-  border-radius: 6px;
-  background: var(--chip-bg);
-  border: 1px solid var(--sp-border-subtle);
-  color: var(--chip-text);
+.sp-option-meta {
   font-family: var(--font-ui);
-  font-size: 0.72rem;
+  font-size: 0.775rem;
   font-weight: 500;
-  line-height: 1;
+  line-height: 1.35;
+  color: var(--sp-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .sp-option-summary {
   font-family: var(--font-ui);
-  font-size: 0.85rem;
-  line-height: 1.45;
+  font-size: 0.84rem;
+  line-height: 1.4;
   color: var(--sp-muted);
-  display: -webkit-box;
-  -webkit-line-clamp: 1;
-  -webkit-box-orient: vertical;
+  white-space: nowrap;
   overflow: hidden;
+  text-overflow: ellipsis;
   margin: 0;
 }
 
 /* Zero-Results Recovery Banner */
 .sp-zero-banner {
-  padding: 16px;
-  border-radius: 12px;
+  padding: 14px 16px;
+  border-radius: 10px;
   background: var(--sp-elevated);
-  border: 1px solid var(--sp-border-control);
+  border: 1px solid var(--sp-border-subtle);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -642,7 +701,7 @@ body.sp-modal-open {
 
 .sp-zero-title {
   font-family: var(--font-heading);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 600;
   color: var(--sp-text);
   margin: 0;
@@ -650,20 +709,23 @@ body.sp-modal-open {
 
 .sp-zero-sub {
   font-family: var(--font-ui);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   color: var(--sp-muted);
   margin: 0;
 }
 
-/* Desktop Footer Hints */
+/* ==========================================================================
+   Modal Footer (Uniform 16px Padding, Live Status Counter)
+   ========================================================================== */
+
 .sp-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 8px 16px;
+  padding: 16px;
   border-top: 1px solid var(--sp-border-subtle);
-  background: var(--sp-elevated);
+  background: var(--sp-surface);
   color: var(--sp-muted);
   font-family: var(--font-ui);
   font-size: 0.75rem;
@@ -676,12 +738,21 @@ body.sp-modal-open {
   gap: 16px;
 }
 
+.sp-footer-status {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--sp-muted);
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+}
+
 .sp-kbd {
   display: inline-block;
   padding: 2px 6px;
-  border-radius: 4px;
-  background: var(--sp-surface);
-  border: 1px solid var(--sp-border-control);
+  border-radius: 5px;
+  background: var(--sp-elevated);
+  border: 1px solid var(--sp-border-subtle);
   color: var(--sp-text);
   font-family: var(--font-ui);
   font-size: 0.7rem;
@@ -706,20 +777,15 @@ body.sp-modal-open {
   }
 
   .sp-header {
-    padding-top: max(8px, env(safe-area-inset-top));
+    padding-top: max(16px, env(safe-area-inset-top));
   }
 
-  .sp-body {
-    padding-bottom: max(24px, env(safe-area-inset-bottom));
-  }
-
-  .sp-option-top {
-    flex-direction: column;
-    align-items: flex-start;
+  .sp-footer-hints {
+    display: none;
   }
 
   .sp-footer {
-    display: none;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
   }
 }
 
@@ -732,7 +798,9 @@ body.sp-modal-open {
   .work-filter-chip,
   .work-filter-pill,
   .search-trigger-btn,
-  .sp-icon-btn {
+  .sp-input-wrap,
+  .sp-close-btn,
+  .sp-clear-btn {
     transition: none !important;
     animation: none !important;
     transform: none !important;

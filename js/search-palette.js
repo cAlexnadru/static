@@ -20,7 +20,7 @@
     { type: "action", label: "Quick Actions" },
   ];
 
-  const TYPE_BADGE_LABELS = {
+  const TYPE_LABELS = {
     "case-study": "Case Study",
     sandbox: "Sandbox",
     experience: "Experience",
@@ -42,6 +42,7 @@
   const closeBtn = document.getElementById("sp-close-btn");
   const listbox = document.getElementById("sp-listbox");
   const liveStatus = document.getElementById("sp-live-status");
+  const footerStatus = document.getElementById("sp-footer-status");
 
   if (!overlay || !dialog || !input || !listbox) return;
 
@@ -49,6 +50,7 @@
   let lastTriggerEl = null;
   let debounceTimer = null;
   let activeOptionIndex = -1;
+  let activeFocusFilter = "All";
   /** @type {Array<{ domId: string, item: any }>} */
   let currentOptions = [];
   let copiedFeedbackTimer = null;
@@ -135,30 +137,38 @@
 
   function getFallbackIconSvg(item) {
     if (item.type === "experience") {
-      return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>`;
+      return `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>`;
     }
     if (item.url === "action:copy-email") {
-      return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+      return `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
     }
     if (item.id === "action-resume") {
-      return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`;
+      return `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`;
     }
     if (item.url && item.url.startsWith("mailto:")) {
-      return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`;
+      return `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`;
     }
-    return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>`;
+    return `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>`;
   }
 
-  /* ---- Render Quick Filter Chips ---- */
-  function createFilterChipsSection(headingText) {
+  function updateFooterStatus(text) {
+    if (footerStatus) {
+      footerStatus.textContent = text;
+    }
+  }
+
+  function matchesActiveFocus(item) {
+    if (activeFocusFilter === "All") return true;
+    return Array.isArray(item.filterTags) && item.filterTags.includes(activeFocusFilter);
+  }
+
+  /* ---- Render Quick Filter Chips (Includes Explicit "All" Undo Chip) ---- */
+  function createFilterChipsSection(headingText, options = {}) {
+    const { clearQueryOnSelect = false } = options;
     const counts =
       global.WorkFilterBar && typeof global.WorkFilterBar.getTagCounts === "function"
         ? global.WorkFilterBar.getTagCounts()
         : {};
-    const currentGridFilter =
-      global.WorkFilterBar && typeof global.WorkFilterBar.getFilter === "function"
-        ? global.WorkFilterBar.getFilter()
-        : "All";
 
     const section = document.createElement("div");
     section.className = "sp-section sp-chips-section";
@@ -171,30 +181,50 @@
     const row = document.createElement("div");
     row.className = "sp-chips-row";
 
-    WORK_FILTER_TAGS.filter((tag) => tag !== "All").forEach((tag) => {
+    WORK_FILTER_TAGS.forEach((tag) => {
       const count = counts[tag];
       if (count === 0) return;
 
-      const isSelected = currentGridFilter === tag;
+      const isSelected = activeFocusFilter === tag;
       const chip = document.createElement("button");
       chip.type = "button";
       chip.className = "sp-filter-chip" + (isSelected ? " is-active" : "");
+      chip.setAttribute("data-sp-chip", tag);
       chip.setAttribute("aria-pressed", isSelected ? "true" : "false");
       chip.innerHTML = `
         <svg class="chip-check" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg>
         <span>${escapeHtml(tag)}</span>
         ${typeof count === "number" ? `<span class="sp-chip-count">${count}</span>` : ""}
       `;
+
       chip.addEventListener("click", () => {
-        closePalette({ restoreFocus: false });
+        const hadChipFocus = document.activeElement === chip;
+        const nextFilter = tag !== "All" && activeFocusFilter === tag ? "All" : tag;
+        activeFocusFilter = nextFilter;
+
+        // Keep inline homepage WorkFilterBar synchronized without closing modal
         if (global.WorkFilterBar && typeof global.WorkFilterBar.setFilter === "function") {
-          global.WorkFilterBar.setFilter(tag, {
-            announce: true,
-            scrollToGrid: true,
-            focusActivePill: true,
-          });
+          global.WorkFilterBar.setFilter(nextFilter, { announce: false });
         }
+
+        if (clearQueryOnSelect && input.value.trim().length > 0) {
+          input.value = "";
+        }
+
+        renderResults(input.value, { announce: true });
+
+        if (hadChipFocus) {
+          const replacement = listbox.querySelector(
+            `.sp-filter-chip[data-sp-chip="${CSS.escape(activeFocusFilter)}"]`
+          );
+          if (replacement) {
+            replacement.focus({ preventScroll: true });
+            return;
+          }
+        }
+        input.focus({ preventScroll: true });
       });
+
       row.appendChild(chip);
     });
 
@@ -203,7 +233,7 @@
   }
 
   /* ---- Render Result Row (`role="option"`) ---- */
-  function createOptionElement(item, matches, optionIdx, scopePrefix) {
+  function createOptionElement(item, matches, optionIdx, scopePrefix, hideTypeLabel) {
     const domId = `sp-opt-${scopePrefix}-${item.id}`;
     currentOptions.push({ domId, item });
 
@@ -214,39 +244,36 @@
     row.setAttribute("aria-selected", "false");
     row.setAttribute("data-option-index", String(optionIdx));
 
-    // Up to 2 domain / method tags
-    const combinedTags = [...(item.domain || []), ...(item.methods || [])].slice(0, 2);
-    const badgeLabel = TYPE_BADGE_LABELS[item.type] || "Item";
+    // Single dot-separated metadata line (up to 2 domain/method terms + optional period)
+    const metaTerms = [...(item.domain || []), ...(item.methods || [])].slice(0, 2);
+    if (item.period) {
+      metaTerms.push(item.period);
+    }
+    const metaLine = metaTerms.join(" · ");
+
+    const typeLabel = TYPE_LABELS[item.type] || "Item";
     const isCopyRow = item.url === "action:copy-email";
     const showCopied = isCopyRow && copiedActive;
 
     const mediaHtml = item.thumbnail
-      ? `<img class="sp-thumb" src="${escapeHtml(item.thumbnail)}" alt="" width="48" height="48" loading="lazy">`
+      ? `<img class="sp-thumb" src="${escapeHtml(item.thumbnail)}" alt="" width="44" height="44" loading="lazy">`
       : `<div class="sp-icon-tile" aria-hidden="true">${getFallbackIconSvg(item)}</div>`;
 
-    const tagsHtml = combinedTags
-      .map((t) => `<span class="sp-tag">${escapeHtml(t)}</span>`)
-      .join("");
-
-    const periodHtml = item.period
-      ? `<span class="sp-period">${escapeHtml(item.period)}</span>`
-      : "";
-
-    const statusPillHtml = showCopied
-      ? `<span class="sp-copied-badge" role="status">✓ Copied</span>`
-      : `<span class="sp-type-badge sp-type-${escapeHtml(item.type)}">${escapeHtml(badgeLabel)}</span>`;
+    let trailingHtml = "";
+    if (showCopied) {
+      trailingHtml = `<span class="sp-copied-badge" role="status">✓ Copied</span>`;
+    } else if (!hideTypeLabel) {
+      trailingHtml = `<span class="sp-type-label">${escapeHtml(typeLabel)}</span>`;
+    }
 
     row.innerHTML = `
       <div class="sp-option-media">${mediaHtml}</div>
       <div class="sp-option-content">
         <div class="sp-option-top">
           <span class="sp-option-title">${highlightTitle(item.title, matches)}</span>
-          <div class="sp-option-badges">
-            ${periodHtml}
-            ${statusPillHtml}
-          </div>
+          ${trailingHtml ? `<div class="sp-option-badges">${trailingHtml}</div>` : ""}
         </div>
-        ${tagsHtml ? `<div class="sp-option-tags">${tagsHtml}</div>` : ""}
+        ${metaLine ? `<div class="sp-option-meta">${escapeHtml(metaLine)}</div>` : ""}
         <p class="sp-option-summary">${escapeHtml(item.summary)}</p>
       </div>
     `;
@@ -264,7 +291,8 @@
     return row;
   }
 
-  function appendOptionGroup(container, headingText, entries, scopePrefix) {
+  function appendOptionGroup(container, headingText, entries, scopePrefix, options = {}) {
+    const { hideTypeLabel = false } = options;
     if (!entries || entries.length === 0) return;
 
     const group = document.createElement("div");
@@ -284,7 +312,13 @@
 
     entries.forEach((entry) => {
       const idx = currentOptions.length;
-      const el = createOptionElement(entry.item, entry.matches, idx, scopePrefix);
+      const el = createOptionElement(
+        entry.item,
+        entry.matches,
+        idx,
+        scopePrefix,
+        hideTypeLabel
+      );
       list.appendChild(el);
     });
 
@@ -306,6 +340,7 @@
     tokens.forEach((token) => {
       const hits = relaxedFuse.search(token);
       hits.forEach((hit) => {
+        if (!matchesActiveFocus(hit.item)) return;
         const prev = seen.get(hit.item.id);
         const hitScore = typeof hit.score === "number" ? hit.score : 0.5;
         if (!prev) {
@@ -350,29 +385,74 @@
     // 1. EMPTY QUERY STATE
     if (query.length === 0) {
       listbox.appendChild(createFilterChipsSection("Filter Work by Focus"));
-      appendOptionGroup(listbox, "Featured Projects", featuredProjects, "empty-feat");
-      appendOptionGroup(listbox, "Quick Actions", featuredActions, "empty-act");
 
-      restoreOrInitActiveOption(preserveActiveId);
-      if (announce) {
-        announceStatus(
-          `Showing ${featuredProjects.length} featured projects and ${featuredActions.length} quick actions.`
+      if (activeFocusFilter === "All") {
+        appendOptionGroup(listbox, "Featured Projects", featuredProjects, "empty-feat", {
+          hideTypeLabel: false,
+        });
+        appendOptionGroup(listbox, "Quick Actions", featuredActions, "empty-act", {
+          hideTypeLabel: true,
+        });
+
+        updateFooterStatus(
+          `${featuredProjects.length} featured · ${SEARCH_INDEX.length} total`
         );
+        restoreOrInitActiveOption(preserveActiveId);
+        if (announce) {
+          announceStatus(
+            `Showing ${featuredProjects.length} featured projects and ${featuredActions.length} quick actions.`
+          );
+        }
+      } else {
+        const filteredProjects = SEARCH_INDEX.filter((item) =>
+          matchesActiveFocus(item)
+        ).map((item) => ({ item, matches: null }));
+
+        appendOptionGroup(
+          listbox,
+          `${activeFocusFilter} (${filteredProjects.length})`,
+          filteredProjects,
+          "empty-filtered",
+          { hideTypeLabel: false }
+        );
+
+        updateFooterStatus(
+          `${filteredProjects.length} result${filteredProjects.length === 1 ? "" : "s"}`
+        );
+        restoreOrInitActiveOption(preserveActiveId);
+        if (announce) {
+          announceStatus(
+            `Filtered by ${activeFocusFilter}: ${filteredProjects.length} result${
+              filteredProjects.length === 1 ? "" : "s"
+            }.`
+          );
+        }
       }
       return;
     }
 
     // 2. ACTIVE QUERY STATE
-    const results = query.length >= 2 ? fuse.search(query) : runSingleCharMatch(query);
+    const rawResults =
+      query.length >= 2 ? fuse.search(query) : runSingleCharMatch(query);
+    const results = rawResults.filter((r) => matchesActiveFocus(r.item));
+
+    if (activeFocusFilter !== "All") {
+      listbox.appendChild(createFilterChipsSection("Filter Work by Focus"));
+    }
 
     if (results.length > 0) {
       GROUP_ORDER.forEach(({ type, label }) => {
         const groupEntries = results
           .filter((r) => r.item.type === type)
           .map((r) => ({ item: r.item, matches: r.matches || null }));
-        appendOptionGroup(listbox, label, groupEntries, `hit-${type}`);
+        appendOptionGroup(listbox, label, groupEntries, `hit-${type}`, {
+          hideTypeLabel: true,
+        });
       });
 
+      updateFooterStatus(
+        `${results.length} result${results.length === 1 ? "" : "s"}`
+      );
       restoreOrInitActiveOption(preserveActiveId);
       if (announce) {
         announceStatus(
@@ -387,18 +467,35 @@
     emptyBox.className = "sp-zero-banner";
     emptyBox.innerHTML = `
       <p class="sp-zero-title">No exact matches for &ldquo;${escapeHtml(query)}&rdquo;</p>
-      <p class="sp-zero-sub">Try a domain filter below or jump directly to a featured case study.</p>
+      <p class="sp-zero-sub">${
+        activeFocusFilter !== "All"
+          ? `No matches inside ${escapeHtml(activeFocusFilter)}. Select All or choose another focus below.`
+          : "Try a focus filter below or jump directly to a featured case study."
+      }</p>
     `;
     listbox.appendChild(emptyBox);
 
     const partialMatches = getRelaxedMultiWordMatches(query);
     if (partialMatches.length > 0) {
-      appendOptionGroup(listbox, "Partial matches", partialMatches, "partial");
+      appendOptionGroup(listbox, "Partial matches", partialMatches, "partial", {
+        hideTypeLabel: false,
+      });
     }
 
-    listbox.appendChild(createFilterChipsSection("Explore by Focus"));
-    appendOptionGroup(listbox, "Featured Projects", featuredProjects, "zero-feat");
+    if (activeFocusFilter === "All") {
+      listbox.appendChild(
+        createFilterChipsSection("Filter Work by Focus", { clearQueryOnSelect: true })
+      );
+    }
+    appendOptionGroup(listbox, "Featured Projects", featuredProjects, "zero-feat", {
+      hideTypeLabel: false,
+    });
 
+    updateFooterStatus(
+      partialMatches.length > 0
+        ? `0 exact · ${partialMatches.length} partial`
+        : "0 results"
+    );
     restoreOrInitActiveOption(preserveActiveId);
     if (announce) {
       if (partialMatches.length > 0) {
@@ -409,7 +506,7 @@
         );
       } else {
         announceStatus(
-          `No exact matches for "${query}". Showing domain filters and featured projects.`
+          `No exact matches for "${query}". Showing focus filters and featured projects.`
         );
       }
     }
@@ -602,6 +699,13 @@
         ? document.activeElement
         : getVisibleTriggerFallback();
 
+    // Sync initial focus chip state from inline WorkFilterBar
+    if (global.WorkFilterBar && typeof global.WorkFilterBar.getFilter === "function") {
+      activeFocusFilter = global.WorkFilterBar.getFilter() || "All";
+    } else {
+      activeFocusFilter = "All";
+    }
+
     isOpen = true;
     overlay.hidden = false;
     document.body.classList.add("sp-modal-open");
@@ -752,7 +856,6 @@
   });
 
   global.addEventListener("keydown", (event) => {
-    // Do not hijack keys while image lightbox is open
     if (
       global.PortfolioRouter &&
       typeof global.PortfolioRouter.isImageModalOpen === "function" &&
